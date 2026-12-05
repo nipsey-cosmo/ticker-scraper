@@ -1,0 +1,705 @@
+{
+ "dedup": {
+  "dropped": {
+   "churn": 1,
+   "duplicate_story": 2,
+   "off_topic": 11
+  },
+  "kept": [
+   {
+    "relevance": "direct",
+    "source_domain": "nasdaq.com",
+    "title": "Shell: 3 Key Takeaways for Long-Term Investors",
+    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1mUHlKNUVIRGlFRUZST1EzWjhhVFRib3RneTkzOGZuMkg0X2o1cHp4OTBKeW56ZUhVRTEwV0FwYzZ5OTZBYzR4UTBDOWxwOW1HdlVQc2FMWHpUdnhmV2QtTERsb0MwWmJpcEpZS3EzdE5XREJNdGNvVUVDcHJMQQ?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finance.yahoo.com",
+    "title": "Transaction in Own Shares",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/transaction-own-shares-122300093.html?.tsrc=rss"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finance.yahoo.com",
+    "title": "Top Stock Reports for Shell, Amgen & Wells Fargo",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/top-stock-reports-shell-amgen-202900013.html?.tsrc=rss"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finance.yahoo.com",
+    "title": "Chevron Stock And Oil Majors Facing A New Test From Shipping Risks",
+    "url": "https://finance.yahoo.com/energy/articles/chevron-stock-oil-majors-facing-171206812.html?.tsrc=rss"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finance.yahoo.com",
+    "title": "Shell (LSE:SHEL) Could Be 11% Undervalued On Capital Discipline Narrative",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/shell-lse-shel-could-11-221038665.html?.tsrc=rss"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finance.yahoo.com",
+    "title": "Bank of America Names Eli Lilly, ASML and Shell Among the World's Most Important Stocks",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/bank-america-names-eli-lilly-121550293.html?.tsrc=rss"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finance.yahoo.com",
+    "title": "The Zacks Analyst Blog Highlights Shell, Amgen, Wells Fargo, Acorn Energy and SCI Engineered Materials",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/zacks-analyst-blog-highlights-shell-135200163.html?.tsrc=rss"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "seekingalpha.com",
+    "title": "U.K. government decision on Rosebank oil field likely delayed to 2027 (SHEL:NYSE)",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQUnZ5aExzQjd6ajVSa3NEN3VqWFVvZFVnSFQ5dWNtcG84d3ZLZHdmYUlVRGJ2N0NOOWVYdkl0eXd2anhNZjhqUEpHTGw2UkhFU2tkVGUzTEtHSExYM05iR1ZXMmxvUE5RTUdzNE5FOTRJbkE2WUhOVEN1XzFqdmRTYkp6dW5feERtamNaRTBmQXpBQW9uTTZWNDJTeVg4SlVPTVZ4dGRnTzR2QQ?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "tipranks.com",
+    "title": "Shell Reports Share Purchases for Cancellation",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZGFMREx1MEN2cGh1U2tzNzdMblFyZW9ZSFVDS0Y1RGtLZndXZDU5UEJrOEF4QUNmM05kem9yVzJNN0hkVHVaekJ4T2UwUHFBeUgzOWl3RnNzNVQtb2t6bVZXTGl5S2lzbDNwVlkzWEhIRzVpRlVjYnhPengwN3FBTmh3V3RqX2pOSC1Fd2hnN2VGVDlkbFV4Z1VuNjNGWWVXWFE?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "cstoredive.com",
+    "title": "Shell completes Tri Star acquisition",
+    "url": "https://www.cstoredive.com/news/shell-completes-deal-for-tri-star/876196/?.tsrc=rss"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "marketscreener.com",
+    "title": "Shell plc : RBC reiterates its Neutral rating",
+    "url": "https://www.marketscreener.com/news/shell-plc-rbc-reiterates-its-neutral-rating-ce785cdcda89f324"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "intellinews.com",
+    "title": "Shell begins water injection at Vito in US Gulf",
+    "url": "http://www.intellinews.com/shell-begins-water-injection-at-vito-in-us-gulf-490945/?.tsrc=rss"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "ad-hoc-news.de",
+    "title": "Shell plc stock gains after Morgan Stanley raises target",
+    "url": "https://www.ad-hoc-news.de/boerse/news/corporate-news/shell-plc-stock-gains-after-morgan-stanley-raises-target/70139864"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "tikr.com",
+    "title": "A $4.7 Billion Fund Bought These 3 Dividend Stocks Last Quarter",
+    "url": "https://www.tikr.com/blog/a-4-7-billion-fund-bought-these-3-dividend-stocks-last-quarter?ref=yahoofinancedividend&tlnk=yf-261203-4hm7ww57&.tsrc=rss"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "offshore-technology.com",
+    "title": "Shell takes FID on Teja-Pepulut and Temu-Inai gas fields in Malaysia",
+    "url": "https://www.offshore-technology.com/news/shell-fid-teja-pepulut-temu-inai-gas-malaysia/?.tsrc=rss"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "ad-hoc-news.de",
+    "title": "Shell plc stock gains as buyback and analyst targets support sentiment",
+    "url": "https://www.ad-hoc-news.de/boerse/news/corporate-news/shell-plc-stock-gains-as-buyback-and-analyst-targets-support-sentiment/70145853"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "marketscreener.com",
+    "title": "Shell plc Reports Earnings Results for the Third Quarter and Nine Months Ended September 30, 2026",
+    "url": "https://www.marketscreener.com/news/shell-plc-reports-earnings-results-for-the-third-quarter-and-nine-months-ended-september-30-2026-ce785cd3df81f726"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "gurufocus.com",
+    "title": "Shell PLC (CHIX:R6C0d) Stock News, Headlines & Updates",
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBlQXFwSC1rY3FBbDVXLTlILUlvc2drMk9sMjM2YkZUTHZuYnc4ZzRWZHc3LUJCZ0NfSDREdUpJQnVEa29zSE45QUxwWnl4N2V1anFXZWtSa1lVb2xaVEww?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "energynow.com",
+    "title": "Shell’s ARC Deal Seen as Win for Mark Carney’s Pro-Oil Pivot",
+    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOSWR2UUUyM1BNNmdwdDB1T1VicDRyVkhTdEFtRVNtbUpicW9JRU5iZW9OQ3pCR0YxZE14M2dqWUJPM2wycEFWY291UFdXNG9qZkdXSkNGbUJtbnZROExraFlOYlY3TWZkeUtJVjdNWEdEVEM1dGZ2T3JVQjFXMWFLREhQOWhyeW1FR2dXcE44aVlvZDA?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "kalkine.co.uk",
+    "title": "Shell plc (LSE:SHEL): The Latest Signals Investors Are Watching — FTSE 100 | Large-Cap Value Stock",
+    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPcjBBemVhX1pBcDVlUER5SXUxUW5iYVB0VnNrMmNjVkRZb3Ywdmh3ZTNhUEN4YnZEei0xQVQ2Q1FYUkt2bGM0OHVJQmtyOE1nU2s3dEFFUG9oR3F2cG9Nc05HLWFMWkZRQnB0cExUMlRQUk9yeC12RFpveE44bkRYUjNLTmY5bDl4N1JPay1aa09sTHJPQ1E2RVNYYXhYbm93RFBOa1FxeHBFY2tRaTZsMU04XzFkUDRUazhMZDdiN1JBUQ?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "THE SHELL LEAKS FILES — 4 DECEMBER 2026",
+    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNWmtIcVRoVHZCU0lpdXdIWGpFNHo3SWNIZmxQcm4ybmJJaktvYjB0YWJLSFc4WHRULUtXRUlhLTZCY2RJQjVFTTdKYVl2UFEtNF9Pdk1oYS1xQ3BadmVQUUhnYVVVdm9rZk9INENjQ2JwYlAyWWxkZUlkWkhMV1JMWjZqckZHdm8?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Shell plc (SHEL) Options Chain - Yahoo Finance",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPR214RXJQOWpBMWV6Q1Z1aFRpR3dpdXBqOVVTUmJzbm92R2VEWndoTHB4cFI3aTl3dWN4d2hubGFiSXlRRzBWQ1dLMWlUVU5aZ1d2SVJ1TFpWeUdNb0tUdklMZmhzQ3hGTVpRdXFfVmtNZVA2YkdFRG5MbWRRLWFfenBIcEZIRVMyczBvWENrc1JIUQ?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "SHEL dividend - Shell PLC dividend history & ex-dates",
+    "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFA5dDFmY25BTlZNZ3N2elktT0U5TlpoaEZ3dERvR1FNdmVMWjNNWlYzOHJVdzlQWHFCYjVsUmJzR000eFRtSHVRYXVLV1JhRklrUkJN?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Shell stock: Portfolio sale and Tri Star deal completed",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQRFZFdm5qZy00YXZNaEJtMnJlT3F0VFVBS3BvVVdOUnpNVWFIOFMtSGdHTk12LXJaSHY0WmxCOFcxVFowN3gtYm9wcGJtZmtnVnRDSksyem1hdUM4TXBLendyZ0NITzVmVmFNcFVWdnJCeU16aExEV2VpNldLY2NDa1g4NDFmMWhnSURoT3RSVzY1ajJJZjlmUnlITWQ1anFfdHZBUUI1UXU3Vm9oNGlaMTFqTHZtemJ2?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Shell stock: Shell takes FID on Sarawak gas development",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNdlB6ZVFrQjBzTktfTWRRcms3bWc3WjhiYXZDRlU3cVhhdC0zRlV4bENwOUhmY3E0a3d4NWNUMlJfUGFYNjVUY056NFRXVFpWQ1dZVkZPZjE5U3NVaWgydXZaVEtZSXJYNkRiYXBXVnhLSG9SV1lXbE9hQ1dwdnIwb0c1MXFxOGhJdzFHcmhfR0lQWjBLVkphWjJQYk9SMFYwSk1URTJMOXNKcF9wLXNFbk5TU0trQXc0?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Shell plc (SHELD.BA) Seasonal Returns Chart - Yahoo Finance",
+    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1EcW9WeEd5NVUxbFFNWlhkWFZtbm5KTndNYzZZZlFPWG5HNWoyaGsyLUR6R3lGV1g5aUZSTkVSZW0yRlQ1Uk8taFFLS1ZFVmNTQW8wQkVFQmRUM1VMU0EtbEtoLUhyYzg?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Shell bought shares to cancel them across six trading venues.",
+    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9kdmRjWlhxTmxoRkt0eFRCZDlBQ1JfemR0Z1hRS1hDbFBMUHpRSHlmMV9wdFBVTVo5b2ZXaG0yajFPVDJtUENjVlM1bFZTaUNTdFpCSVNwU2ZuZDUyNmhXQ2ZEYWpFTDMtcGNqSjdoVUp0RlNQTWpDdWh3cGNnQQ?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Piper Sandler Issues Positive Forecast for Shell (NYSE:SHEL) Stock Price",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQeERTdXZDMlVsNU1wVnc4YmF0Mmc0R0ViU3hjZm9VLWdlLU5mQkZWUVlNN3paM2Q3bW9Oc0FiemNJUjJwUTRoMkpfQXpkbUk4dGhZUHJRRGtTQmxhc0JqOFZSbzJfcnVEemNIYTdfVmNwN0tJWG8zdUlVelVnR0FJR0s0b2FXRlg4ZFI5QWgyN2YyYzFlNXVKQkJ0eW5nbnFpM1RZNmNDSWJ5MzNqMzFNcVg3TVVyOVZfR21JT0dkT0xhamFkQko4Z0hDUVM?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Shell Wins Another Year of Protest Injunctions — But When Have They Served Their Purpose? An Independent Investigation",
+    "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPZlNnUDBwXzZQSHEtQVIyUm1FdWRBcVdlLXFJRGhDZndGa1VsdXc0WXZFLXJMeDNkUGM4VndKMnVSR0dhMXM0MnpaZDIxMlFmekdwd1A0SWwwa2szTnFJYzJaVnd6bVBET01YUWNianJtUlQ4RHdVNGVWZVVFMWRNS1hIWThwRDZWOGJ5cGlBalRTUTdJblBMdEVVT21OT3plUmExa2RVWTdncHFlQW4za0M0aFlsdm1JRE94MjVkNnVoZ1c2T0VxNXhSRnltTkFHUExGdmFaZTgtTzB2RXU0c1NPRDJoZkdsTjBObFVPOA?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Shell, Equinor and PETRONAS: Inside Canada’s $14 Billion Deepwater Oil Project and Its Legally Binding Net-Zero Obligation",
+    "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOY1g2XzBnU0pOdWRRN2VodFVKbFFmR2NYTHpXa3FDZzJSdmRvZTNja1ZRaW55Szh6bGdxUnVOb1pTVnU2UUdCU1ZNQ0hXbTc5LS1oYllHUERKbUpINEktNlpSOWxFT1ZSM3J3emZvaUZmQ1NmOTNVa1B3dUxrQ3hBRFRleVlOcmVUcHYzUlpLd0VGajNVNVBwRE9uSV83MHVjX1VzUTUwUEtoSnVnUF8zV2RiYWoxZ01wQnVnSWdWVmFhWFlsMDU2VE9zLW5mLXc3ajgwc2E4Ym8zdVo3dDJ0S0lXbGVOZGRXV1hOZjlOQUI2cVk?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Shell’s Former US Trading President Loses $29 Million Bonus Appeal — But the Court Never Decided Whether the Money Was Owed",
+    "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPMmZiLW9PcFZjcmVfcUZwR0g1aGtpa1BPcGEtRU96VnBTRmNuQUVtZk9BSVRPR29aSjRyUW9Gai1rSm1ibFoxNjFfaHNkdndfWklGR0M4UXFjOTRseE1lOWZhbFhJWk9BOXljNVdwdDJwMkRNMmJXdVQ4ZXk3TWFGSnZMMGwybDdLcGo2WUVtSTVYckllR1lMQ0c5MEdiOHhnaDNCZERTVXVGY3NZTkdoYlFxNzQxcnhSYm9yU0xONUFXcmd5U1FNTWpZdTZudXRvNmc1MmtjblpYVlloQUdXcUdzUkZvRjN5VkJvb1dYMU5TallZ?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Shell’s Former Battery Business: Sonnen UK Allots £60,000 in New Shares on the Day Its Australian Sister Company Enters Liquidation",
+    "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxObTg1dmJkejFLdjZYY2xGd0N0b3BMVEZFT2wwMDZjeDhlU2ZNSjNmVUYtYTd6UHNhbTZRSktHQTFSc3pVRUxyRGdISXFNMldKMHQzQnh6RkZ6WkViTHZYb2owdzlRcW16cDUtdzJKTFFhd1pZX2M4QlY1ZmR4Tnctb2dKVS1fNWc1Z1NBWDEyT1BCLXNLNmlndllmc05PUTFjTHFCTk1mV2lMbzd4YURMcmdycktIdzlVb0pUOWJjUU9fdi0zbHJ1eHIta2N0YnlYTVRXemhMZmZ2VVNDcDdETHZjVThaRTRxVENZV0RZZ1VKakZEUWZ5VE9fSWhWV3M?oc=5"
+   }
+  ]
+ },
+ "news": {
+  "BING_NEWS": [
+   {
+    "description": "Shell faced volatility as declining global oil prices eased supply disruption fears.Institutional investors executed profit-taking after recent multi-session equity rallies and strong ...",
+    "image": null,
+    "published_at": "2026-11-02T00:15:00+00:00",
+    "source": "tradingkey",
+    "source_domain": "tradingkey.com",
+    "source_type": "BING_NEWS",
+    "title": "Shell PLC Stock (SHEL) Moved Down by 3.07% on Nov 2: What Investors Need To Know",
+    "url": "https://www.tradingkey.com/news/market-movers/262264480-market-movers-shel-20261102"
+   },
+   {
+    "description": "Morgan Stanley lifted Shell plc stock to Overweight on September 3, 2026 and raised its target to USD 101.30 from USD 81.60. The shares traded at USD 94.54 with a market cap of USD 269.97 billion.",
+    "image": null,
+    "published_at": "2026-09-20T14:18:00+00:00",
+    "source": "ad-hoc-news",
+    "source_domain": "ad-hoc-news.de",
+    "source_type": "BING_NEWS",
+    "title": "Shell plc stock gains after Morgan Stanley raises target",
+    "url": "https://www.ad-hoc-news.de/boerse/news/corporate-news/shell-plc-stock-gains-after-morgan-stanley-raises-target/70139864"
+   },
+   {
+    "description": "Shell plc stock traded at GBP 35.3960 on September 18, 2026, while the company bought 1,950,000 shares to cancel. Morgan Stanley lifted its price target on September 3, 2026. Royal Dutch Shell A (alt) ...",
+    "image": null,
+    "published_at": "2026-09-21T11:48:00+00:00",
+    "source": "ad-hoc-news",
+    "source_domain": "ad-hoc-news.de",
+    "source_type": "BING_NEWS",
+    "title": "Shell plc stock gains as buyback and analyst targets support sentiment",
+    "url": "https://www.ad-hoc-news.de/boerse/news/corporate-news/shell-plc-stock-gains-as-buyback-and-analyst-targets-support-sentiment/70145853"
+   },
+   {
+    "description": "Shell plc specializes in oil and natural gas production and distribution. Net sales break down by activity as follows: - marketing of petroleum products (41.9%): operation of a network of more than 42 ...",
+    "image": null,
+    "published_at": "2026-10-26T05:00:00+00:00",
+    "source": "MarketScreener",
+    "source_domain": "marketscreener.com",
+    "source_type": "BING_NEWS",
+    "title": "Shell plc : RBC reiterates its Neutral rating",
+    "url": "https://www.marketscreener.com/news/shell-plc-rbc-reiterates-its-neutral-rating-ce785cdcda89f324"
+   },
+   {
+    "description": "Shell plc reported earnings results for the third quarter and nine months ended September 30, 2026. For the third quarter, the company reported sales was USD 92,848 million compared to USD 68,153 ...",
+    "image": null,
+    "published_at": "2026-10-29T01:14:00+00:00",
+    "source": "MarketScreener",
+    "source_domain": "marketscreener.com",
+    "source_type": "BING_NEWS",
+    "title": "Shell plc Reports Earnings Results for the Third Quarter and Nine Months Ended September 30, 2026",
+    "url": "https://www.marketscreener.com/news/shell-plc-reports-earnings-results-for-the-third-quarter-and-nine-months-ended-september-30-2026-ce785cd3df81f726"
+   }
+  ],
+  "GOOGLE_NEWS": [
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T22:14:35+00:00",
+    "source": "Royal Dutch Shell Plc .com",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "THE SHELL LEAKS FILES — 4 DECEMBER 2026",
+    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNWmtIcVRoVHZCU0lpdXdIWGpFNHo3SWNIZmxQcm4ybmJJaktvYjB0YWJLSFc4WHRULUtXRUlhLTZCY2RJQjVFTTdKYVl2UFEtNF9Pdk1oYS1xQ3BadmVQUUhnYVVVdm9rZk9INENjQ2JwYlAyWWxkZUlkWkhMV1JMWjZqckZHdm8?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T09:30:51+00:00",
+    "source": "Yahoo! Finance Canada",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Shell plc (SHELD.BA) Seasonal Returns Chart - Yahoo Finance",
+    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1EcW9WeEd5NVUxbFFNWlhkWFZtbm5KTndNYzZZZlFPWG5HNWoyaGsyLUR6R3lGV1g5aUZSTkVSZW0yRlQ1Uk8taFFLS1ZFVmNTQW8wQkVFQmRUM1VMU0EtbEtoLUhyYzg?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T12:23:26+00:00",
+    "source": "Energy Digital",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Transaction in Own Shares",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5XczhTZENmSGdoeWdrSEdCTXlNYUNNMzRTdnFXV09yclRMSl9ydjFTRG95a0VoMzduWGQ5RmExR0Q3VFN3eU12WUczU1BOZmhxeHFVQXBlZ1NJWWM?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T00:26:02+00:00",
+    "source": "Quantisnow",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "SHEL dividend - Shell PLC dividend history & ex-dates",
+    "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFA5dDFmY25BTlZNZ3N2elktT0U5TlpoaEZ3dERvR1FNdmVMWjNNWlYzOHJVdzlQWHFCYjVsUmJzR000eFRtSHVRYXVLV1JhRklrUkJN?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T12:23:00+00:00",
+    "source": "Stock Titan",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Shell bought shares to cancel them across six trading venues.",
+    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9kdmRjWlhxTmxoRkt0eFRCZDlBQ1JfemR0Z1hRS1hDbFBMUHpRSHlmMV9wdFBVTVo5b2ZXaG0yajFPVDJtUENjVlM1bFZTaUNTdFpCSVNwU2ZuZDUyNmhXQ2ZEYWpFTDMtcGNqSjdoVUp0RlNQTWpDdWh3cGNnQQ?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T19:55:42+00:00",
+    "source": "Yahoo! Finance Canada",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Shell plc (SHEL) Options Chain - Yahoo Finance",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPR214RXJQOWpBMWV6Q1Z1aFRpR3dpdXBqOVVTUmJzbm92R2VEWndoTHB4cFI3aTl3dWN4d2hubGFiSXlRRzBWQ1dLMWlUVU5aZ1d2SVJ1TFpWeUdNb0tUdklMZmhzQ3hGTVpRdXFfVmtNZVA2YkdFRG5MbWRRLWFfenBIcEZIRVMyczBvWENrc1JIUQ?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T21:54:45+00:00",
+    "source": "EnergyNow.com",
+    "source_domain": "energynow.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Shell’s ARC Deal Seen as Win for Mark Carney’s Pro-Oil Pivot",
+    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOSWR2UUUyM1BNNmdwdDB1T1VicDRyVkhTdEFtRVNtbUpicW9JRU5iZW9OQ3pCR0YxZE14M2dqWUJPM2wycEFWY291UFdXNG9qZkdXSkNGbUJtbnZROExraFlOYlY3TWZkeUtJVjdNWEdEVEM1dGZ2T3JVQjFXMWFLREhQOWhyeW1FR2dXcE44aVlvZDA?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T16:34:04+00:00",
+    "source": "MarketBeat",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Piper Sandler Issues Positive Forecast for Shell (NYSE:SHEL) Stock Price",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQeERTdXZDMlVsNU1wVnc4YmF0Mmc0R0ViU3hjZm9VLWdlLU5mQkZWUVlNN3paM2Q3bW9Oc0FiemNJUjJwUTRoMkpfQXpkbUk4dGhZUHJRRGtTQmxhc0JqOFZSbzJfcnVEemNIYTdfVmNwN0tJWG8zdUlVelVnR0FJR0s0b2FXRlg4ZFI5QWgyN2YyYzFlNXVKQkJ0eW5nbnFpM1RZNmNDSWJ5MzNqMzFNcVg3TVVyOVZfR21JT0dkT0xhamFkQko4Z0hDUVM?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T23:54:11+00:00",
+    "source": "Seeking Alpha",
+    "source_domain": "seekingalpha.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "U.K. government decision on Rosebank oil field likely delayed to 2027 (SHEL:NYSE)",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQUnZ5aExzQjd6ajVSa3NEN3VqWFVvZFVnSFQ5dWNtcG84d3ZLZHdmYUlVRGJ2N0NOOWVYdkl0eXd2anhNZjhqUEpHTGw2UkhFU2tkVGUzTEtHSExYM05iR1ZXMmxvUE5RTUdzNE5FOTRJbkE2WUhOVEN1XzFqdmRTYkp6dW5feERtamNaRTBmQXpBQW9uTTZWNDJTeVg4SlVPTVZ4dGRnTzR2QQ?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T19:55:49+00:00",
+    "source": "Royal Dutch Shell Plc .com",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "THE SHELL LEAKS FILES — 3 DECEMBER 2026",
+    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPQVdkVE5LX19vMzZFY3ZuMktQZmRWSGpUZVQwLTEwRGhvXzZNNnJaelNWZ3pPZE16b0JqZUxYRld5RFF4YlNNTjkxN05MNzR3bGk2Rl8zNXA0aUMtRnhLYzNzUEtvUzNZYmxtVFV5YjA4UEliclpTbjlqY1BZcGJsQk9IQzVuZms?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T14:31:00+00:00",
+    "source": "kalkine.co.uk",
+    "source_domain": "kalkine.co.uk",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Shell plc (LSE:SHEL): The Latest Signals Investors Are Watching — FTSE 100 | Large-Cap Value Stock",
+    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPcjBBemVhX1pBcDVlUER5SXUxUW5iYVB0VnNrMmNjVkRZb3Ywdmh3ZTNhUEN4YnZEei0xQVQ2Q1FYUkt2bGM0OHVJQmtyOE1nU2s3dEFFUG9oR3F2cG9Nc05HLWFMWkZRQnB0cExUMlRQUk9yeC12RFpveE44bkRYUjNLTmY5bDl4N1JPay1aa09sTHJPQ1E2RVNYYXhYbm93RFBOa1FxeHBFY2tRaTZsMU04XzFkUDRUazhMZDdiN1JBUQ?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T22:30:11+00:00",
+    "source": "Royal Dutch Shell Plc .com",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Shell, Equinor and PETRONAS: Inside Canada’s $14 Billion Deepwater Oil Project and Its Legally Binding Net-Zero Obligation",
+    "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOY1g2XzBnU0pOdWRRN2VodFVKbFFmR2NYTHpXa3FDZzJSdmRvZTNja1ZRaW55Szh6bGdxUnVOb1pTVnU2UUdCU1ZNQ0hXbTc5LS1oYllHUERKbUpINEktNlpSOWxFT1ZSM3J3emZvaUZmQ1NmOTNVa1B3dUxrQ3hBRFRleVlOcmVUcHYzUlpLd0VGajNVNVBwRE9uSV83MHVjX1VzUTUwUEtoSnVnUF8zV2RiYWoxZ01wQnVnSWdWVmFhWFlsMDU2VE9zLW5mLXc3ajgwc2E4Ym8zdVo3dDJ0S0lXbGVOZGRXV1hOZjlOQUI2cVk?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T14:28:00+00:00",
+    "source": "Nasdaq",
+    "source_domain": "nasdaq.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Shell: 3 Key Takeaways for Long-Term Investors",
+    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1mUHlKNUVIRGlFRUZST1EzWjhhVFRib3RneTkzOGZuMkg0X2o1cHp4OTBKeW56ZUhVRTEwV0FwYzZ5OTZBYzR4UTBDOWxwOW1HdlVQc2FMWHpUdnhmV2QtTERsb0MwWmJpcEpZS3EzdE5XREJNdGNvVUVDcHJMQQ?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T09:47:40+00:00",
+    "source": "Royal Dutch Shell Plc .com",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Shell’s Former Battery Business: Sonnen UK Allots £60,000 in New Shares on the Day Its Australian Sister Company Enters Liquidation",
+    "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxObTg1dmJkejFLdjZYY2xGd0N0b3BMVEZFT2wwMDZjeDhlU2ZNSjNmVUYtYTd6UHNhbTZRSktHQTFSc3pVRUxyRGdISXFNMldKMHQzQnh6RkZ6WkViTHZYb2owdzlRcW16cDUtdzJKTFFhd1pZX2M4QlY1ZmR4Tnctb2dKVS1fNWc1Z1NBWDEyT1BCLXNLNmlndllmc05PUTFjTHFCTk1mV2lMbzd4YURMcmdycktIdzlVb0pUOWJjUU9fdi0zbHJ1eHIta2N0YnlYTVRXemhMZmZ2VVNDcDdETHZjVThaRTRxVENZV0RZZ1VKakZEUWZ5VE9fSWhWV3M?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T20:21:17+00:00",
+    "source": "Royal Dutch Shell Plc .com",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Shell Wins Another Year of Protest Injunctions — But When Have They Served Their Purpose? An Independent Investigation",
+    "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPZlNnUDBwXzZQSHEtQVIyUm1FdWRBcVdlLXFJRGhDZndGa1VsdXc0WXZFLXJMeDNkUGM4VndKMnVSR0dhMXM0MnpaZDIxMlFmekdwd1A0SWwwa2szTnFJYzJaVnd6bVBET01YUWNianJtUlQ4RHdVNGVWZVVFMWRNS1hIWThwRDZWOGJ5cGlBalRTUTdJblBMdEVVT21OT3plUmExa2RVWTdncHFlQW4za0M0aFlsdm1JRE94MjVkNnVoZ1c2T0VxNXhSRnltTkFHUExGdmFaZTgtTzB2RXU0c1NPRDJoZkdsTjBObFVPOA?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T12:43:00+00:00",
+    "source": "Nasdaq",
+    "source_domain": "nasdaq.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Chevron Stock Gains 39.4% YTD: Can the Rally Continue Into 2027?",
+    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQM0Y4SmhFTTdBWG9FXzA5dDZTMFBGbDQtMFltOEJ2RkMzOW1UZk1Kb25CdnpGdHZadG4yRVk0cnVOQkZQZnctM2NLOWVCc3lKSkVmaWlOZUMzVGF3N2lBNkxmOE9ibmtlZ042VU5BcHc0MV9CazJNQmlHVEVHQ0ktVjBkRDQzYjNQMF9R?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-05T08:23:27+00:00",
+    "source": "The Economic Times",
+    "source_domain": "economictimes.indiatimes.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Oil firm with Indian roots is quietly building a Nigerian empire",
+    "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxOclF6cVYwM2MzdzlZN2JvM2Y0cjlGb2xmYVNaSUwzWThBeERxWjR3NWpkUWc2d0VXR0VkVFFEZU1FU2dWVko3TFRhTWxmaHBoNTZzcDZCZ2tlZFhwaWM1YUNYcTlNR1MzZFZSaXNINDh5RzhmSTBJMWduUjNPWERHbU9sV29waUZIZkFfdnJjVUxFakRmTWNXM2tMeWExNTJocHhYaWFRSW1rRWRBdkVzMEItdUVwZmRaRWVnOUdmYm9FZzlYM1d5VFd4a3dxMUpraTRsSkg4VVkwTTlaemRKZlBGRElSalNkdTM1X1hFcldjWlhySkNIZGp6bWpvWU5Jcm1jOEx3QU3SAY4CQVVfeXFMTUpGdVdyRlhWenE1elZ6OW9mX21DUnJzTUFiUUw1elFCaUd0Z3U3RzJDWEk3UE1RS19vNEg0aW42Sk85bEczTEtIN1lmd21IbGt0MGptWENiZVBKNVc4TE9tUmt4SER5V0JEMXZLLS1ySUw3a2x6ZGx4UGg5NVl6S3JiT29RRVNiVnA4dnh5VXJ6Z0EtLTktOEpvTXdJU1BoZUw0Q1BZU0NTTkZYOS1pM3p4ODVZZER1S3lUVi1ZcDR6MkE3bkFhVmRiRGduRUZrOHhLdmJlVER0VWxGWlhDOGJiTHhKdWZOYlptNGVBNGZSUWZwRHBib0xPZDNhSnFnZFMtWUdROExra2h3cjd3?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T23:26:34+00:00",
+    "source": "Royal Dutch Shell Plc .com",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Shell’s Former US Trading President Loses $29 Million Bonus Appeal — But the Court Never Decided Whether the Money Was Owed",
+    "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPMmZiLW9PcFZjcmVfcUZwR0g1aGtpa1BPcGEtRU96VnBTRmNuQUVtZk9BSVRPR29aSjRyUW9Gai1rSm1ibFoxNjFfaHNkdndfWklGR0M4UXFjOTRseE1lOWZhbFhJWk9BOXljNVdwdDJwMkRNMmJXdVQ4ZXk3TWFGSnZMMGwybDdLcGo2WUVtSTVYckllR1lMQ0c5MEdiOHhnaDNCZERTVXVGY3NZTkdoYlFxNzQxcnhSYm9yU0xONUFXcmd5U1FNTWpZdTZudXRvNmc1MmtjblpYVlloQUdXcUdzUkZvRjN5VkJvb1dYMU5TallZ?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T15:51:59+00:00",
+    "source": "MLQ.ai",
+    "source_domain": "mlq.ai",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Equinor sells 30% stake in Canada's Bay du Nord deepwater project to Petronas ahead of 2027 FID",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxORnlCZFZGZjQ1dVQ0dUlQb3VHaG5KY1ExQmpfRnRHOFYzYzlrN3N5d0lNRUJwME9DelhoaTM1ajBaM1owTndtVDlaU243SnJMOEUxdG9ZcTJZbTg2cWU3eFB3LTdsY0E2RVZfaUpMMG1KSm56em1LTXNfWURtVFVoTnJhWHp2QXNfV0FXT1ROaC1IdGM4Z19XYkkxelZ0NDFiZlpuTUxDZjRJRFh4N0ZpUHprMHI?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T22:27:02+00:00",
+    "source": "GuruFocus",
+    "source_domain": "gurufocus.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Shell PLC (CHIX:R6C0d) Stock News, Headlines & Updates",
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBlQXFwSC1rY3FBbDVXLTlILUlvc2drMk9sMjM2YkZUTHZuYnc4ZzRWZHc3LUJCZ0NfSDREdUpJQnVEa29zSE45QUxwWnl4N2V1anFXZWtSa1lVb2xaVEww?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T12:27:55+00:00",
+    "source": "TipRanks",
+    "source_domain": "tipranks.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Shell Reports Share Purchases for Cancellation",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZGFMREx1MEN2cGh1U2tzNzdMblFyZW9ZSFVDS0Y1RGtLZndXZDU5UEJrOEF4QUNmM05kem9yVzJNN0hkVHVaekJ4T2UwUHFBeUgzOWl3RnNzNVQtb2t6bVZXTGl5S2lzbDNwVlkzWEhIRzVpRlVjYnhPengwN3FBTmh3V3RqX2pOSC1Fd2hnN2VGVDlkbFV4Z1VuNjNGWWVXWFE?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-05T11:20:31+00:00",
+    "source": "AD HOC NEWS",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Shell stock: Portfolio sale and Tri Star deal completed",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQRFZFdm5qZy00YXZNaEJtMnJlT3F0VFVBS3BvVVdOUnpNVWFIOFMtSGdHTk12LXJaSHY0WmxCOFcxVFowN3gtYm9wcGJtZmtnVnRDSksyem1hdUM4TXBLendyZ0NITzVmVmFNcFVWdnJCeU16aExEV2VpNldLY2NDa1g4NDFmMWhnSURoT3RSVzY1ajJJZjlmUnlITWQ1anFfdHZBUUI1UXU3Vm9oNGlaMTFqTHZtemJ2?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T17:04:43+00:00",
+    "source": "AD HOC NEWS",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Shell stock: Shell takes FID on Sarawak gas development",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNdlB6ZVFrQjBzTktfTWRRcms3bWc3WjhiYXZDRlU3cVhhdC0zRlV4bENwOUhmY3E0a3d4NWNUMlJfUGFYNjVUY056NFRXVFpWQ1dZVkZPZjE5U3NVaWgydXZaVEtZSXJYNkRiYXBXVnhLSG9SV1lXbE9hQ1dwdnIwb0c1MXFxOGhJdzFHcmhfR0lQWjBLVkphWjJQYk9SMFYwSk1URTJMOXNKcF9wLXNFbk5TU0trQXc0?oc=5"
+   }
+  ],
+  "YAHOO_RSS": [
+   {
+    "description": "Crude just tumbled nearly 20% in a month, yet one oil major with a battered dividend history still offers the richest payout of the group. Which of these four giants pays best, and what risk comes with it?",
+    "image": null,
+    "published_at": "2026-12-05T14:17:43+00:00",
+    "source": "247wallst.com",
+    "source_domain": "247wallst.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Want $3,700 In Passive Income? Invest $25,000 In Each of These 4 Global Oil Stocks",
+    "url": "https://247wallst.com/investing/2026/12/05/want-3700-in-passive-income-invest-25000-in-each-of-these-4-global-oil-stocks/?.tsrc=rss"
+   },
+   {
+    "description": "Oil markets rarely move on headlines alone. When tankers near the Strait of Hormuz come under attack and Brent and WTI log their strongest weekly run since October, the ripple effects stretch far beyond crude charts and into integrated giants like ExxonMobil, Shell, or BP. This article walks through three large producers exposed to the latest shipping risks and explores where the current price action might help or hurt investors. The stocks highlighted below are only a starting sample, and...",
+    "image": null,
+    "published_at": "2026-12-04T17:12:06+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Chevron Stock And Oil Majors Facing A New Test From Shipping Risks",
+    "url": "https://finance.yahoo.com/energy/articles/chevron-stock-oil-majors-facing-171206812.html?.tsrc=rss"
+   },
+   {
+    "description": "VG's strong LNG contracting and export expansion support growth as the company raises its 2026 EBITDA outlook.",
+    "image": null,
+    "published_at": "2026-12-04T16:59:00+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Venture Global Benefits From Strong LNG Contracting and Expansion",
+    "url": "https://finance.yahoo.com/energy/articles/venture-global-benefits-strong-lng-165900567.html?.tsrc=rss"
+   },
+   {
+    "description": "Portfolio restructuring and operational integration are positioning Shell to sustain returns across commodity cycles.",
+    "image": null,
+    "published_at": "2026-12-04T14:28:16+00:00",
+    "source": "fool.com",
+    "source_domain": "fool.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Shell: 3 Key Takeaways for Long-Term Investors",
+    "url": "https://www.fool.com/earnings/takeaways/2026/12/04/shell-3-key-takeaways-for-long-term-investors/?.tsrc=rss"
+   },
+   {
+    "description": "CVX's 39.4% YTD rally faces a test in 2027 as upstream expansion and cost efficiencies clash with commodity volatility and refining margin risks.",
+    "image": null,
+    "published_at": "2026-12-04T12:43:00+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Chevron Stock Gains 39.4% YTD: Can the Rally Continue Into 2027?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/chevron-stock-gains-39-4-124300794.html?.tsrc=rss"
+   },
+   {
+    "description": "Transaction in Own Shares 3 December, 2026 • • • • • • • • • • • • • • • • Shell plc (the ‘Company’) announces that on 3 December, 2026 it purchased the following number of Shares for cancellation. Aggregated information on Shares purchased according to trading venue: Date of purchaseNumber of Shares purchasedHighest price paidLowest price paid Volume weighted average price paid per shareVenueCurrency03/12/2026746,998£38.2350£37.6600£37.9431LSEGBP03/12/2026268,399£38.2300£37.6600£38.0000Chi-X (C",
+    "image": null,
+    "published_at": "2026-12-04T12:23:00+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Transaction in Own Shares",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/transaction-own-shares-122300093.html?.tsrc=rss"
+   },
+   {
+    "description": "Eli Lilly, ASML and Shell Lead BofA's Stock Picks. Their Scores Tell Different Stories",
+    "image": null,
+    "published_at": "2026-12-04T12:15:50+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Bank of America Names Eli Lilly, ASML and Shell Among the World's Most Important Stocks",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/bank-america-names-eli-lilly-121550293.html?.tsrc=rss"
+   },
+   {
+    "description": "The development targets four gas fields, encompassing Teja and Pepulut under the SK408 PSC, and Temu and Inai under the MLNG PSC.",
+    "image": null,
+    "published_at": "2026-12-04T08:41:19+00:00",
+    "source": "offshore-technology.com",
+    "source_domain": "offshore-technology.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Shell takes FID on Teja-Pepulut and Temu-Inai gas fields in Malaysia",
+    "url": "https://www.offshore-technology.com/news/shell-fid-teja-pepulut-temu-inai-gas-malaysia/?.tsrc=rss"
+   },
+   {
+    "description": "Shell Offshore, a subsidiary of Shell (LSE: SHEL), said this week that it had begun water injection at its offshore Vito development in the US Gulf of Mexico. The waterflood project is aimed at boosting oil recovery from the Vito field.",
+    "image": null,
+    "published_at": "2026-12-04T00:21:21+00:00",
+    "source": "intellinews.com",
+    "source_domain": "intellinews.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Shell begins water injection at Vito in US Gulf",
+    "url": "http://www.intellinews.com/shell-begins-water-injection-at-vito-in-us-gulf-490945/?.tsrc=rss"
+   },
+   {
+    "description": "Shell (LSE:SHEL) has drawn renewed attention after short interest in the stock dropped sharply, with bearish positions down 22.58% since mid August. This move followed Shell beating Q3 2026 earnings expectations. Shell’s recent run has been strong, with the share price delivering a 36.46% year to date share price return and a 39.35% total shareholder return over 12 months, while fresh deepwater projects, retail acquisitions and ongoing buybacks suggest investors are reassessing both growth...",
+    "image": null,
+    "published_at": "2026-12-03T22:10:38+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Shell (LSE:SHEL) Could Be 11% Undervalued On Capital Discipline Narrative",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/shell-lse-shel-could-11-221038665.html?.tsrc=rss"
+   },
+   {
+    "description": "Sintana Energy CEO Robert Bose joined Steve Darling from Proactive to discuss the company's progress throughout 2026, ongoing exploration activity in Namibia's Orange Basin and upcoming catalysts across its international oil and gas portfolio. Bose highlighted several milestones achieved during the year, including the completion of the Challenger acquisition, the company's London market listing, new industry partnerships and its expansion into Angola. A key focus of the discussion was Chevron's latest exploration well on PEL 90 offshore Namibia. Bose outlined the scale of the opportunity and e",
+    "image": null,
+    "published_at": "2026-12-03T19:35:47+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Sintana Energy eyes 2027 exploration catalysts across Namibia, Uruguay and Angola",
+    "url": "https://finance.yahoo.com/video/sintana-energy-eyes-2027-exploration-193547482.html?.tsrc=rss"
+   },
+   {
+    "description": "Key TakeawaysA $4. 7 billion fund added to Shell, NiSource and BP in the third quarter, and Shell is now its biggest position.",
+    "image": null,
+    "published_at": "2026-12-03T18:46:34+00:00",
+    "source": "tikr.com",
+    "source_domain": "tikr.com",
+    "source_type": "YAHOO_RSS",
+    "title": "A $4.7 Billion Fund Bought These 3 Dividend Stocks Last Quarter",
+    "url": "https://www.tikr.com/blog/a-4-7-billion-fund-bought-these-3-dividend-stocks-last-quarter?ref=yahoofinancedividend&tlnk=yf-261203-4hm7ww57&.tsrc=rss"
+   },
+   {
+    "description": "Energy stocks were declining premarket Thursday, with the State Street Energy Select Sector SPDR ETF",
+    "image": null,
+    "published_at": "2026-12-03T14:20:35+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Sector Update: Energy Stocks Decline Premarket Thursday",
+    "url": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-decline-premarket-142035221.html?.tsrc=rss"
+   },
+   {
+    "description": "SHEL, AMGN and WFC show solid business momentum, while ACFN and SCIA offer growth opportunities alongside execution and profitability risks.",
+    "image": null,
+    "published_at": "2026-12-03T13:52:00+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "YAHOO_RSS",
+    "title": "The Zacks Analyst Blog Highlights Shell, Amgen, Wells Fargo, Acorn Energy and SCI Engineered Materials",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/zacks-analyst-blog-highlights-shell-135200163.html?.tsrc=rss"
+   },
+   {
+    "description": "The deal more than doubles the fuel and energy firm’s company-owned convenience retail footprint in the U.S.",
+    "image": null,
+    "published_at": "2026-12-03T13:38:26+00:00",
+    "source": "cstoredive.com",
+    "source_domain": "cstoredive.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Shell completes Tri Star acquisition",
+    "url": "https://www.cstoredive.com/news/shell-completes-deal-for-tri-star/876196/?.tsrc=rss"
+   },
+   {
+    "description": "Shell, Amgen and Wells Fargo are outperforming their respective industries as LNG expansion, drug sales and the removal of an asset cap fuel growth prospects.",
+    "image": null,
+    "published_at": "2026-12-02T20:29:00+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Top Stock Reports for Shell, Amgen & Wells Fargo",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/top-stock-reports-shell-amgen-202900013.html?.tsrc=rss"
+   },
+   {
+    "description": "Energy stocks were advancing pre-bell Wednesday, with the State Street Energy Select Sector SPDR ETF",
+    "image": null,
+    "published_at": "2026-12-02T14:22:30+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Sector Update: Energy Stocks Advance Pre-Bell Wednesday",
+    "url": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-advance-pre-142230479.html?.tsrc=rss"
+   },
+   {
+    "description": "XOM targets $25 billion in earnings growth and $35 billion in cash flow growth by 2030, backed by upstream expansion, cost savings and strategic investments.",
+    "image": null,
+    "published_at": "2026-12-02T14:08:00+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Will ExxonMobil's Growth Strategy Boost Cash Flows Through 2030?",
+    "url": "https://finance.yahoo.com/energy/articles/exxonmobils-growth-strategy-boost-cash-140800905.html?.tsrc=rss"
+   }
+  ]
+ },
+ "prices": {
+  "cnbc": {
+   "change": -0.08,
+   "change_percent": -0.21,
+   "currency": "GBP",
+   "exchange": "London Stock Exchange",
+   "last_point": null,
+   "points": 0,
+   "previous_close": 37.655,
+   "price": 37.575,
+   "source": "cnbc",
+   "symbol": "SHEL.L"
+  },
+  "nasdaq": null,
+  "yahoo": {
+   "change": -0.08,
+   "change_percent": -0.212,
+   "currency": "GBP",
+   "exchange": "LSE",
+   "last_point": {
+    "close": 37.575,
+    "high": 37.95,
+    "low": 37.495,
+    "open": 37.615,
+    "ts": "2026-12-04T08:00:00Z",
+    "volume": 5972030
+   },
+   "points": 23,
+   "previous_close": 37.655,
+   "price": 37.575,
+   "source": "yahoo",
+   "symbol": "SHEL.L"
+  }
+ }
+}
