@@ -2,7 +2,7 @@
 
 Policy: [ADR-0001](adr/0001-comment-policy.md). Nothing has been deleted yet: this is the worklist for `/delete-comment`.
 
-Line numbers are as of commit `8a29854`. Re-check a verdict against the code before acting on it.
+Line numbers are as of commit `4149a33`. Re-check a verdict against the code before acting on it.
 
 ## Progress
 
