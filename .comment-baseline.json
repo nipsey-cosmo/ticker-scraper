@@ -42,7 +42,6 @@
   "backend/services/stream.py": 30,
   "backend/services/symbols.py": 39,
   "backend/services/yahoo.py": 39,
-  "backend/settings.py": 72,
   "backend/tests/conftest.py": 7,
   "backend/tests/test_api.py": 15,
   "backend/tests/test_dedup.py": 23,

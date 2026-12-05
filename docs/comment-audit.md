@@ -4,6 +4,11 @@ Policy: [ADR-0001](adr/0001-comment-policy.md). Nothing has been deleted yet: th
 
 Line numbers are as of commit `8a29854`. Re-check a verdict against the code before acting on it.
 
+## Progress
+
+- [x] All 7 Stale comments deleted
+- [x] `backend/settings.py`: ADR-0002 to ADR-0006 written, 6 pointers left; setting units moved to the `backend/README.md` table
+
 ## Summary
 
 | Category | Blocks | Lines | Action |
