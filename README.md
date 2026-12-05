@@ -45,24 +45,24 @@ to the sources being scraped.
 
 ## Quick start
 
-### The API
+### The API, in Docker (recommended)
 
-You need Python 3.12 and Postgres 18 or newer. The version floor is real:
-surrogate keys default to the built-in `uuidv7()`, which arrived in 18 and has no
-extension fallback. `docker compose up` in `backend/` brings its own.
+You need Docker. Nothing else: the image bundles Python, Postgres 18, the API
+and the background scheduler in one container.
 
 ```bash
-createdb stocky
-
-cd backend
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-poetry install
-python main.py                  # API on :5000, docs at /docs
+docker compose up -d            # API on :5000, docs at /docs
 ```
 
-That is a complete install. Follow a stock, then read its news and prices with
-any HTTP client:
+Or with plain Docker:
+
+```bash
+docker build -t stocky backend
+docker run -d --name stocky --restart unless-stopped \
+  -p 127.0.0.1:5000:5000 -v stocky-data:/data stocky
+```
+
+Follow a stock, then read its news and prices with any HTTP client:
 
 ```bash
 curl -X POST http://127.0.0.1:5000/watchlist \
@@ -72,15 +72,39 @@ curl "http://127.0.0.1:5000/stocks/AAPL/prices?days=30"
 ```
 
 `/docs` has the full schema, and the [backend README](backend/README.md#api)
-lists the route groups. There is no authentication, so the API binds to
-loopback by default.
+lists the route groups. There is no authentication, so the port is published on
+loopback only.
 
-A second terminal is optional. Without it the API still answers, with whatever
-was last scraped until you refresh a stock yourself.
+Everything the app stores lives in the `stocky-data` volume, so rebuilding or
+upgrading the image keeps your watchlist and history. `docker compose down -v`
+wipes it. Optional settings (`DSEEK`, `STOCKY_SEC_CONTACT`, any `STOCKY_*`) go
+in `backend/.env`, or `-e` / `--env-file` with `docker run`.
+
+| Variable | Effect in the container |
+|---|---|
+| `STOCKY_DB_DSN` | Use your own Postgres 18+; the bundled one is not started |
+| `STOCKY_SCHEDULER=0` | Serve the API only, no background refreshes |
+| `STOCKY_PORT` | Port inside the container (default 5000) |
+
+### The API, without Docker
+
+You need Python 3.12 and Postgres 18 or newer. The version floor is real:
+surrogate keys default to the built-in `uuidv7()`, which arrived in 18 and has no
+extension fallback.
 
 ```bash
-cd backend && python scheduler.py    # background refreshes
+createdb stocky
+
+cd backend
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+poetry install
+python main.py                  # API on :5000, docs at /docs
+python scheduler.py             # second terminal, optional: background refreshes
 ```
+
+Without the scheduler the API still answers, with whatever was last scraped
+until you refresh a stock yourself.
 
 ### The frontend (optional)
 
