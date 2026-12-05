@@ -61,8 +61,7 @@ def upsert_points(short_name: str, points, interval: str = "1d") -> int:
     if not rows_:
         return 0
     with get_connection() as conn:
-        # COALESCE on update so a later close-only write (a snapshot landing on
-        # the same slot as a bar) cannot blank an OHLC we already have.
+        # WORKAROUND: see ADR-0012
         return executemany(conn, """
             INSERT INTO prices (short_name, ts, close, interval, open, high, low, volume)
             VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
@@ -124,8 +123,6 @@ def close_on_or_before(short_name: str, ts: str) -> dict | None:
             ORDER BY ts DESC LIMIT 1
         """, (short_name, ts)))
 
-
-# ── Corporate actions ────────────────────────────────────────────────────
 
 def record_split(short_name: str, ex_date: str, numerator: float,
                  denominator: float) -> bool:
@@ -217,8 +214,6 @@ def delete_older_than(cutoff_iso: str, interval: str | None = None) -> int:
     with get_connection() as conn:
         return conn.execute(sql, params).rowcount
 
-
-# ── Intraday windows ─────────────────────────────────────────────────────
 
 INTRADAY = "5m"
 

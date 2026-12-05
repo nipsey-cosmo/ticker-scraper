@@ -49,7 +49,6 @@ describe('describeChange', () => {
   });
 
   it('describes the flag that changed, not the other one', () => {
-    // Both are off in the result, but only summaries was touched.
     const message = describeChange(
       { aiSummaries: false },
       after({ llmScraping: false, aiSummaries: false, scrapingGradesImpact: false }),

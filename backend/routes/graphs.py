@@ -31,14 +31,8 @@ router = APIRouter(prefix="/graphs", tags=["Graphs"])
 _MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun",
            "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
-# Trailing-average windows, in buckets. The example dashboard called these
-# "3-week" and "6-week" because its grid happened to be weekly; here the grid
-# changes with the timeframe, so they are 3 and 6 *buckets* and the UI labels
-# them from the bucket it was told about.
 _MA_SHORT, _MA_LONG = 3, 6
 
-
-# ── Bucketing ────────────────────────────────────────────────────────────
 
 def _bar_bucket_for(bucket: str) -> str:
     """The candle grid: never finer than a week.
@@ -104,8 +98,6 @@ def _index_of(grid: list[str]) -> dict[str, int]:
     return {key: i for i, key in enumerate(grid)}
 
 
-# ── Maths ────────────────────────────────────────────────────────────────
-
 def _trailing_mean(values: list[float | None], window: int) -> list[float | None]:
     """Trailing average over the last `window` *observations*, not the last
     `window` calendar buckets.
@@ -153,8 +145,6 @@ def _z_scores(values: list[float]) -> list[float]:
     mean = sum(values) / len(values)
     variance = sum((v - mean) ** 2 for v in values) / len(values)
     sd = variance ** 0.5
-    # A universe where every stock moved identically has no spread to divide
-    # by; every divergence is then genuinely 0, not infinite.
     return [0.0 for _ in values] if sd == 0 else [(v - mean) / sd for v in values]
 
 
@@ -197,8 +187,6 @@ def _data_through(closes_by_day: dict[str, float], sentiment_rows: list[dict]) -
     return max(days) if days else None
 
 
-# ── Shaping ──────────────────────────────────────────────────────────────
-
 def _bars(days: list[dict], grid: list[str], bucket: str) -> dict:
     """Roll daily OHLC up into the page's buckets.
 
@@ -234,8 +222,6 @@ def _bucketed_sentiment(rows: list[dict], grid: list[str], bucket: str) -> dict:
         key = _bucket_start(row["day"], bucket)
         acc = totals.setdefault(key, {"sum": 0.0, "articles": 0,
                                       "positive": 0, "negative": 0, "neutral": 0})
-        # avg × n recovers the bucket's score total, which is what a weighted
-        # mean needs; the row itself only carries the daily average.
         acc["sum"] += float(row["avg_sentiment"]) * row["articles"]
         for field in ("articles", "positive", "negative", "neutral"):
             acc[field] += row[field]
@@ -249,8 +235,6 @@ def _bucketed_sentiment(rows: list[dict], grid: list[str], bucket: str) -> dict:
             out[field].append(int(acc[field]) if acc else 0)
     return out
 
-
-# ── Endpoints ────────────────────────────────────────────────────────────
 
 DaysQuery = Query(30, ge=7, le=365)
 
@@ -274,8 +258,6 @@ def stock_graph(symbol: str, days: int = DaysQuery):
     page_bars = _bars(price_days, grid, bucket)
     sentiment = _bucketed_sentiment(sentiment_rows, grid, bucket)
 
-    # The candles get their own, coarser grid — and their own coverage counts,
-    # because the lower panel has to add up to the candle above it.
     bar_bucket = _bar_bucket_for(bucket)
     bar_grid = _grid(days, bar_bucket)
     candles = _bars(price_days, bar_grid, bar_bucket)
@@ -287,7 +269,6 @@ def stock_graph(symbol: str, days: int = DaysQuery):
         **candles,
     )
 
-    # Raw per-article scores, dropped into their bucket for the box plots.
     samples: list[list[float]] = [[] for _ in grid]
     for score in db.graphs.article_scores(symbol, since):
         index = at.get(_bucket_start(score["day"], bucket))
@@ -297,9 +278,7 @@ def stock_graph(symbol: str, days: int = DaysQuery):
     closes = page_bars["close"]
     drawdown = _drawdown(closes)
 
-    # Correlation pairs bucket-over-bucket price change with that bucket's
-    # sentiment, and only where both exist — a bucket with no coverage is not
-    # a bucket with neutral coverage.
+    # WORKAROUND: see ADR-0020
     returns_x, sentiment_y = [], []
     previous: float | None = None
     for index, close in enumerate(closes):
@@ -361,8 +340,6 @@ def universe_graph(days: int = DaysQuery):
         return UniverseGraph(bucket=bucket, buckets=grid,
                              labels=[_label(k, bucket) for k in grid], stocks=[])
 
-    # Only the closes matter here: the universe charts rank stocks by what the
-    # period did to them, and no view on this side draws a bar.
     closes: dict[str, dict[str, float]] = {}
     for row in db.graphs.daily_ohlc(symbols, since):
         closes.setdefault(row["short_name"], {})[row["day"]] = row["close"]
@@ -391,10 +368,6 @@ def universe_graph(days: int = DaysQuery):
             totalArticles=sum(series["articles"]),
         ))
 
-    # Divergence is only meaningful relative to the rest of the universe, so it
-    # is standardised across the stocks that have both numbers. Stocks missing
-    # either are left at None rather than being scored against a mean they did
-    # not contribute to.
     scorable = [s for s in stocks
                 if s.sentimentChange is not None and s.periodReturn is not None]
     if len(scorable) > 1:

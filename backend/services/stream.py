@@ -57,20 +57,13 @@ _USER_AGENT = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 
 FLUSH_SECONDS = 5
-# Also how a follow made in the API process reaches this one: the watchlist
-# is re-read from the database on the same beat.
 RESUBSCRIBE_SECONDS = 15
 MAX_BACKOFF_SECONDS = 300
 
-# marketHours on a tick. 2 is post-market; pre-market is 0, so it never arrives.
+# WORKAROUND: see ADR-0013
 _REGULAR = 1
 
-# A tick older than this by its own timestamp is a replay, not a quote. The
-# server re-sends the last tick of a shut market now and then, still flagged
-# as the regular session: ^FTSE four hours after the London close, ^N225 three
-# days after Tokyo's. Half an hour because a delayed exchange is live at a
-# distance: Tokyo ticks arrive a steady 15 minutes old, the same delayed price
-# the chart serves, and US ticks ran up to 47 s behind at the closing bell.
+# WORKAROUND: see ADR-0013
 MAX_TICK_AGE_SECONDS = 30 * 60
 
 
@@ -92,7 +85,7 @@ def run(connect=_connect, clock=time.monotonic, sleep=time.sleep) -> None:
         try:
             with connect() as ws:
                 ticks = _session(ws, clock)
-        except Exception as exc:                   # connecting or closing failed
+        except Exception as exc:
             print(f"[stream] connection failed: {type(exc).__name__}: {exc}")
         if ticks:
             delay = 1
@@ -105,8 +98,8 @@ def _session(ws, clock) -> int:
     """Stream until the connection ends, however it ends. Returns the number
     of ticks received, which is all `run` needs to judge the session."""
     ticks = 0
-    names: dict[str, list[str]] = {}          # Yahoo symbol -> short names
-    pending: dict[str, dict] = {}             # short name -> latest quote
+    names: dict[str, list[str]] = {}
+    pending: dict[str, dict] = {}
     flush_at = clock() + FLUSH_SECONDS
     subscribe_at = clock()
     try:
@@ -124,30 +117,18 @@ def _session(ws, clock) -> int:
                 tick = yahoo.parse_pricing(json.loads(raw).get("message"))
             except TimeoutError:
                 continue
-            except (ValueError, AttributeError):  # not JSON, or not an object
+            except (ValueError, AttributeError):
                 continue
             if not tick:
                 continue
             ticks += 1
 
-            # Regular session only, as prices._nasdaq_session does for the
-            # poll: an extended-hours print is not the day's price.
             if tick["market_hours"] != _REGULAR:
                 continue
-            # The tick's own clock, not the moment it arrived. The write stamps
-            # the row as updated now, and that stamp is all that hands a quiet
-            # stock back to the poll, so a replayed price must never earn it.
-            # A tick with no time at all reads as 1970 and is dropped too.
+            # WORKAROUND: see ADR-0013
             if time.time() * 1000 - tick["time"] > MAX_TICK_AGE_SECONDS * 1000:
                 continue
-            # No divisor means the symbol has not been charted since start-up.
-            # Never guess one: a wrong guess is a 100x error on a stored price.
-            #
-            # ponytail: minor-unit lines (divisor 100, e.g. SHEL.L) stay on the
-            # poll too. Whether the stream quotes them in pence or pounds is
-            # unverified — London was shut at every probe. Upgrade path: probe
-            # SHEL.L after 08:00 UTC, compare against chart regularMarketPrice,
-            # then divide here and lift this guard.
+            # WORKAROUND: see ADR-0013
             if yahoo.minor_units.get(tick["symbol"]) != 1.0:
                 continue
 
@@ -157,8 +138,7 @@ def _session(ws, clock) -> int:
                     "price": tick["price"],
                     "change": tick["change"],
                     "change_percent": tick["change_percent"],
-                    # The stream carries no currency for equities. None keeps
-                    # the stored one: bulk_set_quotes COALESCEs it.
+                    # WORKAROUND: see ADR-0013
                     "currency": None,
                 }
     except Exception as exc:
@@ -175,8 +155,6 @@ def _resubscribe(ws, names: dict[str, list[str]]) -> dict[str, list[str]]:
     """
     followed: dict[str, list[str]] = defaultdict(list)
     for row in db.watchlist.get_watchlist():
-        # Several short names can share one listing (6RJ0 and RKLB are both
-        # Rocket Lab), and a tick for RKLB must update every one of them.
         if row.get("yahoo_symbol"):
             followed[row["yahoo_symbol"]].append(row["short_name"])
 

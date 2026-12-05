@@ -1,0 +1,78 @@
+{
+  "rules": {
+    "banned_default_packages": [
+      "torch",
+      "transformers",
+      "sentence-transformers",
+      "accelerate",
+      "tensorflow",
+      "scikit-learn",
+      "scipy",
+      "pandas",
+      "selenium",
+      "playwright"
+    ],
+    "lazy_only_modules": [
+      "torch",
+      "transformers",
+      "sentence_transformers",
+      "accelerate",
+      "openai",
+      "curl_cffi"
+    ],
+    "optional_credentials": [
+      "DSEEK"
+    ],
+    "allowed_hosts": [
+      "apewisdom.io",
+      "api.deepseek.com",
+      "api.nasdaq.com",
+      "data.sec.gov",
+      "efts.sec.gov",
+      "feed.businesswire.com",
+      "feeds.finance.yahoo.com",
+      "finance.yahoo.com",
+      "finviz.com",
+      "news.google.com",
+      "query1.finance.yahoo.com",
+      "query2.finance.yahoo.com",
+      "quote.cnbc.com",
+      "seekingalpha.com",
+      "ts-api.cnbc.com",
+      "www.barrons.com",
+      "www.benzinga.com",
+      "www.bing.com",
+      "www.globenewswire.com",
+      "www.investegate.co.uk",
+      "www.marketwatch.com",
+      "www.nasdaq.com",
+      "www.prnewswire.com",
+      "www.sec.gov",
+      "www.themarketreporter.co.uk"
+    ]
+  },
+  "ratchets": {
+    "backend_required_deps": 17,
+    "backend_locked_packages": 61,
+    "frontend_runtime_deps": 6,
+    "bundle_initial_gzip_kb": 73.8,
+    "bundle_total_gzip_kb": 486.2,
+    "backend_tests_passed": 946,
+    "backend_tests_skipped": 16,
+    "frontend_tests_passed": 128,
+    "frontend_type_errors": 2
+  },
+  "perf": {
+    "darwin": {
+      "idle_rss_mb": 87.4,
+      "dedup_600_ratio": 2.189,
+      "sentiment_600_ratio": 1.392,
+      "import_ratio": 43.807,
+      "ingest_600_ratio": 2.748,
+      "api_news_feed_ratio": 0.308,
+      "api_news_trending_ratio": 0.177,
+      "api_prices_ratio": 0.266,
+      "api_stock_graph_ratio": 0.318
+    }
+  }
+}

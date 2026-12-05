@@ -22,7 +22,7 @@ import { formatPercent, formatSentiment } from '@/lib/format';
 import { navigate } from '@/lib/router';
 import { BUCKET_NOUN, DEFAULT_DAYS, TIMEFRAMES } from '@/types/graphs';
 
-/** "2026-08-02" → "2 Aug 2026". Dates from the API are already UTC days. */
+// WORKAROUND: see ADR-0011
 const readableDate = (iso: string | null): string => {
   if (!iso) return '—';
   const [year, month, day] = iso.split('-').map(Number);
@@ -40,22 +40,12 @@ const Metric = ({ label, value, note, tone }: {
   </div>
 );
 
-/**
- * The graphs desk.
- *
- * Seven charts in two halves: four that interrogate one instrument, three that
- * put every followed instrument beside each other. The stock and timeframe
- * pickers drive both — except where a chart is inherently cross-sectional, in
- * which case filtering it to one stock would leave nothing to compare.
- */
 const Graphs = () => {
   const { watchlist, error } = useWatchlist();
   const { config } = useAppConfig();
   const [days, setDays] = useState<number>(DEFAULT_DAYS);
   const [symbol, setSymbol] = useState<string | null>(null);
 
-  // The watchlist arrives a beat after the first paint, so the default lands
-  // once rather than being pinned to whatever was first in an empty array.
   useEffect(() => {
     if (!symbol && watchlist.length > 0) setSymbol(watchlist[0].symbol);
   }, [symbol, watchlist]);
@@ -73,10 +63,6 @@ const Graphs = () => {
 
   return (
     <div className="min-h-screen bg-paper">
-      {/* The same strip as the front page, so the masthead and the quotes stay
-          put when you switch tabs. The wheel and the AI button belong to the
-          front page's state, so they take you there rather than duplicating
-          two dialogs and their hooks on a page about charts. */}
       <TickerStrip
         stocks={watchlist}
         onEdit={() => navigate('/')}
@@ -123,9 +109,6 @@ const Graphs = () => {
         </div>
 
         {stock && (
-          // The grid always runs to today and the scraper's last run is usually
-          // earlier, so without the date the empty right-hand edge of every
-          // chart reads as a rendering fault.
           <p className="ft-meta shrink-0">
             {stock.buckets.length} columns, one per {bucketNoun} · data through{' '}
             {readableDate(dataThrough)}

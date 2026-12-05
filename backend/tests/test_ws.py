@@ -20,8 +20,6 @@ def test_pushes_on_db_change(client, monkeypatch):
     monkeypatch.setattr(ws_route, "COALESCE_SECONDS", 0.01)
     origin = settings.CORS_ORIGINS[0]
     with client.websocket_connect("/ws", headers={"origin": origin}) as ws:
-        # A commit on any other connection must reach the socket. The trigger
-        # is what makes that true without the writer knowing /ws exists.
         db.watchlist.add("TSLA")
         assert ws.receive_json() == {"type": "changed"}
 
@@ -43,5 +41,5 @@ def test_many_rows_in_one_statement_notify_once(temp_db):
             "publish_time": "2026-08-01T00:00:00Z",
         } for n in range(50)])
 
-        listener.execute("SELECT 1")  # round trip so notifications are read
+        listener.execute("SELECT 1")
         assert len(list(listener.notifies(timeout=2.0, stop_after=1))) == 1

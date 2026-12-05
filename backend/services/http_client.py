@@ -55,10 +55,7 @@ import httpx
 
 import settings
 
-# ── Browser fingerprints ─────────────────────────────────────────────────
-# Real, current header sets. A mismatched trio (Chrome UA + Firefox Accept +
-# no sec-ch-ua) is a stronger bot signal than an old UA, so these are kept
-# internally consistent.
+# WORKAROUND: see ADR-0005
 _FINGERPRINTS: list[dict[str, str]] = [
     {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -102,12 +99,6 @@ _BASE_HEADERS = {
     "Connection": "keep-alive",
 }
 
-# Per-host starting/ceiling request rates, requests per second. Yahoo's JSON
-# endpoints tolerate a lot; Google News throttles a scraped RSS search sooner.
-#
-# Where a host publishes a limit we honour it as a hard ceiling rather than
-# probing up into it: SEC's fair-access policy states 10 req/s, so the ceiling
-# here stays well under that.
 _HOST_RATES: dict[str, tuple[float, float]] = {
     "query1.finance.yahoo.com": (4.0, 12.0),
     "query2.finance.yahoo.com": (4.0, 12.0),
@@ -117,26 +108,20 @@ _HOST_RATES: dict[str, tuple[float, float]] = {
     "www.bing.com": (1.0, 4.0),
     "api.nasdaq.com": (1.0, 4.0),
     "www.nasdaq.com": (1.0, 3.0),
-    # SEC states 10 req/s across all its hosts *combined*, so the two are
-    # capped to share that budget rather than each claiming it.
+    # WORKAROUND: see ADR-0007
     "www.sec.gov": (2.0, 4.0),
     "data.sec.gov": (2.0, 4.0),
     "quote.cnbc.com": (2.0, 6.0),
     "ts-api.cnbc.com": (1.0, 3.0),
-    # One call an hour for the whole watchlist. It never needs headroom.
     "apewisdom.io": (0.5, 2.0),
 }
 _DEFAULT_RATE = (1.5, 4.0)
 _MIN_RATE = 0.2
-# How far behind "now" the slot cursor may start, i.e. how much of an idle
-# host's unused capacity is still spendable at once. Preserves the burst the
-# old token bucket allowed.
 _BURST_SECONDS = 1.0
 
 _THROTTLE_STATUSES = frozenset({403, 420, 429, 503})
 _RETRY_STATUSES = frozenset({408, 425, 500, 502, 504, 522, 524}) | _THROTTLE_STATUSES
 
-# Successes needed before probing a higher rate.
 _PROBE_AFTER = 8
 _PROBE_FACTOR = 1.25
 _THROTTLE_FACTOR = 0.5
@@ -168,7 +153,6 @@ class Fetched:
 class _HostState:
     rate: float
     max_rate: float
-    # Monotonic time of the next unreserved request slot. See `_acquire`.
     next_slot: float = 0.0
     consecutive_ok: int = 0
     consecutive_fail: int = 0
@@ -236,7 +220,7 @@ class _Impersonator:
         for session in sessions:
             try:
                 session.close()
-            except Exception:      # a half-open handle must not fail shutdown
+            except Exception:
                 pass
 
 
@@ -287,12 +271,7 @@ class Scraper:
                       "(poetry install --extras impersonate)")
 
         return httpx.Client(
-            # HTTP/1.1 only. Under threads h2 multiplexes every request onto one
-            # connection whose hpack dynamic table is a deque mutated without a
-            # lock, which raises "deque mutated during iteration" mid-sweep. No
-            # host here needs h2 and nothing reads response.http_version;
-            # keep-alive still reuses connections, and the pool below then has
-            # no shared per-connection state to corrupt.
+            # WORKAROUND: see ADR-0007
             http2=False,
             follow_redirects=True,
             timeout=httpx.Timeout(self.timeout, connect=min(6.0, self.timeout)),
@@ -300,8 +279,6 @@ class Scraper:
                                 max_keepalive_connections=settings.SCRAPE_CONCURRENCY),
             transport=transport,
         ), (httpx.HTTPError,)
-
-    # ── public ───────────────────────────────────────────────────────────
 
     def get(
         self,
@@ -325,7 +302,7 @@ class Scraper:
 
         for attempt in range(attempts):
             if not self._acquire(state):
-                return None  # circuit open
+                return None
 
             try:
                 response = self._client.get(
@@ -352,23 +329,11 @@ class Scraper:
                 self._sleep(_retry_after(response) or self._backoff(attempt))
                 continue
 
-            # 304: the feed is unchanged, so the copy we already hold *is* the
-            # answer. The cheapest possible poll — no body crosses the wire —
-            # and a clean signal for the limiter: the host answered, it simply
-            # had nothing new to send.
-            #
-            # If the entry has since been evicted there is no body to hand
-            # back, so this falls through and the caller gets a non-ok 304,
-            # which reads as "this source had nothing" like any other miss.
             if response.status_code == 304 and (fresh := self._revalidate(cache_key)):
                 self._on_success(state)
                 return fresh
 
-            # A 404 is a real answer, not evidence we can go faster. Letting it
-            # count made miss-heavy traffic (symbols.resolve tries up to four
-            # candidates by design) probe every host up to its ceiling.
-            # `is_success` on httpx, `ok` on curl_cffi — ask the status
-            # directly and neither name has to be true.
+            # WORKAROUND: see ADR-0007
             self._on_success(state, probe=200 <= response.status_code < 300)
             fetched = Fetched(
                 url=str(response.url),
@@ -435,8 +400,6 @@ class Scraper:
     def close(self) -> None:
         self._client.close()
 
-    # ── rate limiting / breaker ──────────────────────────────────────────
-
     def _state(self, host: str) -> _HostState:
         with self._hosts_lock:
             state = self._hosts.get(host)
@@ -463,12 +426,9 @@ class Scraper:
             state.next_slot = slot + 1.0 / state.rate
             state.requests += 1
 
-        # No jitter: it only existed to desynchronise lockstep waiters, which
-        # distinct slots now prevent by construction.
         if (wait := slot - now) > 0:
             self._sleep(wait)
-            # A queue of waiters must not all land on a host that started
-            # refusing while they slept.
+            # WORKAROUND: see ADR-0007
             with state.lock:
                 if state.blocked_until > self._clock():
                     return False
@@ -492,7 +452,6 @@ class Scraper:
             state.throttled += 1
             state.consecutive_ok = 0
             state.rate = max(_MIN_RATE, state.rate * _THROTTLE_FACTOR)
-            # A host that dislikes us may dislike this fingerprint; try another.
             state.fingerprint = (state.fingerprint + 1) % len(_FINGERPRINTS)
             if retry_after:
                 state.blocked_until = max(state.blocked_until, self._clock() + retry_after)
@@ -521,15 +480,12 @@ class Scraper:
         """Exponential with full jitter: spreads retries instead of syncing them."""
         return random.uniform(0, min(8.0, 0.6 * (2 ** attempt)))
 
-    # ── headers / cache ──────────────────────────────────────────────────
-
     def _headers(self, state: _HostState, extra: dict | None,
                  conditional: dict | None = None) -> dict:
         headers = {**_BASE_HEADERS, **_FINGERPRINTS[state.fingerprint]}
         if extra:
             headers.update(extra)
-        # Last, so a caller can never accidentally clobber a validator with a
-        # stale one of its own.
+        # WORKAROUND: see ADR-0007
         if conditional:
             headers.update(conditional)
         return headers
@@ -605,12 +561,6 @@ class Scraper:
         if self.cache_ttl <= 0:
             return
         with self._cache_lock:
-            # ponytail: entries now outlive their freshness so validators
-            # survive, which makes this a bounded store rather than a
-            # 5-minute cache. Clearing wholesale costs one uncached cycle and
-            # then rebuilds; swap for LRU eviction if that ever shows up in a
-            # profile. The realistic population is sources × watchlist, a few
-            # hundred, so the cap is a backstop and not a working limit.
             if len(self._cache) > 1024:
                 self._cache.clear()
             self._cache[key] = (self._clock() + self.cache_ttl, value)
@@ -639,7 +589,7 @@ def _retry_after(response) -> float | None:
     if not raw:
         return None
     try:
-        return max(0.0, min(120.0, float(raw)))     # cap: we'd rather fail over
+        return max(0.0, min(120.0, float(raw)))
     except ValueError:
         from normalize import now_utc, parse_datetime
         when = parse_datetime(raw)
@@ -648,5 +598,4 @@ def _retry_after(response) -> float | None:
         return max(0.0, min(120.0, (when - now_utc()).total_seconds()))
 
 
-# The shared instance. Scrapers import this.
 scraper = Scraper()

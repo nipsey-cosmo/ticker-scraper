@@ -1,0 +1,70 @@
+name: Live canary
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: canary
+  cancel-in-progress: false
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install the backend
+        working-directory: backend
+        env:
+          POETRY_VIRTUALENVS_IN_PROJECT: "true"
+        run: |
+          pip install --quiet poetry
+          poetry install --no-root --quiet
+
+      - name: Ask the live sources, once
+        id: canary
+        run: backend/.venv/bin/python scripts/canary.py --report "$RUNNER_TEMP/canary.md"
+
+      - name: Open, update or close the issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OUTCOME: ${{ steps.canary.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/canary.md"
+          open=$(gh issue list --label canary --state open --json number --jq '.[0].number // empty')
+
+          if [ "$OUTCOME" = success ]; then
+            cat "$report" >> "$GITHUB_STEP_SUMMARY"
+            if [ -n "$open" ]; then
+              gh issue close "$open" --comment "Every source answers as recorded again: $RUN_URL"
+            fi
+            exit 0
+          fi
+
+          if [ ! -s "$report" ]; then
+            printf '# Live canary did not finish\n\nIt stopped before writing a report, so this is the canary or its install, not a source.\n' > "$report"
+          fi
+          printf '\n[Run log](%s)\n' "$RUN_URL" >> "$report"
+          cat "$report" >> "$GITHUB_STEP_SUMMARY"
+
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file "$report"
+          else
+            gh label create canary --color B60205 --description "Opened by the nightly live canary" --force
+            gh issue create --label canary --title "$(head -n 1 "$report" | sed 's/^# //')" --body-file "$report"
+          fi

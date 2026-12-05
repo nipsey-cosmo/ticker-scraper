@@ -14,18 +14,6 @@ import {
 import { byImpact, formatAgeLong } from '@/lib/format';
 import type { NewsArticle } from '@/types/stock';
 
-/**
- * Holds a flag on for a minimum time after it clears.
- *
- * The API is local, so a page of 50 comes back in about 20ms — the spinner
- * would mount and unmount inside a single frame and the list would appear to
- * jump. This keeps it on screen long enough to read as loading. It delays
- * nothing: the articles render the moment they arrive, only the spinner
- * lingers.
- *
- * ponytail: a fixed floor, not a fade. If the API ever gets slow enough that
- * the floor stops mattering, delete it rather than tuning it.
- */
 const useMinimumDuration = (active: boolean, ms = 400): boolean => {
   const [held, setHeld] = useState(active);
 
@@ -43,20 +31,11 @@ const useMinimumDuration = (active: boolean, ms = 400): boolean => {
 
 interface NewsRiverProps {
   filter: FeedFilter;
-  /** Urls already printed by Trending and Latest, dropped rather than repeated. */
   shownUrls: Set<string>;
   onSelectSymbol: (symbol: string) => void;
   onOpenArticle: (article: NewsArticle) => void;
 }
 
-/**
- * "More news" — one article per row, paged forever. Doubles as the results
- * list when a search is running, which is why the heading is a prop of state
- * rather than a constant.
- *
- * The server pages by offset over a total ordering, so the only way to stop is
- * for the database to actually be out of articles.
- */
 const NewsRiver = ({ filter, shownUrls, onSelectSymbol, onOpenArticle }: NewsRiverProps) => {
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading, isError } =
     useNewsRiver(filter);
@@ -73,10 +52,7 @@ const NewsRiver = ({ filter, shownUrls, onSelectSymbol, onOpenArticle }: NewsRiv
     const node = sentinel.current;
     if (!node || !hasNextPage || isFetchingNextPage) return;
 
-    // Fires as the sentinel enters the viewport rather than 800px early. The
-    // earlier trigger made the next batch arrive before the reader could reach
-    // the end, so the list simply never appeared to load — which is the thing
-    // that reads as jarring, not the wait.
+    // WORKAROUND: see ADR-0022
     const observer = new IntersectionObserver(
       ([entry]) => entry.isIntersecting && load.current(),
       { rootMargin: '120px 0px' },
@@ -87,13 +63,9 @@ const NewsRiver = ({ filter, shownUrls, onSelectSymbol, onOpenArticle }: NewsRiv
 
   const showSpinner = useMinimumDuration(isFetchingNextPage);
   const searching = isSearching(filter);
-  // Each page is triaged as it arrives — high impact to the top of its own
-  // batch — then the batches are concatenated in arrival order. Sorting after
-  // the flatten would reorder stories the reader has already scrolled past
-  // every time a new page lands.
+  // WORKAROUND: see ADR-0022
   const articles = dedupeByUrl(
     (data?.pages ?? []).flatMap((page) => byImpact(page)).filter(
-      // A search is its own complete list — nothing above it to repeat.
       (article) => searching || !shownUrls.has(article.url),
     ),
   );
@@ -162,8 +134,7 @@ const NewsRiver = ({ filter, shownUrls, onSelectSymbol, onOpenArticle }: NewsRiv
         {!hasNextPage && articles.length > 0 && (
           <p className="ft-meta">That&rsquo;s everything we have stored.</p>
         )}
-        {/* Only "empty" once paging has actually finished — an early page can
-            be entirely filtered out by shownUrls while more are still coming. */}
+        {/* WORKAROUND: see ADR-0022 */}
         {!isLoading && !isError && !hasNextPage && articles.length === 0 && (
           <p className="text-sm text-ink-muted">
             {searching

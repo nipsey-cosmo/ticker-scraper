@@ -44,13 +44,9 @@ OUTPUT = HERE / "seed" / "catalogue.json"
 
 _YAHOO_HOSTS = ("query1.finance.yahoo.com", "query2.finance.yahoo.com")
 
-# `resolve` accepts a name match of 55, which is right when you are resolving
-# one known stock and can eyeball the answer. This sweep is unattended and its
-# output ships, so a non-exact ticker has to look much more like the same
-# company before it is believed.
+# WORKAROUND: see ADR-0015
 NAME_FLOOR = 85
 
-# Types worth seeding: what the price and news pipeline can actually work with.
 KEEP_TYPES = frozenset({"STOCK", "ETF", "FUND", "INDEX"})
 
 _progress_lock = threading.Lock()
@@ -68,21 +64,13 @@ def pending(done: dict, limit: int | None) -> list[dict]:
         rows = [dict(r) for r in conn.execute(
             "SELECT short_name, name FROM stocks ORDER BY short_name")]
 
-    # Only successes count as done. A miss is usually transient — Yahoo
-    # throttles, the scraper's circuit opens, and every lookup behind it comes
-    # back empty — so treating misses as permanent poisons the run that
-    # recorded them and every resume after it. Re-asking about a genuinely dead
-    # ticker is much cheaper than silently losing thousands of live ones.
+    # WORKAROUND: see ADR-0015
     resolved_already = {k for k, v in done.items() if v.get("resolved")}
     rows = [r for r in rows
             if r["name"] and not symbols._looks_derivative(r["name"])
             and r["short_name"] not in resolved_already]
     if not limit:
         return rows
-    # A trial run has to be a random sample, not the first N. The catalogue is
-    # ordered by symbol, so the head of it is entirely numeric-prefixed European
-    # codes (`02G`, `100H`, `123F`) — a slice of that says nothing about how the
-    # sweep will do on the tickers anyone actually searches for.
     return random.Random(0).sample(rows, min(limit, len(rows)))
 
 
@@ -98,7 +86,7 @@ def load_progress() -> dict[str, dict]:
             try:
                 record = json.loads(line)
             except ValueError:
-                continue          # half-written line from a hard kill
+                continue
             records[record["short_name"]] = record
     return records
 
@@ -141,7 +129,7 @@ def resolve_one(row: dict, handle) -> dict:
                 "name_score": result["name_score"],
                 "exact_symbol": result["exact_symbol"],
             }
-    except Exception as exc:      # one bad row must not stop the sweep
+    except Exception as exc:
         print(f"[build] {row['short_name']} errored: {type(exc).__name__}: {exc}")
 
     record = {"short_name": row["short_name"], "name": row["name"], "resolved": resolved}
@@ -151,10 +139,7 @@ def resolve_one(row: dict, handle) -> dict:
     return record
 
 
-# A throttled Yahoo answers everything with nothing, and the sweep cannot tell
-# that from a row that genuinely has no listing. This many misses in a row means
-# it is the connection, not the data: stop and let someone lower --workers
-# rather than burn through 14k rows recording garbage.
+# WORKAROUND: see ADR-0015
 MISS_STREAK_ABORT = 40
 
 
@@ -183,7 +168,7 @@ def sweep(rows: list[dict], workers: int) -> None:
         try:
             for record in pool.map(work, rows):
                 if record is None:
-                    continue                  # cancelled, not an answer
+                    continue
                 done += 1
                 if record["resolved"]:
                     hits += 1
@@ -265,8 +250,6 @@ def write_json(records: dict[str, dict]) -> dict:
     rows = [{k: best[s][k] for k in ("symbol", "name", "type", "currency")}
             for s in sorted(best)]
     with OUTPUT.open("w", encoding="utf-8") as fh:
-        # One instrument per line. Still a plain JSON array, but a regenerated
-        # file diffs row by row instead of as one 10,000-symbol blob.
         fh.write("[\n")
         fh.write(",\n".join(json.dumps(r, ensure_ascii=False) for r in rows))
         fh.write("\n]\n")
@@ -287,10 +270,7 @@ def main() -> None:
                         help="skip the sweep, just rebuild the seed from progress")
     args = parser.parse_args()
 
-    # Pin both hosts to --rate at start *and* ceiling. Capping only the ceiling
-    # would leave Yahoo starting at 4/s and coming down only via a throttle —
-    # the exact event this exists to avoid. Must happen before the first
-    # request, since `_state` reads these once per host.
+    # WORKAROUND: see ADR-0007
     for host in _YAHOO_HOSTS:
         http_client._HOST_RATES[host] = (args.rate, args.rate)
 

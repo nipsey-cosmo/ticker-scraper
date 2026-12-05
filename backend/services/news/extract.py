@@ -30,14 +30,8 @@ import settings
 
 from ..http_client import scraper
 
-# Enough for the lead and the paragraphs that carry the numbers. Whole articles
-# would bloat the rows and neither consumer reads past the first few hundred
-# characters anyway.
 _MAX_CHARS = 4000
-# Below this it is not an article. trafilatura falls back to the raw text of
-# whatever it was given, so a consent wall, a paywall stub or a bare "403
-# Forbidden" comes back looking like a successful extraction — and would then
-# be scored as the article's sentiment.
+# WORKAROUND: see ADR-0008
 _MIN_CHARS = 200
 
 
@@ -55,7 +49,7 @@ def extract_body(html: str, url: str) -> str | None:
             include_comments=False,
             include_tables=False,
         )
-    except Exception:            # a malformed page must not fail the refresh
+    except Exception:
         return None
     text = (text or "").strip()
     return text[:_MAX_CHARS] if len(text) >= _MIN_CHARS else None

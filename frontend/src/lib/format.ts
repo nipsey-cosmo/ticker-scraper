@@ -1,4 +1,3 @@
-/** Display helpers shared across components. */
 import type { Impact, NewsArticle } from '@/types/stock';
 
 const SYMBOLS: Record<string, string> = {
@@ -6,13 +5,6 @@ const SYMBOLS: Record<string, string> = {
   CAD: 'CA$', AUD: 'A$', SEK: 'kr ', NOK: 'kr ', DKK: 'kr ',
 };
 
-/**
- * Price with the right currency symbol.
- *
- * The currency matters: the same company can be quoted in dollars, pounds or
- * euros depending on which listing the price came from, and the backend already
- * converts minor units (LSE pence) to major ones.
- */
 export const formatPrice = (
   value: number | null | undefined,
   currency: string | null | undefined,
@@ -31,7 +23,6 @@ export const formatPercent = (value: number | null | undefined): string => {
   return `${value >= 0 ? '+' : ''}${value.toFixed(2)}%`;
 };
 
-/** Compact relative age: 5m, 3h, 2d. */
 export const formatAge = (iso: string | null | undefined): string => {
   if (!iso) return '';
   const then = new Date(iso).getTime();
@@ -44,7 +35,6 @@ export const formatAge = (iso: string | null | undefined): string => {
   return `${Math.round(hours / 24)}d`;
 };
 
-/** Longer relative age for datelines: "31 min ago", "2 hr ago", "3 days ago". */
 export const formatAgeLong = (iso: string | null | undefined): string => {
   if (!iso) return '';
   const then = new Date(iso).getTime();
@@ -58,42 +48,20 @@ export const formatAgeLong = (iso: string | null | undefined): string => {
   return days === 1 ? 'yesterday' : `${days} days ago`;
 };
 
-/** Up/down colour. The sign is always printed too, so colour is never the
- *  only channel carrying the direction. */
 export const changeClass = (value: number | null | undefined): string => {
   if (value === null || value === undefined || value === 0) return 'text-ink-muted';
   return value > 0 ? 'text-up' : 'text-down';
 };
 
-/**
- * Sentiment as a signed two-decimal score, e.g. "+0.42".
- *
- * Kept on the raw -1…1 scale rather than rescaled to a percentage: the number
- * appears beside a price move that *is* a percentage, and two differently
- * meaning percentages side by side invite reading one as the other.
- */
 export const formatSentiment = (value: number | null | undefined): string => {
   if (value === null || value === undefined) return '—';
   return `${value >= 0 ? '+' : ''}${value.toFixed(2)}`;
 };
 
-/**
- * Triage order: high, medium, then everything else.
- *
- * Unjudged (null) ranks with 'low' rather than above it. An article the event
- * layer never saw is not a claim that it matters — treating absence as
- * significance would float every pre-feature article to the top.
- */
 export const impactRank = (impact: Impact | null | undefined): number =>
   impact === 'high' ? 0 : impact === 'medium' ? 1 : 2;
 
-/**
- * Highest tier first, recency preserved inside each tier.
- *
- * Applied per page, not across the whole river: re-sorting the accumulated
- * list every time a page arrives would slide already-read stories out from
- * under the reader's scroll position.
- */
+// WORKAROUND: see ADR-0018
 export const byImpact = (articles: NewsArticle[]): NewsArticle[] =>
   [...articles].sort((a, b) => impactRank(a.impact) - impactRank(b.impact));
 

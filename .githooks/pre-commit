@@ -1,0 +1,5 @@
+#!/bin/sh
+# Enable with: git config core.hooksPath .githooks
+root="$(git rev-parse --show-toplevel)"
+python3 "$root/scripts/comment_ratchet.py" check || exit 1
+exec python3 "$root/scripts/gate.py"

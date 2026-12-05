@@ -514,10 +514,24 @@ Everything has a working default. No key is required.
 | `STOCKY_PRICE_REFRESH_MINUTES` | `60` | Full chart pass (daily bars, splits, dividends), open or shut |
 | `STOCKY_QUOTE_STALE_MINUTES` | `15` | Serve a stored quote under this age, refresh behind the response |
 | `STOCKY_NEWS_REFRESH_MINUTES` | `60` | News cadence |
+| `STOCKY_NEWS_FAST_MINUTES` | `2` | Fast news lane: sources where minutes matter, such as filings |
+| `STOCKY_NEWS_RETENTION_DAYS` | `120` | Articles older than this are pruned |
+| `STOCKY_SCRAPE_TIMEOUT` | `12.0` | Per-request timeout, seconds |
+| `STOCKY_SCRAPE_MAX_RETRIES` | `3` | Attempts per URL |
+| `STOCKY_SCRAPE_CONCURRENCY` | `8` | Total in-flight requests |
+| `STOCKY_SCRAPE_CACHE_TTL` | `300.0` | Response cache lifetime, seconds |
+| `STOCKY_FETCH_ARTICLE_IMAGES` | `true` | Fetch article images |
+| `STOCKY_IMAGE_FETCH_LIMIT` | `12` | Image fetches per stock per refresh |
+| `STOCKY_EXTRACT_ARTICLE_BODIES` | `true` | Extract article bodies before scoring |
+| `STOCKY_BODY_FETCH_LIMIT` | `8` | Body fetches per refresh |
+| `STOCKY_EMBED_MODEL` | empty (off) | Sentence-embedding model for the semantic dedup pass; needs `--extras semantic` |
+| `STOCKY_EMBED_SIMILARITY` | `0.82` | Cosine above which two stories are the same ([ADR-0004](../docs/adr/0004-optional-ml-extras.md)) |
+| `STOCKY_SCRAPE_IMPERSONATE` | empty (off) | curl_cffi browser fingerprint, e.g. `chrome` ([ADR-0005](../docs/adr/0005-scraper-identity.md)) |
 | `STOCKY_SENTIMENT` | `vader` | `vader` or `finbert` |
 | `STOCKY_SEED_ON_START` | `true` | Load `seed/catalogue.json` into an empty `stocks` table on startup |
 | `STOCKY_SEC_CONTACT` | none | An email address; enables SEC EDGAR |
 | `DSEEK` | none | DeepSeek key for AI summaries and impact grading |
+| `STOCKY_DEEPSEEK_URL` | `https://api.deepseek.com` | DeepSeek API base URL |
 | `STOCKY_DEEPSEEK_MODEL` | `deepseek-v4-flash` | Override when an alias is retired |
 
 The two AI toggles are not in this table on purpose: they live in the database

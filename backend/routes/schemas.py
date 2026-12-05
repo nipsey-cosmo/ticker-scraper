@@ -29,12 +29,8 @@ class Stock(BaseModel):
     change: Optional[float] = None
     changePercent: Optional[float] = None
     priceUpdatedAt: Optional[str] = None
-    # ISO date, and 'pre' | 'post' for which side of the bell. Absent for a
-    # non-US listing, which is a null rather than a failure.
     nextEarningsDate: Optional[str] = None
     nextEarningsTime: Optional[str] = None
-    # Reddit mentions now, and the 24h change. A separate signal from
-    # sentiment: loudness and tone are different axes.
     socialMentions: Optional[int] = None
     socialMentionsChange: Optional[int] = None
 
@@ -45,10 +41,7 @@ class StockList(BaseModel):
 
 class Sector(BaseModel):
     sector: str
-    # "group" is Yahoo's coarse bucket (Industrials); "industry" is the precise
-    # one (Aerospace & Defense). Both are offered as filters.
     level: str = "industry"
-    # The coarse bucket an industry belongs to; None on group rows.
     group: Optional[str] = None
     stockCount: int
 
@@ -73,14 +66,8 @@ class NewsArticle(BaseModel):
     description: Optional[str] = None
     sentiment: Optional[float] = None
     ai_summary: Optional[str] = None
-    # 'high' | 'medium' | 'low' from the event layer. None means unjudged —
-    # the article predates the feature or the LLM was unavailable — which is
-    # not the same as a judged 'low'.
     impact: Optional[str] = None
-    # Only set on /news/trending, where the ranking is the stock's price move.
     movePercent: Optional[float] = None
-    # Shared by every stock this one story touches. None is the common case:
-    # most stories are about a single company.
     storyId: Optional[UUID] = None
 
 
@@ -133,7 +120,7 @@ class BarSeries(BaseModel):
     high: list[Optional[float]]
     low: list[Optional[float]]
     close: list[Optional[float]]
-    articles: list[int]                    # the lower panel: coverage, not volume
+    articles: list[int]
 
 
 class StockGraph(BaseModel):
@@ -142,33 +129,28 @@ class StockGraph(BaseModel):
     symbol: str
     name: Optional[str] = None
     currency: Optional[str] = None
-    bucket: str                            # 'day' | 'week' | 'month'
-    buckets: list[str]                     # bucket start dates, YYYY-MM-DD
-    labels: list[str]                      # the same, pre-formatted for an axis
+    bucket: str
+    buckets: list[str]
+    labels: list[str]
     close: list[Optional[float]]
     bars: BarSeries
     maShort: list[Optional[float]]
     maLong: list[Optional[float]]
-    maShortWindow: int                     # in buckets, so the UI can label it
+    maShortWindow: int
     maLongWindow: int
-    drawdown: list[Optional[float]]        # percent below the running peak
-    sentiment: list[Optional[float]]       # article-weighted mean, −1..+1
+    drawdown: list[Optional[float]]
+    sentiment: list[Optional[float]]
     articles: list[int]
     positive: list[int]
     negative: list[int]
     neutral: list[int]
-    samples: list[list[float]]             # every scored article, per bucket
+    samples: list[list[float]]
     periodReturn: Optional[float] = None
-    # The days periodReturn actually spans — routinely narrower than the
-    # timeframe requested, because price history only goes back as far as the
-    # backfill did. The UI labels the figure with these, not with `days`.
     returnFrom: Optional[str] = None
     returnTo: Optional[str] = None
     maxDrawdown: Optional[float] = None
     correlation: Optional[float] = None
     totalArticles: int = 0
-    # Most recent day holding a price or an article. The grid always runs to
-    # today; this says where the data stops.
     dataThrough: Optional[str] = None
 
 
@@ -183,8 +165,6 @@ class UniverseStock(BaseModel):
     periodReturn: Optional[float] = None
     returnFrom: Optional[str] = None
     returnTo: Optional[str] = None
-    # z(sentiment change) − z(return), across the universe. None when the stock
-    # is missing either input.
     divergence: Optional[float] = None
     totalArticles: int = 0
 
@@ -238,8 +218,8 @@ class AppConfig(BaseModel):
     aiSummaries: bool
     keyPresent: bool
     keyRejected: bool
-    scrapingGradesImpact: bool      # llmScraping AND a usable key
-    summariesAvailable: bool        # aiSummaries AND a usable key
+    scrapingGradesImpact: bool
+    summariesAvailable: bool
 
 
 class AppConfigUpdate(BaseModel):
@@ -248,8 +228,6 @@ class AppConfigUpdate(BaseModel):
     aiSummaries: Optional[bool] = None
 
 
-# ── Mappers ──────────────────────────────────────────────────────────────
-
 def to_stock(row: dict) -> Stock:
     return Stock(
         symbol=row["short_name"],
@@ -257,8 +235,7 @@ def to_stock(row: dict) -> Stock:
         type=row.get("type"),
         sector=row.get("sector"),
         industry=row.get("industry"),
-        # The quote currency is the one the price is actually in; the catalogue
-        # currency is unreliable (Trading212 lists TSLA as EUR).
+        # WORKAROUND: see ADR-0020
         currencyCode=row.get("quote_currency") or row.get("currency_code"),
         exchange=row.get("exchange"),
         yahooSymbol=row.get("yahoo_symbol"),
@@ -324,8 +301,6 @@ def to_event(row: dict) -> EventOut:
         news_ids=row.get("news_ids") or [],
     )
 
-
-# ── Shared validation ────────────────────────────────────────────────────
 
 def parse_symbols(raw: str) -> list[str]:
     """Validate a comma-separated symbol list.

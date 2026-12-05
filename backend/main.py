@@ -32,8 +32,6 @@ from routes.ws import router as ws_router
 async def lifespan(app: FastAPI):
     db.create_tables()
     seed_catalogue.seed_if_empty()
-    # Finish any backfill interrupted by a restart, off the request path so
-    # startup isn't blocked on network I/O.
     threading.Thread(target=jobs.catch_up, name="catch-up", daemon=True).start()
     yield
     from services.http_client import scraper
@@ -52,7 +50,6 @@ app.add_middleware(
     allow_origins=settings.CORS_ORIGINS,
     allow_methods=["GET", "POST", "PUT", "DELETE"],
     allow_headers=["Content-Type"],
-    # No cookies or auth headers to send, so credentials stay off.
     allow_credentials=False,
     max_age=600,
 )

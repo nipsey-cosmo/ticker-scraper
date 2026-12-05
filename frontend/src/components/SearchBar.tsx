@@ -23,31 +23,15 @@ const SORTS: { value: SortKey; label: string }[] = [
 const controlClass =
   'border border-rule bg-paper py-1.5 pl-2 pr-6 text-xs text-ink focus:border-ftblue focus:outline-none';
 
-/**
- * The feed's control surface: news search, ticker filter, sector, sort.
- *
- * The text box searches *news* and nothing else. It used to double as a ticker
- * jump, which made Enter ambiguous — the same keystroke either searched or
- * navigated depending on an invisible highlight. Choosing a ticker is now its
- * own control, and searching a ticker's name still finds that ticker's stories
- * because the query matches the symbol column too.
- *
- * Every control resolves server-side. Filtering or sorting in the browser could
- * only ever touch the page already fetched, while looking like it covered
- * everything stored.
- */
 const SearchBar = ({ filter, onChange, onClear }: SearchBarProps) => {
   const [text, setText] = useState(filter.query);
   const [tickerQuery, setTickerQuery] = useState('');
   const { data: sectors = [] } = useSectors();
   const { watchlist } = useWatchlist();
 
-  // Keep the box in step when the filter is cleared from elsewhere on the page.
   useEffect(() => setText(filter.query), [filter.query]);
 
-  // Filtered here rather than through /stocks/search: this list is the
-  // watchlist, which is already loaded, and it must stay the watchlist — the
-  // catalogue holds 15k instruments with no stored news between them.
+  // WORKAROUND: see ADR-0015
   const tickerOptions: ComboOption[] = useMemo(() => {
     const term = tickerQuery.trim().toLowerCase();
     return watchlist
@@ -83,9 +67,7 @@ const SearchBar = ({ filter, onChange, onClear }: SearchBarProps) => {
                 runSearch();
               }
             }}
-            // A search input's native clear button empties the field but fires
-            // no Enter, so commit on change-to-empty or the results would stay
-            // up with nothing in the box.
+            // WORKAROUND: see ADR-0026
             onInput={(event) => {
               if ((event.target as HTMLInputElement).value === '') onChange({ query: '' });
             }}
@@ -94,10 +76,7 @@ const SearchBar = ({ filter, onChange, onClear }: SearchBarProps) => {
           />
         </div>
 
-        {/* A div, not a label: <button> is labelable, so wrapping the chip in
-            a <label> would rename it "Ticker" and throw away the ticker and
-            the clear hint its own content provides. The ComboBox carries its
-            own aria-label, so nothing here needs the association. */}
+        {/* WORKAROUND: see ADR-0026 */}
         <div className="flex shrink-0 items-center gap-1.5">
           <span className="text-[11px] uppercase tracking-wide text-ink-muted">Ticker</span>
           {filter.symbol ? (
@@ -134,8 +113,7 @@ const SearchBar = ({ filter, onChange, onClear }: SearchBarProps) => {
             <option value="">All sectors</option>
             {sectors.map((sector) => (
               <option key={`${sector.level}:${sector.sector}`} value={sector.sector}>
-                {/* Indented so the precise industries read as children of the
-                    coarse buckets they sit under, in a plain select. */}
+                {/* WORKAROUND: see ADR-0015 */}
                 {sector.level === 'industry' ? '  ' : ''}
                 {sector.sector} ({sector.stockCount})
               </option>

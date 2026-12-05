@@ -17,11 +17,9 @@ from .connection import executemany, get_connection, one, rows
 
 _ALLOWED_UPDATE_FIELDS = frozenset({"sentiment", "ai_summary", "image", "description", "url", "source", "source_domain", "impact"})
 
-# 16 columns per row against Postgres' 65535-parameter ceiling.
+# WORKAROUND: see ADR-0019
 _INSERT_CHUNK = 500
 
-
-# ── Write ────────────────────────────────────────────────────────────────
 
 def insert_news_many(articles: list[dict]) -> list[UUID]:
     """Insert prepared articles, skipping ones already stored for that stock.
@@ -32,14 +30,6 @@ def insert_news_many(articles: list[dict]) -> list[UUID]:
     if not articles:
         return []
 
-    # Multi-row INSERTs rather than one statement per article: each statement is
-    # a network round trip now, and a backfill stores hundreds at a time.
-    # DO NOTHING covers duplicates *within* a batch too, which the old
-    # row-at-a-time loop leaned on the unique index for.
-    #
-    # Chunked because the wire protocol caps a statement at 65535 bind
-    # parameters — at 16 columns that is 4095 rows, which a month-long backfill
-    # of a heavily covered ticker could plausibly reach.
     inserted: list[UUID] = []
     with get_connection() as conn:
         for start in range(0, len(articles), _INSERT_CHUNK):
@@ -106,25 +96,16 @@ def delete_older_than(cutoff_iso: str) -> int:
         return conn.execute("DELETE FROM news WHERE publish_time < %s", (cutoff_iso,)).rowcount
 
 
-# ── Read ─────────────────────────────────────────────────────────────────
-
 def get_news_by_id(news_id: UUID) -> dict | None:
     with get_connection() as conn:
         return one(conn.execute("SELECT * FROM news WHERE id = %s", (news_id,)))
 
 
-# Every ordering ends with `publish_time DESC, id DESC`.
-#
-# That tail is what makes offset paging safe: without a total order Postgres may
-# return ties in any order between two queries, so page 2 could repeat or skip
-# rows page 1 already showed. Sorting by sentiment alone puts thousands of
-# articles on identical scores — exactly the case where that breaks.
+# WORKAROUND: see ADR-0019
 _SORTS = {
     "recent":    "publish_time DESC, id DESC",
     "sentiment": "sentiment DESC NULLS LAST, publish_time DESC, id DESC",
     "symbol":    "short_name ASC, publish_time DESC, id DESC",
-    # "most news articles" is a property of the stock, not the article, so it
-    # ranks by how much coverage the article's ticker has in this same window.
     "coverage":  "coverage DESC, short_name ASC, publish_time DESC, id DESC",
 }
 DEFAULT_SORT = "recent"
@@ -183,12 +164,7 @@ def get_news(
 
     term = (query or "").strip()
     if term:
-        # ILIKE, not LIKE: SQLite's LIKE was case-insensitive for ASCII, so a
-        # plain port to Postgres would have quietly made every search
-        # case-sensitive.
-        #
-        # Escaped wildcards: a user searching "100%" must not get every article
-        # back. ESCAPE makes \% and \_ literal.
+        # WORKAROUND: see ADR-0015
         pattern = "%" + term.replace("\\", "\\\\").replace("%", r"\%").replace("_", r"\_") + "%"
         where.append(
             "(title ILIKE %s ESCAPE '\\' OR description ILIKE %s ESCAPE '\\' "
@@ -199,8 +175,6 @@ def get_news(
     order = _SORTS.get(sort or DEFAULT_SORT, _SORTS[DEFAULT_SORT])
     filter_sql = " AND ".join(where)
 
-    # `coverage` needs a per-ticker count over the *filtered* set, so the window
-    # is computed after the WHERE rather than over the whole table.
     select = "SELECT *"
     if order.startswith("coverage"):
         select = "SELECT *, COUNT(*) OVER (PARTITION BY short_name) AS coverage"
@@ -366,8 +340,6 @@ def source_breakdown(short_names: list[str], since: str) -> list[dict]:
             GROUP BY 1 ORDER BY article_count DESC, source
         """, [*short_names, since]))
 
-
-# ── Cross-stock story linking ────────────────────────────────────────────
 
 def link_stories(days: int = 7) -> int:
     """Give every copy of one story, across stocks, a shared `story_id`.

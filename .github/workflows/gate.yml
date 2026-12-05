@@ -1,0 +1,73 @@
+name: Gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: stocky_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install the backend
+        working-directory: backend
+        env:
+          POETRY_VIRTUALENVS_IN_PROJECT: "true"
+        run: |
+          pip install --quiet poetry
+          poetry install --no-root --quiet
+
+      - name: Install the frontend
+        working-directory: frontend
+        run: npm ci
+
+      - name: Fast, accurate, free and lightweight
+        run: python3 scripts/gate.py --full
+
+      - name: Flag changes to the gate itself
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          touched=$(gh pr diff "$PR" --name-only | grep -E '^(\.budgets\.json|scripts/(gate|bench|no_network)\.py|\.githooks/|\.github/workflows/|backend/tests/golden/)' || true)
+          if [ -n "$touched" ]; then
+            echo "::warning title=This pull request changes the gate or its recorded data::$(echo "$touched" | tr '\n' ' ')"
+            printf '## Needs a person to read\n\nThese files decide what the gate accepts:\n\n%s\n' "$(echo "$touched" | sed 's/^/- /')" >> "$GITHUB_STEP_SUMMARY"
+          fi

@@ -7,12 +7,6 @@ import { describeChange, type AppConfig, type ConfigUpdate } from '@/services/co
 
 import AiSettingsDialog from './AiSettingsDialog';
 
-/**
- * The click-to-toast path, wired exactly as Home wires it.
- *
- * The pieces are unit-tested apart; this covers the glue between them, which
- * is where "a toggle that silently does nothing" would actually live.
- */
 const BASE: AppConfig = {
   llmScraping: true,
   aiSummaries: true,
@@ -40,9 +34,6 @@ const Harness = ({ save }: { save: (patch: ConfigUpdate) => Promise<AppConfig> }
     [save, show],
   );
 
-  // Wired the way Home wires it: while the dialog is open it owns the toast,
-  // so the aria-live region is inside the portal rather than behind the
-  // aria-hidden a modal dialog stamps on the rest of the page.
   return (
     <AiSettingsDialog
       open
@@ -82,10 +73,10 @@ describe('setting an AI option raises a toast', () => {
     const save = vi.fn(async (patch: ConfigUpdate) => ({ ...BASE, ...patch }));
     render(<Harness save={save} />);
 
-    fireEvent.click(scrapingBox());            // off
+    fireEvent.click(scrapingBox());
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(/news still scrapes/i));
 
-    fireEvent.click(scrapingBox());            // back on
+    fireEvent.click(scrapingBox());
     await waitFor(() =>
       expect(screen.getByRole('status')).toHaveTextContent(/graded for impact/i),
     );
@@ -99,7 +90,6 @@ describe('setting an AI option raises a toast', () => {
 
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('AI summaries off.'));
     expect(save).toHaveBeenCalledWith({ aiSummaries: false });
-    // Scraping untouched by the summaries toggle.
     expect(scrapingBox()).toBeChecked();
   });
 
@@ -123,7 +113,6 @@ describe('setting an AI option raises a toast', () => {
     fireEvent.click(scrapingBox());
 
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(/could not save/i));
-    // And the switch snaps back to the server's state rather than lying.
     expect(scrapingBox()).toBeChecked();
   });
 });

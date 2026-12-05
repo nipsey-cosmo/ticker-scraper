@@ -26,8 +26,7 @@ def seed(path: Path = CATALOGUE) -> int:
             "shortName": row["symbol"],
             "name": row["name"],
             "type": row["type"],
-            # "" would win over the quote's own currency in `to_stock`, so an
-            # absent currency has to reach the DB as NULL, not as a blank.
+            # WORKAROUND: see ADR-0015
             "currencyCode": row.get("currency") or None,
         }
         for row in json.loads(path.read_text(encoding="utf-8"))
@@ -54,9 +53,7 @@ def seed_if_empty() -> int:
     try:
         if db.stocks.count_stocks():
             return 0
-        # Explicitly, not via `seed`'s default: a default argument binds at
-        # definition time, so overriding the module's CATALOGUE would be
-        # silently ignored.
+        # WORKAROUND: see ADR-0015
         return seed(CATALOGUE)
     except Exception as exc:
         print(f"[seed] skipped: {type(exc).__name__}: {exc}")

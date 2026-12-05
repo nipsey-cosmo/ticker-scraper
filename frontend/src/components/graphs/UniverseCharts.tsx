@@ -7,17 +7,8 @@ import { C, SENTIMENT_SCALE, layout, scoreColor } from './theme';
 
 interface Props {
   graph: UniverseGraph;
-  /** Clicking a stock in any of these switches the single-stock section. */
   onSelect?: (symbol: string) => void;
 }
-
-/**
- * The three cross-stock charts: 03 heatmap, 04 cross-section, 05 divergence.
- *
- * These deliberately show the whole watchlist rather than the selected stock —
- * they exist to put one holding in the context of the others, which a
- * per-stock filter would destroy.
- */
 
 const markerSize = (count: number) => (count > 0 ? 10 + Math.sqrt(count) * 1.1 : 8);
 
@@ -30,9 +21,7 @@ const Empty = ({ height, children }: { height: number; children: string }) => (
   </div>
 );
 
-/** Rows read top-down from most to least positive, so the current leaders are
-    the first thing the eye lands on. Plotly draws the first y entry at the
-    bottom, hence the reversal. */
+// WORKAROUND: see ADR-0024
 const byLatestSentiment = (stocks: UniverseStock[]) =>
   [...stocks]
     .filter((s) => s.totalArticles > 0)
@@ -55,8 +44,6 @@ export const SentimentHeatmap = ({ graph, onSelect }: Props) => {
         colorscale: SENTIMENT_SCALE,
         xgap: 1,
         ygap: 1,
-        // Nulls fall through to the paper behind, which is what marks a bucket
-        // with no coverage — a cell shaded neutral would claim a reading.
         hoverongaps: false,
         colorbar: {
           title: { text: 'Score', font: { size: 10 } },
@@ -82,8 +69,7 @@ export const SentimentHeatmap = ({ graph, onSelect }: Props) => {
 
   return (
     <div onClick={(event) => {
-      // Plotly's own click event would be a second listener and a second
-      // teardown; the axis label carries the ticker already.
+      // WORKAROUND: see ADR-0024
       const label = (event.target as SVGTextElement)?.textContent ?? '';
       const symbol = label.split(' · ')[0];
       if (onSelect && ordered.some((s) => s.symbol === symbol)) onSelect(symbol);
@@ -95,9 +81,7 @@ export const SentimentHeatmap = ({ graph, onSelect }: Props) => {
 };
 
 export const CrossSectionChart = ({ graph }: Props) => {
-  // Sorted by return so that neighbouring points are adjacent in the array,
-  // which is what makes alternating the label above and below the marker
-  // actually separate them. Plotly does no collision avoidance of its own.
+  // WORKAROUND: see ADR-0024
   const plotted = useMemo(
     () =>
       graph.stocks
@@ -174,9 +158,6 @@ export const DivergenceChart = ({ graph }: Props) => {
         cliponaxis: false,
         textfont: { size: 10, color: C.inkMuted },
         customdata: ranked.map((s) => [s.name ?? s.symbol, s.sentimentChange, s.periodReturn]),
-        // The sentiment palette, not the price one. Green and red would read as
-        // good and bad; divergence is neither, it is only "which side ran
-        // ahead" — and blue-means-coverage matches the heatmap above.
         marker: { color: ranked.map((s) => scoreColor(s.divergence)) },
         hovertemplate:
           '%{y} · %{customdata[0]}<br>Divergence %{x:+.2f}<br>' +

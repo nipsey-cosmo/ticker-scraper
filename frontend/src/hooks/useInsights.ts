@@ -10,8 +10,6 @@ export const useTrending = (days = 3) =>
     staleTime: STALE_TIME.insights,
   });
 
-/** Everything the Trending Tickers panel needs; gainers and losers are the
- *  two halves of the same ranked list, so one request covers both. */
 export const useMovers = (days = 3, limit = 30) =>
   useQuery({
     queryKey: ['insights', 'movers', days, limit],

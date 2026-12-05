@@ -29,8 +29,6 @@ from .publishers import domain_for
 SOURCE_TYPE = "GOOGLE_NEWS"
 _RSS = "https://news.google.com/rss/search"
 
-# Same corpus, different editions. Rotating the edition across windows spreads
-# load over two cache keys and surfaces slightly different outlet mixes.
 _EDITIONS = [
     {"hl": "en-US", "gl": "US", "ceid": "US:en"},
     {"hl": "en-GB", "gl": "GB", "ceid": "GB:en"},
@@ -115,8 +113,7 @@ def _parse(xml: str) -> list[dict]:
 
         publisher = (entry.get("source") or {}).get("title") or "Google News"
         published = parse_datetime(entry.get("published") or entry.get("updated"))
-        # Google appends " - Outlet" to every headline; strip it once here so
-        # the stored title is clean and dedup compares like with like.
+        # WORKAROUND: see ADR-0008
         if publisher and title.endswith(f" - {publisher}"):
             title = title[: -len(publisher) - 3].strip()
 

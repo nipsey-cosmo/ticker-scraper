@@ -11,19 +11,6 @@ import {
 } from './StockCharts';
 import { CrossSectionChart, DivergenceChart, SentimentHeatmap } from './UniverseCharts';
 
-/**
- * Every chart against data it will genuinely be handed.
- *
- * The empty cases are not hypothetical: the timeframe grid always runs to
- * today while the scraper's last run is usually earlier, so a 7-day view of a
- * database last filled a week ago has no prices and no articles at all. That
- * used to be the shape most likely to throw inside a Plotly trace builder,
- * where the failure is a blank page rather than an error anyone sees.
- */
-
-// Plotly draws to a real canvas/SVG and does nothing useful in jsdom. What
-// matters here is that the trace builders run without throwing and that the
-// empty branches short-circuit before reaching them.
 vi.mock('@/lib/plotly', () => ({
   default: { react: vi.fn(), purge: vi.fn(), register: vi.fn(), Plots: { resize: vi.fn() } },
 }));
@@ -69,7 +56,6 @@ const stockGraph = (overrides: Partial<StockGraph> = {}): StockGraph => ({
   ...overrides,
 });
 
-/** What the API really returns for a window that ends after the last scrape. */
 const emptyStock = (): StockGraph =>
   stockGraph({
     close: filled(3, null),
@@ -148,8 +134,6 @@ describe('single-stock charts', () => {
   });
 
   it('label the moving averages with the window and the bucket the API chose', () => {
-    // A "3-day average" on a monthly grid would be a lie; the label is built
-    // from maShortWindow and bucket rather than hardcoded.
     const { container } = render(
       <TrendRiskChart graph={stockGraph({ bucket: 'month', maShortWindow: 4 })} />,
     );

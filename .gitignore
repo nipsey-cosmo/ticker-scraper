@@ -6,9 +6,13 @@
 !.env.example
 
 # Local agent tooling and notes, deliberately not published
-.claude/
+.claude/*
+!.claude/skills/
+!.claude/agents/
 .agents/
 .continue/
 .junie/
 .marl/
 CLAUDE.md
+
+__pycache__/

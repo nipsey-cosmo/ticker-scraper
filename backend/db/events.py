@@ -56,8 +56,6 @@ def recent_events(short_name: str, days: int = 7, limit: int = 20) -> list[dict]
     return get_events([short_name], since=days_ago_iso(days), limit=limit)
 
 
-# ── Move attribution ─────────────────────────────────────────────────────
-
 def needing_attribution(settle_hours: int, max_age_days: int,
                         limit: int = 200) -> list[dict]:
     """Events whose reaction window has closed but which nobody has measured.

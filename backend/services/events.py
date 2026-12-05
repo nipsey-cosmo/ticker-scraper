@@ -32,30 +32,13 @@ from normalize import days_ago_iso
 
 from . import ai_service, calendar
 
-# Impact is a coarse tier on purpose. A confidence score or a "≈4% of quarterly
-# revenue" materiality estimate would be fake precision: we have headlines, not
-# fundamentals.
-#
-# The market reaction *is* computed, but as a window rather than a delta — see
-# `attribute_pending` below for why that distinction is the whole answer to the
-# unreliable-timestamp problem.
 IMPACTS = frozenset({"high", "medium", "low"})
 
-# An article no event claimed is, by definition, nothing materially new.
 UNCLAIMED_IMPACT = "low"
 
 _PRIOR_DAYS = 7
-_PRIOR_LIMIT = 60      # same cap summarise_stock uses
-# How many articles go into one call. Not a cap on the refresh: a batch larger
-# than this is *paged*, so every inserted article is judged and comes out with
-# a tier. Bounding the prompt matters because both the reasoning spend and the
-# wall-clock scale with it — a 60-article call already takes ~57 seconds.
-#
-# Each page is judged independently, so one slow or malformed page costs its
-# own articles a tier and no others.
-# Dropped from 60 when bodies joined the prompt (2.3): a body costs roughly
-# twice a description, so the page shrank to keep the prompt — and the ~57s
-# wall-clock a 60-article call took — where they were.
+_PRIOR_LIMIT = 60
+# WORKAROUND: see ADR-0016
 _BATCH_SIZE = 40
 _MAX_TOKENS = 900
 
@@ -153,17 +136,12 @@ def _judge(short_name: str, new_articles: list[dict], inserted_ids: set[UUID]) -
             previously_known=event["previously_known"],
             impact=event["impact"],
             news_ids=news_ids,
-            # Charged once against the first event: the call covered them all,
-            # and splitting it would imply a per-event cost that wasn't paid.
             tokens_total=tokens if not written else 0,
         )
         for news_id in news_ids:
             claimed[news_id] = _stronger(claimed.get(news_id), event["impact"])
         written.append({**event, "id": event_id, "news_ids": news_ids})
 
-    # Every article the model was shown comes out with a tier: the one its
-    # event carried, or 'low' — nothing claimed it, which is the definition of
-    # "nothing materially new here".
     for article in new_articles:
         db.news.update_news(
             article["id"], impact=claimed.get(article["id"], UNCLAIMED_IMPACT)
@@ -171,8 +149,6 @@ def _judge(short_name: str, new_articles: list[dict], inserted_ids: set[UUID]) -
 
     return written
 
-
-# ── Prompt ───────────────────────────────────────────────────────────────
 
 def _fetch(inserted_ids: list[UUID]) -> list[dict]:
     """The batch, newest first.
@@ -195,8 +171,6 @@ def _build_prompt(short_name: str, new_articles: list[dict],
 
     parts = [f"Stock: {short_name}", ""]
 
-    # The one thing the model cannot infer from headlines. Without it,
-    # "reports in three days" has to be guessed from coverage.
     upcoming = calendar.next_for(short_name)
     if upcoming:
         side = {"pre": " before the open", "post": " after the close"}
@@ -214,8 +188,6 @@ def _build_prompt(short_name: str, new_articles: list[dict],
     parts += ["", f"NEW ARTICLES ({len(new_articles)}), numbered:"]
     for n, a in enumerate(new_articles, start=1):
         line = f"{n}. [{a['publish_time'][:10]} · {a.get('source') or '?'}] {a['title']}"
-        # The extracted body where there is one, the feed's teaser otherwise.
-        # Truncated hard either way: this is the lead, not the article.
         blurb = a.get("body") or a.get("description")
         if blurb:
             line += f"\n   {blurb[:400]}"
@@ -231,8 +203,6 @@ def _prior_coverage(short_name: str, exclude: set[UUID]) -> list[str]:
     headlines = [a["title"] for a in stored if a["id"] not in exclude]
     return headlines[:_PRIOR_LIMIT]
 
-
-# ── Parsing ──────────────────────────────────────────────────────────────
 
 def _parse(text: str, article_count: int) -> list[dict] | None:
     """Validated events, or None if the reply was unusable.
@@ -251,9 +221,6 @@ def _parse(text: str, article_count: int) -> list[dict] | None:
         print(f"[events] response had no events list: {str(payload)[:120]}")
         return None
 
-    # One malformed event does not discard the rest: the useful ones are still
-    # useful, and dropping the batch would lose a genuine high-impact event to
-    # a typo in an adjacent one.
     events = []
     for raw in payload["events"]:
         event = _clean(raw, article_count)
@@ -277,8 +244,7 @@ def _clean(raw, article_count: int) -> dict | None:
     numbers = raw.get("article_numbers")
     if not isinstance(numbers, list):
         return None
-    # Out-of-range numbers are dropped rather than clamped: a hallucinated
-    # index must not silently attach an event to an unrelated article.
+    # WORKAROUND: see ADR-0016
     valid = sorted({n for n in numbers if isinstance(n, int)
                     and not isinstance(n, bool) and 1 <= n <= article_count})
     if not valid:
@@ -305,21 +271,11 @@ def _stronger(current: str | None, incoming: str) -> str:
     return max(current, incoming, key=order.index)
 
 
-# ── Did it actually move? ────────────────────────────────────────────────
-
-# Two hours of trading, counted in 5m bars so an overnight gap is not mistaken
-# for a flat reaction. Long enough for a real reaction to play out, short enough
-# that the next piece of news is usually not the thing being measured.
 _MOVE_BARS = 24
 
-# How long after an event before its window is treated as closed. Comfortably
-# more than _MOVE_BARS of trading, because those two hours are trading hours: an
-# event at Friday's close does not finish its window until Monday morning.
 _MOVE_SETTLE_HOURS = 72
 
-# Intraday bars are pruned at a fortnight (jobs.prune), so an event older than
-# that can never be attributed. Matching the two is what lets a failed
-# attribution simply age out instead of needing a "we tried" column.
+# WORKAROUND: see ADR-0016
 _MOVE_MAX_AGE_DAYS = 14
 
 
@@ -344,10 +300,10 @@ def attribute_pending() -> int:
 
     for event in pending:
         if not event["first_seen"]:
-            continue                      # backing articles gone, nothing to anchor to
+            continue
         move = measure(event["short_name"], event["first_seen"])
         if not move:
-            continue                      # no intraday cover for that window
+            continue
         db.events.set_move(event["id"], move["from_ts"], move["to_ts"],
                            move["percent"], move["volume_x"])
         attributed += 1

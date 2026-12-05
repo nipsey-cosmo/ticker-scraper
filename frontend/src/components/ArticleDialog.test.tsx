@@ -47,8 +47,6 @@ const show = (overrides: Partial<NewsArticle> = {}) => {
 
 describe('ArticleDialog', () => {
   it('always offers a way out to the original source', () => {
-    // The dialog replaced the headline's outbound link, so if this goes
-    // missing the article becomes unreachable rather than merely unstyled.
     show();
     const link = screen.getByRole('link', { name: /Read the full article/ });
     expect(link).toHaveAttribute('href', ARTICLE.url);
@@ -67,7 +65,6 @@ describe('ArticleDialog', () => {
   });
 
   it('says so plainly when nothing was published with the article', () => {
-    // 91% of stored articles land here, so this is the common case, not an edge.
     show();
     expect(screen.getByText(/No summary was published/)).toBeInTheDocument();
   });

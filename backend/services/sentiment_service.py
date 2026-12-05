@@ -22,16 +22,12 @@ from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 import db
 import settings
 
-# VADER's scale is roughly -4 … +4 per token. These are the terms that decide a
-# financial headline's direction, with the polarity they carry *in markets*.
 FINANCE_LEXICON: dict[str, float] = {
-    # results vs expectations — the most common headline pattern there is
     "beat": 2.6, "beats": 2.6, "beating": 2.4, "topped": 2.2, "tops": 2.2,
     "exceeded": 2.4, "exceeds": 2.4, "surpassed": 2.4, "surpasses": 2.4,
     "miss": -2.6, "misses": -2.6, "missed": -2.6, "missing": -2.0,
     "shortfall": -2.6, "disappointing": -2.6, "disappoints": -2.6,
     "inline": 0.0, "in-line": 0.0,
-    # price action
     "surge": 2.8, "surges": 2.8, "surged": 2.8, "surging": 2.8,
     "soar": 3.0, "soars": 3.0, "soared": 3.0, "soaring": 3.0,
     "rally": 2.4, "rallies": 2.4, "rallied": 2.4, "rallying": 2.4,
@@ -56,18 +52,15 @@ FINANCE_LEXICON: dict[str, float] = {
     "crash": -3.4, "crashes": -3.4, "crashed": -3.4,
     "collapse": -3.4, "collapses": -3.4, "collapsed": -3.4,
     "correction": -1.6,
-    # analyst actions
     "upgrade": 2.6, "upgrades": 2.6, "upgraded": 2.6,
     "downgrade": -2.6, "downgrades": -2.6, "downgraded": -2.6,
     "overweight": 1.8, "underweight": -1.8,
     "initiated": 0.6, "reiterated": 0.4, "bullish": 2.6, "bearish": -2.6,
-    # guidance and capital
     "buyback": 2.2, "buybacks": 2.2, "repurchase": 1.8,
     "dividend": 1.6, "profit": 1.8, "profits": 1.8, "profitable": 2.2,
     "loss": -1.8, "losses": -1.8,
     "writedown": -2.4, "write-down": -2.4, "impairment": -2.2,
     "growth": 1.8, "expansion": 1.6, "dilution": -2.0,
-    # corporate events
     "acquisition": 1.4, "acquires": 1.4, "merger": 1.2, "takeover": 1.6,
     "partnership": 1.6, "contract": 1.4, "wins": 2.0, "won": 1.8,
     "awarded": 2.0, "approval": 2.2, "approved": 2.2,
@@ -85,19 +78,13 @@ FINANCE_LEXICON: dict[str, float] = {
     "headwinds": -1.8, "tailwinds": 1.8, "uncertainty": -1.4,
     "resignation": -1.6, "resigns": -1.6, "ousted": -2.4,
     "offering": -1.2,
-    # Direction words. Absent from stock VADER, yet "Is Down 7.6%" is the most
-    # common way a headline states the only fact that matters.
     "down": -1.8, "up": 1.4, "higher": 1.8, "lower": -1.8,
     "upside": 1.8, "downside": -1.8, "upbeat": 2.0, "downbeat": -2.0,
     "record": 1.2, "deal": 0.8, "halving": -1.4, "doubling": 1.8,
-    # hedges that VADER reads as positive but which only soften a claim
     "could": 0.0, "may": 0.0, "might": 0.0, "should": 0.0,
 }
 
-# VADER splits on whitespace, so a multi-word lexicon entry never matches.
-# These phrases are collapsed to a single token first (see _collapse_phrases),
-# which is the only way to score the cases where the phrase means the opposite
-# of its parts: "cuts dividend" is bad news built from a positive noun.
+# WORKAROUND: see ADR-0017
 PHRASE_LEXICON: dict[str, float] = {
     "raises guidance": 3.2, "raised guidance": 3.2, "guidance raised": 3.2,
     "lifts guidance": 3.2, "boosts guidance": 3.2, "hikes guidance": 3.0,
@@ -129,7 +116,6 @@ PHRASE_LEXICON: dict[str, float] = {
     "deal collapses": -3.0, "deal falls apart": -3.0, "talks collapse": -2.8,
 }
 
-# Words VADER scores but which carry no market direction, so they add noise.
 NEUTRALISE = ("share", "shares", "stock", "stocks", "market", "markets",
               "trading", "trade", "trades", "hold", "holds", "holding",
               "top", "best", "worst", "big", "great")
@@ -146,7 +132,6 @@ def _get_vader() -> SentimentIntensityAnalyzer:
         if _vader is None:
             analyzer = SentimentIntensityAnalyzer()
             analyzer.lexicon.update(FINANCE_LEXICON)
-            # Phrases enter the lexicon under their collapsed single-token form.
             analyzer.lexicon.update(
                 {_collapsed(phrase): value for phrase, value in PHRASE_LEXICON.items()}
             )
@@ -160,15 +145,10 @@ def _collapsed(phrase: str) -> str:
     return phrase.replace(" ", "_").replace("-", "_")
 
 
-# Verb/noun pairs that routinely take a qualifier between them: "raises
-# *earnings* guidance", "cuts its *full-year* guidance", "beats *analyst*
-# estimates". Matching only the contiguous phrase missed all of those, so these
-# families tolerate up to two intervening words. The rest stay strict, because
-# loosening "short seller" or "profit taking" would invent signal.
+# WORKAROUND: see ADR-0017
 _FLEXIBLE_HEADS = ("guidance", "dividend", "price target", "estimates", "expectations")
 
-# Three, not two: a hyphenated qualifier ("its full-year guidance") counts as
-# three word tokens once the hyphen is treated as a separator.
+# WORKAROUND: see ADR-0017
 _GAP = r"[\s\-]+(?:\w+[\s\-]+){0,3}"
 
 
@@ -180,7 +160,7 @@ def _phrase_regex(phrase: str) -> str:
     return escaped
 
 
-# Longest first, so "cuts price target" wins over "price target".
+# WORKAROUND: see ADR-0017
 _PHRASE_PATTERN = re.compile(
     "|".join(
         _phrase_regex(p) for p in sorted(PHRASE_LEXICON, key=len, reverse=True)
@@ -188,7 +168,6 @@ _PHRASE_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
-# Which lexicon entry a matched span maps to, once qualifiers are dropped.
 _PHRASE_BY_WORDS = {
     tuple(phrase.replace("-", " ").split()): phrase for phrase in PHRASE_LEXICON
 }
@@ -203,7 +182,6 @@ def _resolve_phrase(matched: str) -> str:
     words = matched.lower().replace("-", " ").split()
     if tuple(words) in _PHRASE_BY_WORDS:
         return _collapsed(_PHRASE_BY_WORDS[tuple(words)])
-    # Qualifiers were skipped: the first and last words carry the meaning.
     candidate = (words[0], words[-1])
     if candidate in _PHRASE_BY_WORDS:
         return _collapsed(_PHRASE_BY_WORDS[candidate])
@@ -291,19 +269,13 @@ def _finbert_scores(texts: list[str]) -> list[float]:
         elif label == "negative":
             scores.append(round(-confidence, 3))
         else:
-            # FinBERT's "neutral" is often just low confidence. Let the tuned
-            # lexicon break the tie when it feels strongly.
+            # WORKAROUND: see ADR-0017
             fallback = analyzer.polarity_scores(text or "")["compound"]
             scores.append(round(fallback, 3) if abs(fallback) > 0.5 else 0.0)
     return scores
 
 
-# ── DB-facing helpers ────────────────────────────────────────────────────
-
-# The headline states the fact; descriptions are often syndication boilerplate
-# ("find out what this means for your portfolio"), so they get a light vote
-# rather than an equal one. Scoring them equally flipped
-# "Rocket Lab Is Down 7.6%" positive.
+# WORKAROUND: see ADR-0017
 _TITLE_WEIGHT = 0.75
 
 

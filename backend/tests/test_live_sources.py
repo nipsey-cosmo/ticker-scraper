@@ -27,8 +27,6 @@ from services import calendar, prices, social, yahoo
 from services.news import (bing_news, finviz, google_news, nasdaq_news,
                            rns, sec_edgar, sitemaps, wires, yahoo_news)
 
-# Liquid, US-listed, and covered by everything. A quiet ticker would make an
-# empty result ambiguous, which is exactly what these tests exist to avoid.
 TICKER = "AAPL"
 COMPANY = "Apple Inc."
 
@@ -81,8 +79,6 @@ class TestNewsSources:
     def test_sec_edgar_full_text(self):
         if not settings.sec_enabled():
             pytest.skip("STOCKY_SEC_CONTACT not set")
-        # Not `_plausible`: a week with nobody naming Apple in a 10-K is a real
-        # answer, so this asks whether the index answers, not whether it hit.
         assert isinstance(sec_edgar.full_text(TICKER, COMPANY), list)
 
     def test_rns(self):

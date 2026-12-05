@@ -17,7 +17,6 @@ interface TrendingTickersProps {
 
 const ROWS = 6;
 
-/** What the right-hand column of a row shows: price move, or sentiment. */
 type Metric = 'price' | 'sentiment';
 
 const MoverRow = ({
@@ -106,16 +105,6 @@ const Panel = ({
   </div>
 );
 
-/**
- * Top gainers and losers — the two halves of one ranked list.
- *
- * Scope is the watchlist, because that is the only universe with stored
- * quotes. Calling it a market-wide leaderboard would be a lie the data cannot
- * back.
- *
- * Not sticky itself: Home pins the whole rail, so that the pinned-ticker panel
- * above this one stays on screen too.
- */
 const TrendingTickers = ({ filter, onSelectSymbol }: TrendingTickersProps) => {
   const { data: movers = [], isLoading, isError } = useMovers();
 
@@ -123,9 +112,7 @@ const TrendingTickers = ({ filter, onSelectSymbol }: TrendingTickersProps) => {
     const priced = movers.filter(
       (m) => m.changePercent !== null && m.changePercent !== undefined,
     );
-    // Separate filter: a stock can have a quote and no scored coverage, or
-    // coverage and no quote. Reusing `priced` here would silently drop the
-    // second kind from the sentiment tables.
+    // WORKAROUND: see ADR-0017
     const scored = movers.filter((m) => m.sentiment !== null && m.sentiment !== undefined);
     return {
       gainers: priced
@@ -176,9 +163,6 @@ const TrendingTickers = ({ filter, onSelectSymbol }: TrendingTickersProps) => {
             onSelectSymbol={onSelectSymbol}
           />
 
-          {/* Sentiment is a different ranking of the same stocks, not a
-              different set — a stock can be down on the day and still be the
-              best-covered story, which is exactly the divergence worth seeing. */}
           <div className="border-t-2 border-ink-strong pt-3">
             <p className="ft-meta">Ranked by news sentiment instead of price</p>
           </div>

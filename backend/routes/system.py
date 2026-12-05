@@ -73,9 +73,6 @@ def health():
         "ai_summaries": _ai_state(),
         "impact_grading": "enabled" if events.enabled() else "disabled",
         "scrapers": scraper.stats(),
-        # What each source actually returned, which the per-host counters
-        # above cannot show: a scraper whose selector has gone stale answers
-        # 200 every time and contributes nothing.
         "sources": db.sources.yields(days=7),
     }
 

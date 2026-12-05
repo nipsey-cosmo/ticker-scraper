@@ -18,8 +18,6 @@ def aggregate_day(date: str | None = None) -> int:
     """Roll one UTC day of scored articles into stock_sentiment_history."""
     date = date or day_str()
     with get_connection() as conn:
-        # COUNT(*) FILTER, not SUM(<boolean>): SQLite let you add booleans as
-        # 1/0, Postgres does not.
         return conn.execute(f"""
             INSERT INTO stock_sentiment_history
                 (short_name, date, avg_sentiment, article_count,

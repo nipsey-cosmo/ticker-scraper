@@ -3,7 +3,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { linkProps, navigate, usePath } from './router';
 
-/** Restore the path between tests — jsdom keeps one history per file. */
 afterEach(() => window.history.pushState(null, '', '/'));
 
 const clickEvent = (overrides: Partial<MouseEvent> = {}) => ({
@@ -55,7 +54,6 @@ describe('router', () => {
   });
 
   it('leaves modified clicks to the browser', () => {
-    // Ctrl/cmd-click opens a new tab, and hijacking it would break that.
     for (const modifier of ['metaKey', 'ctrlKey', 'shiftKey', 'altKey'] as const) {
       const event = clickEvent({ [modifier]: true });
       linkProps('/graphs').onClick(event);

@@ -13,22 +13,14 @@ import settings
 from normalize import days_ago_iso, markets_open
 from services import calendar, events, news, prices, sentiment_service, social
 
-# One backfill per symbol at a time. Adding a stock twice in quick succession
-# would otherwise fan out two identical month-long scrapes.
 _backfilling: set[str] = set()
 _backfill_lock = threading.Lock()
 
-# Monotonic stamp of the last full chart pass, for the hourly cadence. Minus
-# infinity, not 0.0: the monotonic clock can start near zero, so a machine up
-# for less than an hour would otherwise skip the start-up pass when shut.
+# WORKAROUND: see ADR-0003
 _last_price_refresh = float("-inf")
 
-# A fortnight of 5m bars. Long enough that every event reaches its attribution
-# window with bars still on disk, short enough that the table stays small.
 INTRADAY_RETENTION_DAYS = 14
 
-
-# ── Scheduled ────────────────────────────────────────────────────────────
 
 def refresh_quotes() -> dict:
     """Every minute. Spark quotes while a market is open; nothing otherwise."""
@@ -123,19 +115,12 @@ def prune() -> dict:
     """Daily. Keep the DB bounded."""
     articles = news.prune()
     points = db.prices.delete_older_than(days_ago_iso(400))
-    # 5m bars get their own far shorter window. At ~78 rows per stock per
-    # trading day they would be the largest table in the database inside a
-    # month, and nothing reads them once an event is past attributing.
     intraday = db.prices.delete_older_than(
         days_ago_iso(INTRADAY_RETENTION_DAYS), interval=db.prices.INTRADAY)
-    # /health only ever asks for the last week of yields; a year of daily rows
-    # per source is already generous for looking back at when a source died.
     yields = db.sources.delete_older_than(days_ago_iso(365)[:10])
     return {"articles": articles, "price_points": points,
             "intraday_points": intraday, "source_yields": yields}
 
-
-# ── On demand ────────────────────────────────────────────────────────────
 
 def backfill_stock(short_name: str, days: int | None = None) -> dict:
     """Everything a newly followed stock needs, in one go.
@@ -187,10 +172,6 @@ def catch_up() -> dict:
 def refresh_all() -> dict:
     """Manual full refresh, exposed on POST /refresh."""
     return {
-        # Not refresh_prices() while a market is open. Off the hour that tick
-        # only walks stale quotes, and whoever pressed refresh wants the bars,
-        # splits and dividends too. Shut, the hourly gate still applies: the
-        # price cannot move, so a second press has nothing new to fetch.
         "prices": (prices.refresh_watchlist(range_="5d") if markets_open()
                    else refresh_prices()),
         "intraday": refresh_intraday(),

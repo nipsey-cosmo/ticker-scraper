@@ -47,8 +47,7 @@ _FEEDS = (
 )
 _MAX_ENTRIES = 60
 
-# Matched to the fast lane's cadence: shorter and a single sweep would refetch
-# halfway through, longer and the lane would be serving the previous tick.
+# WORKAROUND: see ADR-0007
 _TTL = settings.NEWS_FAST_MINUTES * 60
 
 _LANGUAGE_SEGMENT = re.compile(r"/([a-z]{2})(?=/|$)")

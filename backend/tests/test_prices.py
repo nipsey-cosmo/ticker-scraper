@@ -52,8 +52,8 @@ class TestCurrencyNormalisation:
         assert yahoo.normalise_currency("GBP") == ("GBP", 1.0)
 
     @pytest.mark.parametrize("code,expected", [
-        ("ILA", ("ILS", 100.0)),      # agorot
-        ("ZAC", ("ZAR", 100.0)),      # cents
+        ("ILA", ("ILS", 100.0)),
+        ("ZAC", ("ZAR", 100.0)),
         ("USD", ("USD", 1.0)),
         ("EUR", ("EUR", 1.0)),
     ])
@@ -90,7 +90,6 @@ class TestParseChart:
         assert parsed["price"] == pytest.approx(33.235)
         assert parsed["previous_close"] == pytest.approx(32.345)
         assert parsed["points"][-1]["close"] == pytest.approx(33.235)
-        # Percentage change must be unaffected by the unit conversion.
         assert parsed["change_percent"] == pytest.approx(2.752, abs=1e-2)
 
     def test_market_holidays_with_null_closes_are_skipped(self):
@@ -239,7 +238,6 @@ class TestSplitAdjustment:
         bars = db.prices.get_history("AAPL", "2026-07-01", interval="1d")
         assert [b["close"] for b in bars] == [100.0, 110.0]
         assert [b["high"] for b in bars] == [101.0, 111.0]
-        # Four times the shares at a quarter of the price.
         assert [b["volume"] for b in bars] == [40_000_000, 48_000_000]
 
     def test_applying_the_same_split_twice_changes_nothing(self, stocked_db):
@@ -249,7 +247,7 @@ class TestSplitAdjustment:
         prices._store("AAPL", self._quote())
         after_once = db.prices.get_history("AAPL", "2026-07-01", interval="1d")
 
-        for _ in range(3):                       # three more refreshes carry it
+        for _ in range(3):
             prices._store("AAPL", self._quote())
 
         assert db.prices.get_history("AAPL", "2026-07-01", interval="1d") == after_once
@@ -288,8 +286,6 @@ class TestSplitAdjustment:
         assert stored[0]["amount"] == 0.24 and stored[0]["currency"] == "USD"
 
 
-# A live SHEL.L answer, trimmed to three bars. Prices are strings in the quote's
-# units (pence here), oldest first, and the response names no currency.
 CNBC_BARS = {
     "barData": {
         "priceBars": [
@@ -309,7 +305,6 @@ CNBC_BARS = {
                        "endTime": "20261123235959", "adjusted": "UNADJUSTED"},
 }
 
-# An unknown symbol is an HTTP 200 carrying this, with no `barData` at all.
 CNBC_UNKNOWN = {
     "requestDetails": {"symbol": "NOPE.ZZ", "startTime": "20261110000000",
                        "endTime": "20261123235959", "adjusted": "UNADJUSTED"},
@@ -371,11 +366,9 @@ class TestCnbcHistory:
         bars = prices._cnbc_history("SHEL.L")
         assert bars[-1]["close"] == 35.745
         assert len(urls) == 1
-        # Unadjusted, and whole-day stamps so the URL is the same all day.
         assert re.search(r"/bars/SHEL-GB/1D/\d{8}000000/\d{8}235959/unadjusted/",
                          urls[0])
 
-    # CNBC's live record for TEVA.TA, trimmed: agorot, labelled as shekels.
     TEL_AVIV = {"symbol": "TEVA.TA", "last": "13,270.00",
                 "previous_day_closing": "13,210.00", "change": "60.00",
                 "currencyCode": "ILS", "countryCode": "IL",
@@ -428,8 +421,6 @@ class TestHistoryBackfill:
 
     @pytest.fixture(autouse=True)
     def _nothing_asked_yet(self, monkeypatch):
-        # The once-a-day memo is a module global; without this, one test's ask
-        # would silence the next test's.
         monkeypatch.setattr(prices, "_history_asked", {})
 
     @staticmethod
@@ -522,8 +513,6 @@ class TestHistoryBackfill:
         assert prices.get_quote("AAPL")["source"] == "cnbc"
         assert not called
 
-    # A 4:1 split on 2026-07-26. Unadjusted, the bar before it is on the old
-    # scale and the bar after on the new one.
     UNADJUSTED = [
         {"ts": "2026-07-24T00:00:00Z", "close": 400.0, "high": 404.0,
          "volume": 10_000_000},
@@ -645,9 +634,6 @@ class TestCnbcSymbolCandidates:
         assert prices._cnbc_candidates("XYZ.QQ") == ["XYZ.QQ"]
 
 
-# Real Nasdaq shape. The two blocks swap meaning with the session: once the
-# bell goes, `primaryData` becomes the extended-hours print and `secondaryData`
-# holds the regular close.
 NASDAQ_AFTER_HOURS = {"data": {
     "symbol": "AAPL", "exchange": "NASDAQ-GS", "marketStatus": "After-Hours",
     "primaryData": {
@@ -776,8 +762,6 @@ class TestStoring:
         assert db.prices.latest("AAPL")["close"] == 339.00
 
 
-# ── Spark batch quotes ───────────────────────────────────────────────────
-
 def spark_entry(symbol, **chart):
     """One spark result: a chart node wrapped under the symbol it answers."""
     node = chart_payload(**chart)["chart"]["result"][0]
@@ -834,7 +818,7 @@ class TestSpark:
             chunk = params["symbols"].split(",")
             asked.append(chunk)
             if len(asked) == 2:
-                return None                            # this chunk fails
+                return None
             return spark_payload(*(spark_entry(s) for s in chunk))
 
         monkeypatch.setattr(yahoo, "_try_hosts", fake)
@@ -866,8 +850,8 @@ class TestSparkQuotes:
         assert row["price"] == 70.0 and row["price_change"] == 2.0
         assert row["price_updated_at"]
         assert db.stocks.get_stock("RKLB") is None
-        assert db.stocks.get_stock("AAPL")["price"] == 338.19      # not answered
-        assert db.prices.latest("6RJ0")["close"] == 70.0           # the snapshot
+        assert db.stocks.get_stock("AAPL")["price"] == 338.19
+        assert db.prices.latest("6RJ0")["close"] == 70.0
         for interval in ("1d", db.prices.INTRADAY):
             assert db.prices.get_history("6RJ0", "2000-01-01", interval=interval) == []
 
@@ -893,8 +877,8 @@ class TestSparkQuotes:
         ])
         db.stocks.set_resolution("RKLB", "RKLB", "NMS", None)
         db.watchlist.add("RKLB")
-        db.watchlist.add("TSLA")                       # followed, never resolved
-        db.watchlist.add("GHOST")                      # followed, not in the catalogue
+        db.watchlist.add("TSLA")
+        db.watchlist.add("GHOST")
 
         asked = []
         rklb = yahoo.parse_chart(chart_payload(price=70.0, previous=68.0))
@@ -922,11 +906,8 @@ class TestSparkQuotes:
         assert jobs.refresh_quotes() == {"updated": ["AAPL"]}
 
 
-# ── Intraday bars and move attribution (3.1) ─────────────────────────────
-
-# 2026-08-27, a Thursday. 13:30–20:00 UTC is the New York regular session.
-SESSION_OPEN = 1787837400     # 13:30:00Z
-SESSION_CLOSE = 1787860800    # 20:00:00Z
+SESSION_OPEN = 1787837400
+SESSION_CLOSE = 1787860800
 
 
 def intraday_payload(stamps, closes, volumes=None, session=True):
@@ -994,7 +975,6 @@ class TestSessionFilter:
     def test_a_bar_outside_the_session_is_not_stored(self, stocked_db, monkeypatch):
         import db
 
-        # 13:20Z is pre-market; the other three are inside the session.
         stamps = [SESSION_OPEN - 600, SESSION_OPEN, SESSION_OPEN + 300, SESSION_OPEN + 600]
         payload = intraday_payload(stamps, [99.0, 100.0, 101.0, 102.0])
         monkeypatch.setattr(yahoo, "_try_hosts", lambda *a, **kw: payload)
@@ -1012,7 +992,6 @@ class TestSessionFilter:
         way, so the hours are what gets compared."""
         import db
 
-        # Bars from the 26th; the payload's session block names the 27th.
         yesterday = [SESSION_OPEN - 86400 + i * 300 for i in range(3)]
         payload = intraday_payload(yesterday, [100.0, 101.0, 102.0])
         monkeypatch.setattr(yahoo, "_try_hosts", lambda *a, **kw: payload)
@@ -1028,9 +1007,9 @@ class TestSessionFilter:
         chart = {
             "session": {"start": "2026-08-26T23:00:00Z", "end": "2026-08-27T06:00:00Z"},
             "points": [
-                {"ts": "2026-08-26T23:30:00Z", "close": 1.0},   # in
-                {"ts": "2026-08-27T05:30:00Z", "close": 2.0},   # in
-                {"ts": "2026-08-27T12:00:00Z", "close": 3.0},   # out
+                {"ts": "2026-08-26T23:30:00Z", "close": 1.0},
+                {"ts": "2026-08-27T05:30:00Z", "close": 2.0},
+                {"ts": "2026-08-27T12:00:00Z", "close": 3.0},
             ],
         }
         assert [b["close"] for b in prices.in_session(chart)] == [1.0, 2.0]
@@ -1073,14 +1052,10 @@ class TestMoveAttribution:
 
         db.prices.upsert_points("AAPL", bars(), interval="5m")
 
-        # 14:02Z lands inside the 14:00 bar, which is the base: the last price
-        # before anyone could have read the story.
         move = events.measure("AAPL", "2026-08-27T14:02:00Z")
 
         assert move["from_ts"] == "2026-08-27T14:00:00Z"
-        # 24 bars on from 14:00 is 16:00 — two hours of trading.
         assert move["to_ts"] == "2026-08-27T16:00:00Z"
-        # Base 103.0, end 115.0.
         assert move["percent"] == pytest.approx(11.65, abs=0.01)
 
     def test_the_window_is_counted_in_bars_not_clock_time(self, stocked_db):
@@ -1092,8 +1067,6 @@ class TestMoveAttribution:
             "AAPL", bars(count=6) + bars(count=24, start_close=110.0, day="2026-08-28"),
             interval="5m")
 
-        # News after the first day's last bar. A two-hour clock window would
-        # find nothing and report 0%; a 24-bar window crosses into the next day.
         move = events.measure("AAPL", "2026-08-27T14:30:00Z")
 
         assert move["from_ts"] == "2026-08-27T13:55:00Z"
@@ -1143,7 +1116,6 @@ class TestMoveAttribution:
         event_id = db.events.insert_event(
             "AAPL", headline="Beat", why_it_matters="Revenue",
             impact="high", news_ids=news_ids)
-        # Backdate past the settle window so the event is eligible.
         with db.get_connection() as conn:
             conn.execute("UPDATE events SET created_at = %s WHERE id = %s",
                          (days_ago_iso(4), event_id))
@@ -1154,7 +1126,6 @@ class TestMoveAttribution:
         assert stored["move_from_ts"] == "2026-08-27T14:00:00Z"
         assert stored["move_to_ts"] == "2026-08-27T16:00:00Z"
         assert stored["move_percent"] == pytest.approx(11.65, abs=0.01)
-        # Measured once. A second pass must not re-examine it.
         assert events.attribute_pending() == 0
 
     def test_an_event_inside_its_window_is_left_alone(self, stocked_db):
@@ -1192,12 +1163,12 @@ class TestIntradayRetention:
         from normalize import days_ago_iso
 
         db.prices.upsert_points("AAPL", [
-            (days_ago_iso(20), 100.0),        # old 5m — dropped
-            (days_ago_iso(3), 101.0),         # recent 5m — kept
+            (days_ago_iso(20), 100.0),
+            (days_ago_iso(3), 101.0),
         ], interval="5m")
         db.prices.upsert_points("AAPL", [
-            (days_ago_iso(500), 90.0),        # old daily — dropped
-            (days_ago_iso(20), 95.0),         # daily inside the 5m window — kept
+            (days_ago_iso(500), 90.0),
+            (days_ago_iso(20), 95.0),
         ], interval="1d")
 
         pruned = jobs.prune()
@@ -1245,8 +1216,6 @@ class TestPriceCadence:
 
         now = [start]
         monkeypatch.setattr(jobs, "time", SimpleNamespace(monotonic=lambda: now[0]))
-        # Left at its module default, so the start-up case tests the real
-        # initial value; setattr only makes sure the test's stamps are undone.
         monkeypatch.setattr(jobs, "_last_price_refresh", jobs._last_price_refresh)
         return now
 
@@ -1262,7 +1231,6 @@ class TestPriceCadence:
     def test_closed_market_ticks_stay_hourly(self, monkeypatch):
         import jobs
 
-        # Five seconds after boot: the start-up pass must still run.
         now = self._clock(monkeypatch, 5.0)
         calls = self._passes(monkeypatch)
         monkeypatch.setattr(jobs, "markets_open", lambda: False)
@@ -1283,7 +1251,7 @@ class TestPriceCadence:
         calls = self._passes(monkeypatch)
         monkeypatch.setattr(jobs, "markets_open", lambda: True)
 
-        for _ in range(13):                    # an hour of five-minute ticks
+        for _ in range(13):
             jobs.refresh_prices()
             now[0] += 300
 
@@ -1303,7 +1271,7 @@ class TestPriceCadence:
                       "refresh_earnings", "refresh_social"):
             monkeypatch.setattr(jobs, other, lambda: None)
 
-        jobs.refresh_prices()                  # the hourly pass has just run
+        jobs.refresh_prices()
         now[0] += 300
         jobs.refresh_all()
 
@@ -1337,7 +1305,7 @@ class TestPriceCadence:
         from normalize import now_utc, to_iso
 
         now = self._clock(monkeypatch, 10_000.0)
-        monkeypatch.setattr(jobs, "_last_price_refresh", now[0])   # not due
+        monkeypatch.setattr(jobs, "_last_price_refresh", now[0])
         monkeypatch.setattr(jobs, "markets_open", lambda: True)
         walked = []
         monkeypatch.setattr(prices, "refresh_stock",
@@ -1347,7 +1315,6 @@ class TestPriceCadence:
         jobs.refresh_prices()
         assert walked == ["6RJ0"]
 
-        # A minute past two spark intervals.
         age = timedelta(minutes=2 * settings.QUOTE_REFRESH_MINUTES + 1)
         with db.get_connection() as conn:
             conn.execute("UPDATE stocks SET price_updated_at = %s WHERE short_name = 'AAPL'",

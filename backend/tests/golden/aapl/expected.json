@@ -1,0 +1,3186 @@
+{
+ "dedup": {
+  "dropped": {
+   "churn": 6,
+   "duplicate_story": 7,
+   "duplicate_url": 1,
+   "off_topic": 52,
+   "other_stock": 2
+  },
+  "kept": [
+   {
+    "relevance": "direct",
+    "source_domain": "businesswire.com",
+    "title": "Apple reveals the winners of the 2026 App Store Awards",
+    "url": "https://www.businesswire.com/news/home/20261203617462/en/"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "bloomberg.com",
+    "title": "Anthropic, Apple Join Call to Overhaul Encryption on AI Risk",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPMC1KdkRQblJsZ2dZekxIZTJJaWlNbGZpdDl0SXpsSzcyc09MZDFvYXJfQnJpWENXMDFmOFFldzVFVlZuRU0xSzB2ZmlCcU41S3dFYmVwR041TUg3YmxJNGotQXVlaHFmQnl4LVh6YVhhamVQZEhuNDgzN2hSUFNkR3dSOHFXT2xZcENmQnMzWGZZazNGNkhKME5ubnF4V2dFQXdKUF92UlVCRUZOOTlYWU1Raw?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "bloomberg.com",
+    "title": "Apple Fans Wish Company Went Further With New Product(RED) Line",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNUkliejMxNGEtRzhmSkw4WERJYzFqTWtxejlYOVpDbDBIWld5WnFBM0JXMVpJYlR2NFA1VDl2UlZ6Q1JLbUJpbEN5VUtLd1VLdVhMUG1RbzN0N3JnWklhY2xwdTZua0JiYWt1LWZmQ1U3UV92V1J6Rm8xSzQ4REk3em9hLVNna3BqOFpnY0NBcW10cGRRN2FCNk9BMG5wQVVEYVFkd183VTFqeG93M3NsT18zcHFBYkhCeFRTRzlqb2VfNEw3?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "barrons.com",
+    "title": "Apple Stock Isn't Just an Anti-AI Haven. It's an All-Purpose Winner.",
+    "url": "https://www.barrons.com/articles/apple-stock-price-ai-winner-d9e7198e?mod=bar_FV"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "barrons.com",
+    "title": "Anthropic Has a Path to Be the Next Apple. There's a Darker Path Too.",
+    "url": "https://www.barrons.com/articles/anthropic-apple-arm-stocks-ai-tech-0ab1bd49?mod=bar_FV"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "nasdaq.com",
+    "title": "Grab These 4 ETFs to Own Apple Like Warren Buffett",
+    "url": "https://www.nasdaq.com/articles/grab-these-4-etfs-own-apple-warren-buffett"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "nasdaq.com",
+    "title": "1 Stat That Makes Apple Hard to Ignore This December",
+    "url": "https://www.nasdaq.com/articles/1-stat-makes-apple-hard-ignore-december"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "nasdaq.com",
+    "title": "Why Is Apple the Only $5 Trillion Company on the Planet?",
+    "url": "https://www.nasdaq.com/articles/why-apple-only-5-trillion-company-planet"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "nasdaq.com",
+    "title": "Apple Says Over 400,000 Apps Are Optimized For IPhone Duo",
+    "url": "https://www.nasdaq.com/articles/apple-says-over-400000-apps-are-optimized-iphone-duo"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "nasdaq.com",
+    "title": "Apple IPhone 18, 18e Rumored To Share A20 Chipset And 9GB RAM",
+    "url": "https://www.nasdaq.com/articles/apple-iphone-18-18e-rumored-share-a20-chipset-and-9gb-ram"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "nasdaq.com",
+    "title": "Apple Wins UK Supreme Court Appeal In $502 Mln Optis Patent Dispute",
+    "url": "https://www.nasdaq.com/articles/apple-wins-uk-supreme-court-appeal-502-mln-optis-patent-dispute"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "nasdaq.com",
+    "title": "Apple and Nvidia Can't Make Their Chips Without This Foundry Company. Here's Why Its Stock Could Soar.",
+    "url": "https://www.nasdaq.com/articles/apple-and-nvidia-cant-make-their-chips-without-foundry-company-heres-why-its-stock-could"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "nasdaq.com",
+    "title": "Warren Buffett Said He Didn't Understand Tech. Here's How Apple Became Berkshire Hathaway's Biggest Winner of All Time.",
+    "url": "https://www.nasdaq.com/articles/warren-buffett-said-he-didnt-understand-tech-heres-how-apple-became-berkshire-hathaways"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finance.yahoo.com",
+    "title": "Apple's Biggest Cash Cow Faces Bold New Threat From Meta",
+    "url": "https://finance.yahoo.com/technology/articles/apples-biggest-cash-cow-faces-201619883.html?.tsrc=rss"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finance.yahoo.com",
+    "title": "Apple Inc. (AAPL) Stock Price, News, Quote & History",
+    "url": "https://news.google.com/rss/articles/CBMi7gJBVV95cUxOLXU3RGJZcUozU1JQWUoyckFtdFNRRi1SV2V5eGYzd3QzZEV3cnA1cEZVMmJFSzRjME8ybFVtVHRpb1BVckxmeV9jX2xpZk1iV0hjWUo2LV95cWdZa1dqajRfQkFoejQtbmltb1dvZ0ZKRmZ6dnlSZy1zcjJ1NlRQVnd2Um4yZVB3QjMwOVRPTWJFX0JJcWYzRUxVSVpva1RUbnc4c0U4TFRUNExnSnBOeFVwMENMd0MwWVYtSW10N24xVTdqWmV0WW1rZWxkdVo4emNjbVNRUlVydDlsS0FiWVUzRFNKRzFBamZacWFSZWxXOGNnX3E0WVlHQzRUb0kxUFUtMVFBNmpodDFZSTcwM0t1ekdFNmRNUW5teGh5YlZmY05Xam9uVm9WaS04NW5CZkhkV3BBdm1PRHdSaTBvdFFnSzNTZktscGk3bVdXTTdkR0JsZjltd2lpb2xqMmdrNGU4QzRaa194bm9BU2c?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finance.yahoo.com",
+    "title": "HSBC India launches Apple Pay for credit card customers",
+    "url": "https://finance.yahoo.com/news/hsbc-india-launches-apple-pay-114735674.html"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finance.yahoo.com",
+    "title": "Scoop: Apple explores selling its products through AI chatbots",
+    "url": "https://finance.yahoo.com/technology/ai/articles/scoop-apple-explores-selling-products-210807048.html"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finance.yahoo.com",
+    "title": "Apple, Google, Microsoft Urge Encryption Overhaul Over AI Threat",
+    "url": "https://finance.yahoo.com/technology/ai/articles/apple-google-microsoft-urge-encryption-151928005.html"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finance.yahoo.com",
+    "title": "Michael Burry bets against Apple, Coca-Cola, JPMorgan and Costco",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-bets-against-apple-164400195.html"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "investors.com",
+    "title": "Apple, Amgen Lead 5 Dow Jones Stocks Holding In Or Near Buy Zones",
+    "url": "https://www.investors.com/news/apple-stock-amgen-dow-jones-stocks-buy-points-bullish-traits?mod=IBD_FV"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finance.yahoo.com",
+    "title": "AI Chip Stocks Swung WildlyWhile Warren Buffetts Apple Climbed 26%",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/ai-chip-stocks-swung-wildly-204129003.html"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finance.yahoo.com",
+    "title": "Apple (AAPL) Stock Could Be 31% Overvalued Following Encryption Push",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWThrTmRmeXVjczJ0RlplemJVMUpzZUxMR0FLcnFjT28zbWNNRmd4SjFoWGtvYmZaUHdzamp6bmhsOUJQV2t2R2kzQlpycmt2SThuZmt6VnU1a2FKMlE5S0t1MHBhcDBQWG9nNmY4cTVhd0NNTFBCTEhjRThuZzM3N2RvbVBCOHVMdXlUcWVBd3gzMms1?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finance.yahoo.com",
+    "title": "Apple chair and former CEO Tim Cook says Buffett was 'one of a kind'",
+    "url": "https://finance.yahoo.com/technology/article/apple-chair-and-former-ceo-tim-cook-says-buffett-was-one-of-a-kind-000542396.html"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finance.yahoo.com",
+    "title": "2027 smartphone market outlook: Apple to outperform as shipments fall 5%",
+    "url": "https://finance.yahoo.com/technology/articles/2027-smartphone-market-outlook-apple-003322633.html"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finance.yahoo.com",
+    "title": "Why is Apple (AAPL) One of the Most Favored Dow Jones Names for Hedge Funds?",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNdmNSdGlJYnhuRGZ6OVdSaUhLM3JUUi05dUN4UDRBWlhkX20yR2hiSUExV3RPZEZKbWFpbjcxNVVKSFVraC1DdVE4RWFjMHI4UXVIcjdjSFNrQVI0ajdEZXBKR2xTdVJnVjZUdVlEUGtXUzUzMG1hc3NNSktxdkpBQzEyakc0Q1AyYkRwMmJLVGhJZw?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finance.yahoo.com",
+    "title": "Apple wins appeal against $502 million lump sum in UK patent dispute with Optis",
+    "url": "https://finance.yahoo.com/technology/articles/apple-wins-appeal-against-502-100947688.html"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finance.yahoo.com",
+    "title": "Ex-Apple veterans hit $2.2B valuation with backing from Arm for AI chip startup",
+    "url": "https://finance.yahoo.com/technology/ai/articles/ex-apple-veterans-hit-2-130004349.html"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finance.yahoo.com",
+    "title": "OpenAI Reportedly Fires Back At Apple Over Trade Secrets And Hardware Suppliers",
+    "url": "https://finance.yahoo.com/technology/ai/articles/openai-reportedly-fires-back-apple-201353708.html"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finance.yahoo.com",
+    "title": "Apple Wins UK Supreme Court Appeal Over $502M Patent Fee, Fresh Royalty Review Ordered",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-wins-uk-supreme-court-135923870.html"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finance.yahoo.com",
+    "title": "OpenAI accuses Apple of sabotaging its hardware plans by flexing its supply chain muscle",
+    "url": "https://finance.yahoo.com/technology/ai/articles/openai-accuses-apple-sabotaging-hardware-150213381.html"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finance.yahoo.com",
+    "title": "SPCX, AAPL, NVDA, VZ, PLTR: Why Retail Traders Couldnt Take Their Eyes Off These Stocks Last Week",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/spcx-aapl-nvda-vz-pltr-014802717.html"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finance.yahoo.com",
+    "title": "Cybersecurity Stocks Surge As Apple, Google And Other Tech Giants Back Encryption Upgrades Amid AI Threats",
+    "url": "https://finance.yahoo.com/technology/ai/articles/cybersecurity-stocks-surge-apple-google-110956772.html"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "benzinga.com",
+    "title": "Apple’s Former Design Chief Now Building Meta’s iPhone Challenger",
+    "url": "https://www.benzinga.com/trading-ideas/long-ideas/26/12/63880894/apple-chief-building-meta-iphone-challenger"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "fool.com",
+    "title": "Warren Buffett's Greatest Lesson to Investors Powered His Biggest-Ever Win -- and Still Rings True Today",
+    "url": "https://www.fool.com/investing/2026/12/04/warren-buffett-s-greatest-lesson-to-investors-powered-his-biggest-ever-win-and-still-rings-true-today/?.tsrc=rss"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "benzinga.com",
+    "title": "Apple's Former Design Chief Is Building Meta's iPhone Rival - Apple (NASDAQ:AAPL), Meta Platforms (NASDAQ",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOUFBWZ1RicjJXeElxMWJ3a1VzSkozd2hhYlpITk5DRl9qUUxyaE1tZU9xbnR5R1ZLc2hnMXg1aWljcFY2ZHNPakEwRGs3UkdhcC15SG80VGZaUUhpVk1VQThHQVhtUTNrZlQ1cXVJaThmeWR3TWFjUzEtdGpjaWlxdmxHVTZENXFqMnE5bEdMT1A2V0x3dklpRDMwbkgxTE50cnV1d1NUT044U1NH?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "benzinga.com",
+    "title": "Warren Buffett Dies, Payrolls Turn Negative, Bitcoin Sinks: This Week On Wall Street - Apple (NASDAQ:AAPL",
+    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQU2Q3cW5oRHA1X0ZrS2ZCR1dZUGxhNXZfYmVQOEZyMzlJWFp4Y01KNW1MRjVrcm1iM1lsYUZ0MWFmS1gtc3V4V25qY1JEQzFWcG1ZX1ZXTl9kSndJMGh2bUNKZjdvYnRDV2JoeElNb1ZQZmRPRWpqSHEtcHE2S3lLangzS09yZlpDOGpKZ1RGU1NmZDNGczBySWVHVWhIU1FISm9seF9rZGMyN3FGTUJNaGZZZjA5dG5ic051MkxmVFZDN2JBQTNHeThvR2hHYkQ4eFlHYW9rX0lSbGhpVllR?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "blockchain.news",
+    "title": "Apple (AAPL) Stock Price, News & Forecasts",
+    "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9SeWpUS09jM3VEN0xGejBibHZLQ09VMmN0QVdfZjlxN3liN3A5U3pQdHRvY29hckQtSHIxcS13b1d2bGUzOUJzY3Y0Zw?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "aboveavalon.com",
+    "title": "Apple Signs Siri AI Deal With News Publishers",
+    "url": "https://www.aboveavalon.com/notes/2026/11/30/apple-signs-siri-ai-deal-with-news-publishers"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "digitimes.com",
+    "title": "Apple's Welcome Home event highlights Siri AI stability for smart homes",
+    "url": "https://www.digitimes.com/news/a20261130PD228/apple-siri-tv-demand-switch.html"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "mlq.ai",
+    "title": "Apple says leaker Jon Prosser withholds evidence as he seeks 1-year delay",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOUk55dUIyMnItYWw5ZjdDN2Y0Y2pjRkN6aEJOLUktNkJTaU1EX3dGS3F2WWZZblpZaHlGbGVNNU1vZ1Z2ZGljUzdPX01xbWh6Sk05cHlCN3plRDFVNl9nRERZV25kc01hVHRLVWVKZl9GZTVWTXp0Q2JjcC1mRUUyVDdodlBFc0FfRlRaUV94WXhHck83RlZBVjl3?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "qz.com",
+    "title": "Apple is running short on iPhone Duo replacement screens and repair parts",
+    "url": "https://qz.com/apple-iphone-duo-repair-parts-shortage-cracked-screens-120326"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "qz.com",
+    "title": "Apple overturned $502 million U.K. patent fee in Supreme Court win over Optis",
+    "url": "https://qz.com/apple-optis-uk-supreme-court-patent-fee-120226"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "digitimes.com",
+    "title": "Samsung Electro-Mechanics reportedly holds firms on MLCC prices in Apple talks",
+    "url": "https://www.digitimes.com/news/a20261130PD234/semco-apple-mlcc-component-price.html"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "finviz.com",
+    "title": "Apple's iPhone Duo Narrows Early Sales Gap With Samsung's Galaxy Z Fold8 Series",
+    "url": "https://finviz.com/news/429825/apples-iphone-duo-narrows-early-sales-gap-with-samsungs-galaxy-z-fold8-series"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "digitimes.com",
+    "title": "Apple expands OpenAI trade secrets claim to 481, targets hardware chief Tang Tan",
+    "url": "https://www.digitimes.com/news/a20261201VL214/apple-openai-hardware-legal-iphone.html"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "qz.com",
+    "title": "Apple is reviving its Product(RED) line with five new devices for World AIDS Day",
+    "url": "https://qz.com/apple-product-red-five-devices-world-aids-day-113026"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "digitimes.com",
+    "title": "Apple plans OLED iPad Air expansion for 2027, but demand outlook is more cautious",
+    "url": "https://www.digitimes.com/news/a20261203PD219/apple-tablet-ipad-air-ipad-pro-expansion-2027.html"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "qz.com",
+    "title": "Apple tops the market-value ranking as Nvidia slips, after both reached $5 trillion",
+    "url": "https://qz.com/timeline-apple-and-nvidia-market-value-milestones"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "digitimes.com",
+    "title": "Apple reportedly faces repair-parts shortages for iPhone Duo amid display complaints",
+    "url": "https://www.digitimes.com/news/a20261203VL212/apple-iphone-duo-retail-display-iphone.html"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "gurufocus.com",
+    "title": "Apple Inc (AAPL) Insider Sale: SVP, General Counsel and Government Affairs Jennifer Newstead Sells 2,398 Shares",
+    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNbGhoUzVIMHZTUHN1S3V1bkRjQy1BczVnWUJEYU01VEwxVmZma3Q4ZEI0S1hKakZPQ0E5b09jR29fZ3U5YmtHQ2M1ck1XUDdRekI2Um04SXZNTm1xUlRnOTAxS1ByR1lnenJReEdHVjFQVjFrcnZpczVxTnVYNjJQVTJGZVNxTzd3X1hPRWZBSlJXaDlzVmN2OC1JLWlrdF9PWGxpSEFXSERURlVYWjJmQWtGX1lKTXk1NzlvVUhSQldRR2RzVUZNUXBpTmFHNGs2eGJtRkJRenNxeWtXQVE?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Apple Inc. (AAPL) Stock forecasts",
+    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOYjVTYXZQN1JYWXNIQmh5OU9ZZ2g0aVExMjdvSmxPc0VTU2VkaG5NNUoySEpfQ3RvWDc5SEd3Z1hDYUNhSFhxYzdWWHM0WUplaVZFbkFUM1hqUENyWHlGMlVtMUVlU01DUXNZWDJHLWRqNlB1d1JkVTJuNXA5TTZiVE01SEVvcmdpWFZ3eg?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Why is Apple stock falling today?",
+    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNa24zTk9tNHZDOFVySEFoZ0doNWtaRllBWXhoMTdoRnNCeUI2WThaaENVS0Y1UTNmVTZHZ0EzcXBWNFZRTTVCRHpFaEhTSjRDNFVaRTk1TEdSaXJyQi1QMmw0YkFrbEl5SGg2d1JRTHNNTW9YV2hKdzdvWHhwSlhHOFNWNWd0eFBzY0ZZSVd6eXVla3M?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Apple (AAPL) Stock Forum and Discussion",
+    "url": "https://news.google.com/rss/articles/CBMiiANBVV95cUxQVlhQdzdrNVYxUVBhUUtpOENhRWlTejQwSmpfSFJNS29KTmVDd04tbW90cWhxQmVKbU5YbGh6dENYYUxsNWo4WG9HRUtqb2lXdU9xWjBQWFZJWjhzYnJ4YlFkeTFTM2FIQ3BaNENMZ3BmbnRJa1BpXzNjcnM1VnlzQkl2VlRPVFNWa1NEbFN3LXZCTnVOYm54aWpyVU1hWVN5bnV0dGNFRjBoZjc2Y3Y1eU1RdW94YlF1SXg5Z0ZlcWdYU2tuemJsV21Hd3dhN21pYjIzLTZEOG5ZX3VVWkhmMllLaUJkYWd4T3Vmc2xWNldlZGpBdHJta2docWxZTzg5czVKY3U1M0ZkZGo4VGhuY2R6VDQwWk4zazBEUnFqbG1KSVZKaVhIa2RhbkdvekZ2MWMteEhzdlFuZ2J4Sk9lcVEtLS1KSlVfelVWek9STWVTazBlR1loVVFzbjY0Vm5veFFVX1BlS0doQlV4RzdhRmtVR3hlRkJVdUlpQmpQa0R6TXhXWG04Uw?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "OpenAI Countersues Apple Over Hardware Trade Secrets",
+    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQMTlDMjlyODd0LWEtODhfbEdoNlpEUnc5cXpNUXAxRXRkQTNSamhpRktNendJNGZ5VmZQYmhwdTVrVkNwTWVfNXUyX0stdFhqbkV1UlZOemJUajdwdWFLalRhM2xiQUpPSjNxQ1RlOEhoVVRGY3BLeDk4WEVlcGJYN3FoS1BMQk1UTHZr0gGLAUFVX3lxTFAxOUMyOXI4N3QtYS04OF9sR2g2WkRSdzlxek1RcDFFdGRBM1JqaGlGS016d0k0ZnlWZlBiaHB1NWtWQ3BNZV81dTJfSy10WGpuRXVSVk56YlRqN3B1YUtqVGEzbGJBSk9KM3FDVGU4SGhVVEZjcEt4OThYRWVwYlg3cWhLUExCTVRMdms?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Apple Inc. (AAPL19.BK) Stock Major Holders - Yahoo Finance",
+    "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9nZDJDVzR1TTNmUzYtaGJLNldVZ1F2bk9sZ3dTV25VMHRtclRYcUo5TjRsOU50OWcwLXphQ0NoTG5Ya202TUNESkE5RER6djJTVThTVzNwbWhUQkhha2NFMHJrTQ?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Apple stock: UK Supreme Court orders fresh patent fee review",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQN3pvbDdQN0t5a2NrNGhEdVdvbkZHQzdOT0Y3UnVVNXY0U2xjU3dTaTdqMnhHU1pCQWYyWnJMLVdOMEd3a2R5b3RxOHQ0WXdQdkJZbmpQYlVRYWZTNy1wNzJaZWoySU1hczU4RUpQX1NvQXFmb0J0dnFvRWxMOUdEOXg5X2hzRm9TaFI1ZHNwUFQxemRyRGF2UVB0UC1Hck9QS200WXZvLUZ6NGItazgyOUlmbDYtRHNFUGNydFItVQ?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Apple's HomeView Could Lift Shrinking Wearables, Evercore Says",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPSTRSR19HQUI5WW8wRzFncFhiR1pYUklyVExWaHEzei0zX3lCS1VMUmhvYkEzc29kZ0Y0ODM1RFJhZHBaaGxkUzhaV0IxZEg3UE5fMWlDR2UtdFdrd1JaTTdnelJhMGFuanQtb2tlNkY3bG5kMkYwTUxpTFVSak1IMDVMaTczNDVOMzRYcjlEU0xBVjQySXVyWS1KMG1YcDF5NFE2ckNOc1haYXdZeE5rbEJrdmVPbk93WjE2TEpn?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "APPLE INC (AAPL-USD.SW) Interactive Stock Chart - Yahoo Finance",
+    "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9JU05PWjBEbEZBNnJsWm5XVFVYU01iWmdOWGc2QzJKOWtDSjJSZ3JGUkZOaFZyb2RGSjBNMkt3YzRNSWwtaWxhNXROZnEyOGozeGZkRXpPUmdZVWhhYVBPY09IVQ?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Apple Stocks Fall 1.43% as November App Store Growth Slows to 6%",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNRmNfNWhLWWZaRW1TdWx0NzI0N2VyQW5GcEFLenNfcGRseXBCVzdKZy1jOWpqU1E0M0hMQ2Mwdmp2bzA0UVNFZFNwT3c0UU93cWF4Rmdrb0dIZVJXN0V1R3p5SVNQbFF2UUFlLThWUGRVZ0J2RUVzeGZ1b2FkU011QXk4YVRlSl85WmlYSWtIYXVTMWVGQk8zS0ItOXdvbWFPVGctMWNaZWE2MGRGb0FUWjltZkJFU2NKaEttcEFBQQ?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Apple CEO Tim Cook is stepping down, John Ternus set to replace him",
+    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOTXg5VFBDbk1xMmlfZEdLVW1sOW5pOUd5ZWY5NWtFbzFwQmpDMzQ3c1lrVjhyVEVpZmhuZmh5X0VHeVVNV1d5d3VWTi1jazI5QjRoRkFrMTd1TnJER0lkS05hTGR4WTQyNUFNeDBOMkRBRFhPNlFkQ2tNbDdJUGdJc0lVTWVQbWo3OW56OFdn0gGTAUFVX3lxTE9Zbjg0dnVYX2NodkpINTY0UXJaNGdlYUp5MXNFcTJ2c3ZRQW5lVE5rX1Z6dEtYUVJBdjdJRmVsMjJtN21MVWhlZFBveE9SYmJMeDM5VTRfQWUyejNTYnY3RlBBdjd0OWgwOXRwaWtEN0x1Y0czWXhuRlJSWVlQUy11LXE1TDNrUTAzZlFRWGw0OG5zaw?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Apple Stocks Move Higher While AI Chip Names Slide on OpenAI Report",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNWXVnUG9nZmVWR0Y2THZPcFJmUWFRQVFBdXdFanhTRElRRWJNdy1UajBkcmxBWmJJazNnLWJ4S1AzWkkzdnBIMl9vdWNVdk4xZ1RiNkh5dnZYaDhEMFNCdTZXd01RRUE5emNkN29zT2o1Mi0xVWJhTTlLd1o5NXBsekx3NVMwSmozQXZ6TFhJVm82OFZ3VWhBWWVEMERLZGZKUGoyeWVfYS1VWjE1cjF0YjV1YVF5RWFTLXp1cl85M1JQS19pcVE?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Key facts: Apple Revenue +12%; 7%-10% Outlook; App Store Growth Slows",
+    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNZ3NoM3RoclQyOFdMR2tNcUhLSnN0eU9iYktfSWU2alM0Qnhxd3pmSGJ6Q2dibEpORkNrdTd4M2w4UFFGQU43MTdZb0p2UUd1OThZMXYydFBkVkZDV2J3Qms4cEdwN010WUxSYUtfTHNLcWVsWkpDSDJsQi1MMlRFbjByakpDUmZBZWtLTDZTZGltbTMxaERfdG91VDNkU29XNlZjdGVMVnh5N2lmclRlY3lVS3NfQnZPOHlINmp2RGhBdw?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "The Morning Show Final Season Premieres March 31 on Apple TV - AppleMagazine",
+    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5kWE9jWEJEajZRTEhtUDh5X0lkY0ZqZExIMGZmOW8wNElyaF9ra1FIZ001WFI0bDdsX2ZXZE5FenpsOGRDdm1kdVhtbnA3aThGekpBY3hIYlVweDBVaWpwNXkwUU80aWt3bEpjTEs2WHYyWDQ5azB5VtIBeEFVX3lxTE5kWE9jWEJEajZRTEhtUDh5X0lkY0ZqZExIMGZmOW8wNElyaF9ra1FIZ001WFI0bDdsX2ZXZE5FenpsOGRDdm1kdVhtbnA3aThGekpBY3hIYlVweDBVaWpwNXkwUU80aWt3bEpjTEs2WHYyWDQ5azB5Vg?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Score a $25 Gift Card at Jewelry Retailer Gorjana When You Pay Using Apple Pay",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNcXloQnBIOVNJZENMMHlKcGV5Y2s3a2dNemZDU3RMRkJGMWw0OGh4SUtPRXhJNGFEeEdURmh5bTZZdUE2d0VORzNjTmFKWlJmbVotVFowNnh4Sklhd0hVUVY3dmVuVE1qdUkxQlFGZ1hmclpMbmY4bWhnN0ZET1FheVEzRzBMOG14dDhZbzYtSUFSUVlxaTctTjd30gGfAUFVX3lxTE9Ga1Y5U0ZoYTlpaHZpSHYtdzVxNE5JdWRqZVVIem9SR0d5SUR4eGNKRHJjV0tmS2p3akpQUTNFeWpNTHlRUzBGUUdCdDRnLTFUb0hYOTRhV3UzMldKMktLLWZmaTl4eVprUnowS1pTZFFtYzRlMEFWQkVPTHhuc0xyWHNuVFY5ZEcwR1JreFR6aTBab0ViYlh3ZnZ0WVJOYw?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Apple (NASDAQ:AAPL) Stock: OpenAI Trade Secrets Fight Grows as Shares Ease Back",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPZHYyeDlaSXJxVTdlaVZIQ05ER3B2MkdfZzdQV0prd2pMTk1tczRLYnlZakc3Y01lRDV1eUY4TVNGWjU0cFo5RWhaU1BROVpyQnZKSVh2S1BybU9ONE5ER3pGY0hDaG51azNycXpZZTJsU3A4WklXdWhTVDhKZVFmZEJZb1ZsR1hBd29ScUNtZUd4N1FpNDVTY1Jlckh6V3ltTDVzSmlLN1FBbmpBVDVzdzdMdnc?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Form 4 Apple Inc: Jennifer Newstead (SVP, GC and Government Affairs) For: 1 December",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOWDMyNVBYVXhtWnRMR215U2lCN0RmNXNMZW1UblZtY1ZfR1Q4MmlUMzNFMDM3OFZocDJQcU5GNkJvWHdlMGRRSUVISkF1aV9xbG9ERmQydEt6Nlhob0FLN0lMcHY3S0NiMzhoRlZQMklmS0dCR2tFdENLNGljeEo1Vmh0Mzl1eEdpdGsza0E0cUxGeXp2Rml4NXkwbF9uLUgtYTRCZG9hRDk1QTBFUDJBZzNYV1dFOThZWHYzbllPRk0yV21aZDluVTNjSW9jamhybDdjckFPbw?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "iPhone Duo Apps Pass 400,000 Optimized Titles, Apple Says in New Update - AppleMagazine",
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBLV1ZFcTNGTU1wTXYtczNtMGFFODhuU2JVWXU0SVpOX0VONnhfS0tPWDNMckdxR3FoT3pTNWtlY1VjVlhYb3o5RUtZcmQ0NWh5b2FMREJnbF9OUWpnZUZ6dzFybF9MMlFGMl9n0gFwQVVfeXFMTlNUeElLVnVoUV9TTXd6RWp3bC1xYmQ5NnhHcDQ2RUZqR2dKNmtoNXBNQ0lvbi1fSFhEd1p6RXJsVE4wYkZBaGxOWjM5ZUhwV0JZS0pjbkt1Tm1paGNlMVJWT09HbVlzX0JfRF92ZUVhcQ?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Apple TV AFI Honors Recognize Widow’s Bay and Margo’s Got Money Troubles - AppleMagazine",
+    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1CbzR6NnNSTEFia2czT1ktTFd6MlJIZ0l2anVRa1hzaV84Wnk3X2FGTG5wakpVMWxPN2VjUXFHSFZ6S1ZkYVlQQ2hfbFBQN3gyTlJYQmFoT0NDSWZWYUZIUFNGZHZSUdIBZkFVX3lxTE1CbzR6NnNSTEFia2czT1ktTFd6MlJIZ0l2anVRa1hzaV84Wnk3X2FGTG5wakpVMWxPN2VjUXFHSFZ6S1ZkYVlQQ2hfbFBQN3gyTlJYQmFoT0NDSWZWYUZIUFNGZHZSUQ?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Apple (AAPL) legal chief Jennifer Newstead sold 2,398 shares at $350.93 each under a trading plan.",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQLVdYLVlNRmRGRm5tWUtvcWlRRUNSVWU1VHVZQTJpM3lyc2lJaXBDZ0dRbnNvWWN5QmlJTkRWV0NLQ3Q1eEtvYW94ZjhteXNNSjM1aXY4SUE0M2tZMUFBMkYtWU9KV2xIMmE3anpKN21QdTEzMnY5cG9ZSzRLSEUtS2RubS1saEd5VWVocklILUVVaGxyZjJpVEFENHRiY0tNWmVlQ0VB?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Apple's iPhone Share of Global Smartphone Revenue Reaches 50% in Q3 as Average Selling Price Tops $1,000",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB0aHRrdFZubWxHR1VFR0dXejU3Sy01M2ZPQ1ZMTTRuaWdBTzdqNmpNYUo5bXJ1bDVYRDl6cmtlWXlxNVJkYU0ybll0Zng5MkE1bnpydDEteENOLW1MZ3VUSFNjS0ZnUUxFZWw2Qk56c2l4aWtCaEE?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Apple (AAPL) Stock Price Prediction: $346.99 price tests support as HomeView demand lifts Evercore’s $380 view",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOWUFjel9UbTlsNllYZ0NNRTdaZHdXOXRzV2lpbXJ0TjZfTVkxMFd1a0NuMHJRS3FoLVpIYTU0bE9lcTE0MklKWk1rN0o0a3RoeHY0ZVRrN1JfcC1RMTBTYmpmZnZTNDZfLUFjQmhnS2dNZ2FUNFBBU0w5aUVqNlJxRmpYd2g4eHdXV1A0bDJpV0pfUWJEUmcyVFRaUGZEcHA3YlFvTGREMA?oc=5"
+   },
+   {
+    "relevance": "direct",
+    "source_domain": "news.google.com",
+    "title": "Apple (AAPL) Stock Price Prediction: $346.90 tests support as Evercore and Bernstein hold $380 targets on Apple demand and China share gains",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPcTlzVDgwVFUtLV9nZGUtVW42aXdkcjhVelhfNUhadVljU1oxRUhoQ0Y1NEhkR3BfWGx3bDM1WDY0Y25IZDlHV2VfaU9FUkhTNHY5YmdNUHo4eUxacDlwb1lJUHdVLWV3cDF3QUd1SEtXNFhSX1FlcXc0R1Jmcnd1aWxrTFNfNGlLRlZVR3Z6bXdPNzQ2eFFZaE9fZw?oc=5"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "barrons.com",
+    "title": "Warren Buffett: How He Did It",
+    "url": "https://www.barrons.com/articles/warren-buffett-35929127?mod=bar_FV"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "barrons.com",
+    "title": "Why SpaceX Investors Don't Want a Tesla Merger",
+    "url": "https://www.barrons.com/articles/spacex-stock-price-tesla-merger-f1bf8868?mod=bar_FV"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "barrons.com",
+    "title": "The Stock Market's Fitting Tribute to Warren Buffett",
+    "url": "https://www.barrons.com/articles/stock-market-things-to-know-today-496b55f3?mod=bar_FV"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "barrons.com",
+    "title": "Business Titans and Politicians Pay Tribute to Warren Buffett",
+    "url": "https://www.barrons.com/articles/business-leaders-politicians-tribute-to-warren-buffett-4b6fb73c?mod=bar_FV"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "barrons.com",
+    "title": "Stock 'Perps' Are Simple to Use. They Pose New Risks to Traders.",
+    "url": "https://www.barrons.com/articles/stocks-perpetual-futures-cftc-69ac8c1f?mod=bar_FV"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "barrons.com",
+    "title": "Wall Street Is Betting Big on 2027. What Would Warren Buffett Do?",
+    "url": "https://www.barrons.com/articles/ai-warren-buffett-stock-market-c14399b9?mod=bar_FV"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "barrons.com",
+    "title": "Tim Cook, Jamie Dimon, Bill Gates, and More Pay Tribute to Warren Buffett",
+    "url": "https://www.barrons.com/articles/warren-buffett-tributes-4b6fb73c?mod=bar_FV"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "barrons.com",
+    "title": "Your Stock Portfolio Created a Windfall. How to Protect It for Your Heirs.",
+    "url": "https://www.barrons.com/articles/estate-planning-stocks-taxes-trust-strategies-e3d9a5cb?mod=bar_FV"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "barrons.com",
+    "title": "Wall Street Adds Crypto Risks to Fed and Tech Angst. The December Rally Is at Risk.",
+    "url": "https://www.barrons.com/articles/stock-market-december-rally-bitcoin-nvidia-fed-7b116dd7?mod=bar_FV"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "barrons.com",
+    "title": "Dick's Sporting Goods, Urban Outfitters Join Retail Losers Despite Black Friday Boom",
+    "url": "https://www.barrons.com/articles/black-friday-dicks-sporting-goods-urban-outfitters-stock-e1cacaf8?mod=bar_FV"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "marketwatch.com",
+    "title": "Anthropic shares reach a new high as cybersecurity fears spike",
+    "url": "https://www.marketwatch.com/story/anthropic-shares-reach-a-new-high-as-cybersecurity-fears-spike-6f632de1"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "marketwatch.com",
+    "title": "Should you worry about AI cracking the encryption on your bank account? Here’s what to know.",
+    "url": "https://www.marketwatch.com/story/should-you-worry-about-ai-cracking-the-encryption-on-your-bank-account-heres-what-to-know-d5771d04"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "marketwatch.com",
+    "title": "The internet has an encryption problem. These cybersecurity stocks could be the biggest winners.",
+    "url": "https://www.marketwatch.com/story/the-internet-has-an-encryption-problem-these-cybersecurity-stocks-could-be-the-biggest-winners-73731ea5"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "marketwatch.com",
+    "title": "Cybersecurity stocks rallied on encryption warnings — but these analysts warn the revenue boost won’t follow",
+    "url": "https://www.marketwatch.com/story/cybersecurity-stock-rallied-on-encryption-warnings-but-these-analysts-warn-the-revenue-boost-wont-follow-fba39550"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "marketwatch.com",
+    "title": "Nasdaq-100 heads for worst day in more than a week",
+    "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-winning-streak-tech-rally-bond-yields-marvell-results/card/nasdaq-100-heads-for-worst-day-in-more-than-a-week-1syG4CxGi6mkmKRBwEsG?mod=mw_FV"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "marketwatch.com",
+    "title": "Why Big Tech's encryption warning sent bitcoin down over 10%",
+    "url": "https://www.marketwatch.com/story/why-big-techs-encryption-warning-sent-bitcoin-down-over-10-77ba7697?mod=mw_FV"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "marketwatch.com",
+    "title": "These tech stocks may let you play defense without giving up on AI",
+    "url": "https://www.marketwatch.com/story/these-tech-stocks-may-let-you-play-defense-without-giving-up-on-ai-523ce26d?mod=mw_FV"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "marketwatch.com",
+    "title": "Tech sector may be rising, but tech stocks are a big drag on the Dow",
+    "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-nasdaq-s-p-500-cybersecruity-encryption-warning-jensen-huang-public-hearing/card/tech-sector-may-be-rising-but-tech-stocks-are-a-big-drag-on-the-dow-gagjGOcVXhShkxs2TTiL?mod=mw_FV"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "marketwatch.com",
+    "title": "Hackers could steal your data and unlock it years later - unless a Y2K-style tech overhaul happens",
+    "url": "https://www.marketwatch.com/story/hackers-could-steal-your-data-and-unlock-it-years-later-unless-a-y2k-style-tech-overhaul-takes-place-d82e094e?mod=mw_FV"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "seekingalpha.com",
+    "title": "Trading stocks like crypto? Corporate America isn't sold",
+    "url": "https://seekingalpha.com/news/4679502-tokenized-stock-trading-corporate-pushback"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "seekingalpha.com",
+    "title": "Kraken to launch single-stock perpetual futures for select users from December 7",
+    "url": "https://seekingalpha.com/news/4679508-kraken-launches-single-stock-perpetual-futures-for-select-users-from-december-7"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "seekingalpha.com",
+    "title": "Ondas tops technology stocks in short interest; Ubiquiti sees the lowest exposure",
+    "url": "https://seekingalpha.com/news/4678802-ondas-tops-technology-stocks-in-short-interest-ubiquiti-sees-the-lowest-exposure"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "The deals that shaped Warren Buffetts legacy",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/deals-shaped-warren-buffett-legacy-132541483.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Why Is Palo Alto Networks Stock Surging Today?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/why-palo-alto-networks-stock-115135321.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Microsoft CEO Satya Nadella honors Warren Buffett",
+    "url": "https://finance.yahoo.com/technology/article/microsoft-ceo-satya-nadella-honors-warren-buffett-004356832.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Next-gen CPU startup Nuvacore hits $2.2B valuation",
+    "url": "https://finance.yahoo.com/technology/ai/articles/next-gen-cpu-startup-nuvacore-141143202.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Crypto ETFs Crushed as AI Encryption Fears Hit Bitcoin",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/crypto-etfs-crushed-ai-encryption-025032009.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "NSA and Big Tech sound alarm over AI threat to encryption",
+    "url": "https://finance.yahoo.com/news/us-tech-companies-tell-organizations-052829924.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Citis Top Global Smartphone Stocks to Watch in a Downcycle",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/citi-top-global-smartphone-stocks-155351684.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Apples iPhone Duo closes in on Samsungs Fold8 in early sales",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-iphone-duo-closes-samsung-132417078.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Paying cash and swimming naked: Warren Buffetts words of wisdom",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/paying-cash-swimming-naked-warren-013111455.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Michael Burry Bets Against 10 Stocks Wall Street Considers Safe",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-bets-against-10-172809273.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Meta considers smartphone and 'constellation' of other AI devices",
+    "url": "https://finance.yahoo.com/technology/article/meta-considers-smartphone-and-constellation-of-other-ai-devices-185735414.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Bitcoin Plunges 10% as NSA, Big Tech Urge Quantum-Proof Encryption",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-plunges-10-nsa-big-103011116.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "The Diversification Dilemma: How the AI Trade Has Changed Investing",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/diversification-dilemma-ai-trade-changed-143000233.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Finding Value: Investing Lessons from Warren Buffett, According to CIOs",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/finding-value-investing-lessons-warren-202153609.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Kraken launches U.S.-regulated single-stock perpetual futures on Kraken Pro",
+    "url": "https://finance.yahoo.com/markets/options/articles/kraken-launches-u-regulated-single-142445937.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Meta considers smartphone-like device as Muse AI reshapes hardware strategy",
+    "url": "https://finance.yahoo.com/technology/ai/articles/meta-considers-smartphone-device-muse-161511167.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "U.S. stock futures flat amid cybersecurity, rate hike risks; payrolls awaited",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-flat-amid-023100991.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Bitcoin dips to lowest level in two years after encryption warnings stoke fear",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-dips-lowest-level-two-165227174.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "SpaceX-Tesla Merger Rumors Heat Up Ahead of a Key December Shareholder Meeting",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-tesla-merger-rumors-heat-142117694.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Analysis-US investors seek protection from market falls as tech risks multiply",
+    "url": "https://finance.yahoo.com/markets/options/articles/analysis-us-investors-seek-protection-100342777.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Wall Street is wrestling with the ghosts of two Decembers past: Chart of the Day",
+    "url": "https://finance.yahoo.com/markets/article/wall-street-is-wrestling-with-the-ghosts-of-two-decembers-past-chart-of-the-day-110000720.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Why a mysterious math breakthrough has tech firms scrambling to protect your data",
+    "url": "https://finance.yahoo.com/news/why-mysterious-math-breakthrough-tech-100000311.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Crypto stocks slide as quantum and cybersecurity shares rally on encryption fears",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/crypto-stocks-slide-quantum-cybersecurity-130119769.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Warren Buffett dies aged 96, leaving behind a towering legacy in global investing",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/warren-buffett-dies-aged-96-081300432.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Bitcoin falls below $50,000 as NSA quantum computing warning rattles crypto markets",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-falls-below-50-000-194856632.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Anthropic Overtakes Tesla, Hitting $1.7 Trillion Market Cap: But Still Trails SpaceX",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/anthropic-overtakes-tesla-hitting-1-215712672.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Michael Burry Plans To Bet Against PANW and CRWD, While Revealing 10 Short Positions",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-plans-bet-against-210025942.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Mark Cuban still owns millions in crypto. His brutal warning should worry bitcoin bulls",
+    "url": "https://finance.yahoo.com/markets/crypto/article/mark-cuban-still-owns-millions-in-crypto-his-brutal-warning-should-worry-bitcoin-bulls-105228158.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "01 Quantum Says Its Quantum-Safe Products Are Ready as NSA Urges Faster Encryption Upgrades",
+    "url": "https://finance.yahoo.com/technology/ai/articles/01-quantum-says-quantum-safe-045800244.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "UBS Sees Opportunities In Cybersecurity, AI Companies, But Says Valuations Warrant Selectivity",
+    "url": "https://finance.yahoo.com/technology/ai/articles/ubs-sees-opportunities-cybersecurity-ai-155245942.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Nvidia, Broadcom lead $500B rally as chips get their best start to December in nearly 30 years",
+    "url": "https://finance.yahoo.com/markets/article/nvidia-broadcom-lead-500b-rally-as-chips-get-their-best-start-to-december-in-nearly-30-years-211320709.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Elon Musk Jokes Bitcoin Is Safe For Now as NSAs Post-Quantum Guidelines Trigger Industry Unease",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/elon-musk-jokes-bitcoin-safe-093722039.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "What if a data center wasn't ugly? Go inside the Silicon Valley data center hiding in plain sight.",
+    "url": "https://finance.yahoo.com/technology/article/what-if-a-data-center-wasnt-ugly-go-inside-the-silicon-valley-data-center-hiding-in-plain-sight-203020306.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "S&P 500, Nasdaq End Best Week In Over A Year As AI Optimism Makes Comeback  VZ, ANT, ADBE, TSLA In Focus",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-nasdaq-end-best-212946185.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Warren Buffett dies: Tributes mourning the 'Oracle of Omaha' pour in from Greg Abel, Tim Cook, and others",
+    "url": "https://finance.yahoo.com/markets/live/warren-buffett-dies-tributes-mourning-the-oracle-of-omaha-pour-in-from-greg-abel-tim-cook-and-others-131051908.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Gold, Silver Prices Rebound Amid Bitcoin Crash: Peter Schiff Says 'Markets Are Finally Acting Rationally Again'",
+    "url": "https://finance.yahoo.com/markets/commodities/articles/gold-silver-prices-rebound-amid-021614798.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "The NSA just issued a chilling security warning. CrowdStrike, Cloudflare and Palo Alto Networks stocks are soaring",
+    "url": "https://finance.yahoo.com/markets/article/the-nsa-just-issued-a-chilling-security-warning-crowdstrike-cloudflare-and-palo-alto-networks-stocks-are-soaring-102536720.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Anthropic Gets Fast-Tracked Into The Nasdaq-100 Just Weeks After Its IPO. Elon Musk's SpaceX Got The Same Treatment.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/anthropic-gets-fast-tracked-nasdaq-153455410.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Michael Burry Says I Will Short PANW Today After Waiting For Better Entry  Insiders Line Up Over $19M In Share Sales",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-says-short-panw-062233759.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Apples Global Smartphone Revenue Share Rises To 50% In Q3 Even As iPhone Shipments Fall, Reports Counterpoint Research",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-global-smartphone-revenue-share-135530928.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Bitcoin Crashes Below $54K To Two-Year Low, $1.8B In Crypto Liquidations Hit Traders: Arthur Hayes Says Rip Up Your Charts",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-crashes-below-54k-two-113408571.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Tech Majors Commit To New Encryption Standard After Govt Push  Musk Calls It Very Important, Cloudflare CEO Says Do Not Ignore",
+    "url": "https://finance.yahoo.com/technology/ai/articles/tech-majors-commit-encryption-standard-083216516.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finance.yahoo.com",
+    "title": "Warren Buffett Dies At 96 After Building Berkshire Into A $1.2 Trillion Giant: Wall Street, Retail Pays Tribute To Oracle Of Omaha",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/warren-buffett-dies-96-building-233737913.html"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "benzinga.com",
+    "title": "Why Is Galaxy Digital Stock Falling Friday?",
+    "url": "https://www.benzinga.com/trading-ideas/movers/26/12/63884521/why-is-galaxy-digital-stock-falling-friday-2"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "benzinga.com",
+    "title": "QUICK SPARK: Anthropic Becomes 10th-Largest US Company Just 10 Sessions After IPO",
+    "url": "https://www.benzinga.com/markets/ipos/26/12/63854852/anthropic-10th-largest-us-company-10-sessions-after-ipo"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "benzinga.com",
+    "title": "Quantum Computing Threat Could Trigger Cybersecurity Spending Boom: 3 ETFs Positioned to Gain",
+    "url": "https://www.benzinga.com/etfs/sector-etfs/26/12/63851284/quantum-computing-threat-could-trigger-cybersecurity-spending-boom-3-etfs-positioned-to-gain"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "benzinga.com",
+    "title": "Dave Ramsey Knows People Who Sold Their Companies to Warren Buffett. Here's What Buffett Did Next",
+    "url": "https://www.benzinga.com/markets/asset-sales/26/12/63851916/dave-ramsey-knows-people-who-sold-their-companies-to-warren-buffett-heres-what-buffett-did-next"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "benzinga.com",
+    "title": "Could Your Browser's Encryption Be at Risk? Google, Mozilla Accelerate Security Changes After NSA Warning",
+    "url": "https://www.benzinga.com/markets/tech/26/12/63899804/browsers-encryption-google-mozilla"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "benzinga.com",
+    "title": "EXCLUSIVE: Top 12 Most-Searched Tickers on Benzinga Pro in November — Nvidia Soars, Anthropic Joins Leaderboard After IPO",
+    "url": "https://www.benzinga.com/trading-ideas/long-ideas/26/12/63874971/exclusive-top-12-most-searched-tickers-on-benzinga-pro-in-november-nvidia-soars-anthropic-joins-leaderboard-after-ipo"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "benzinga.com",
+    "title": "Wall Street Says Goodbye to Warren Buffett, Bloom and Cyber Stocks Lead as Payrolls Turn Negative: This Week on Wall Street",
+    "url": "https://www.benzinga.com/markets/market-summary/26/12/63898219/warren-buffett-payrolls-bloom-energy-cybersecurity-bitcoin-this-week-on-wall-street"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "benzinga.com",
+    "title": "Bill Gates Says AI Is a 'Replacement for Human Cognition,' Calls It Unlike Past Tech, Warns Safety Measures Are Falling Behind",
+    "url": "https://www.benzinga.com/markets/tech/26/12/63900117/bill-gates-warns-ai-unprecedented-risks-safeguards"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "benzinga.com",
+    "title": "Trump Claims TSMC Pledged $365 Billion in US, But Chipmaker Insists Investment Remains $265 Billion After Groundbreaking Ceremony for New Arizona Facility",
+    "url": "https://www.benzinga.com/markets/tech/26/12/63899865/tsmc-arizona-chips-trump-intel"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "qz.com",
+    "title": "AI chip startup Nuvacore is raising more than $200M at a $2.2B valuation",
+    "url": "https://qz.com/nuvacore-ai-chip-startup-raising-200m-valuation-113026"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "qz.com",
+    "title": "Seven CEOs who returned to their companies, from Steve Jobs to Jensen Huang",
+    "url": "https://qz.com/seven-ceos-who-returned-to-their-companies"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "qz.com",
+    "title": "Tech CEOs who testified before Congress, from Bill Gates to Mark Zuckerberg",
+    "url": "https://qz.com/tech-ceos-in-congressional-hearings"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "youtube.com",
+    "title": "Rapid Recap: From Tim Cook to Jamie Dimon, tributes pour in for Warren Buffett",
+    "url": "https://www.youtube.com/watch?v=IfZGTwoiISw"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "qz.com",
+    "title": "From a failing textile mill to a trillion-dollar conglomerate: how Warren Buffett built Berkshire Hathaway",
+    "url": "https://qz.com/how-warren-buffett-built-berkshire-hathaway"
+   },
+   {
+    "relevance": "related",
+    "source_domain": "finviz.com",
+    "title": "Qtonic Quantum Corp Adds Retired General Who Helped Run the Pentagon's Networks, One Day After NSA Says Accelerate",
+    "url": "https://finviz.com/news/429826/qtonic-quantum-corp-adds-retired-general-who-helped-run-the-pentagons-networks-one-day-after-nsa-says-accelerate"
+   }
+  ]
+ },
+ "news": {
+  "BING_NEWS": [
+   {
+    "description": "Apple (AAPL) has recently been on Zacks.com's list of the most searched stocks. Therefore, you might want to consider some of the key factors that could influence the stock's performance in the near ...",
+    "image": null,
+    "published_at": "2026-10-26T05:00:00+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "BING_NEWS",
+    "title": "Apple Inc. (AAPL) is Attracting Investor Attention: Here is What You Should Know",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-inc-aapl-attracting-investor-120002651.html"
+   }
+  ],
+  "FINVIZ": [
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T22:54:00+00:00",
+    "source": "Barrons.com",
+    "source_domain": "barrons.com",
+    "source_type": "FINVIZ",
+    "title": "Warren Buffett: How He Did It",
+    "url": "https://www.barrons.com/articles/warren-buffett-35929127?mod=bar_FV"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T21:57:00+00:00",
+    "source": "Stocktwits",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Anthropic Overtakes Tesla, Hitting $1.7 Trillion Market Cap: But Still Trails SpaceX",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/anthropic-overtakes-tesla-hitting-1-215712672.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T19:48:00+00:00",
+    "source": "Fox Business",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Bitcoin falls below $50,000 as NSA quantum computing warning rattles crypto markets",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-falls-below-50-000-194856632.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T16:08:00+00:00",
+    "source": "Washington Post",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Why a mysterious math breakthrough has tech firms scrambling to protect your data",
+    "url": "https://finance.yahoo.com/news/why-mysterious-math-breakthrough-tech-100000311.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T15:52:00+00:00",
+    "source": "Stocktwits",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "UBS Sees Opportunities In Cybersecurity, AI Companies, But Says Valuations Warrant Selectivity",
+    "url": "https://finance.yahoo.com/technology/ai/articles/ubs-sees-opportunities-cybersecurity-ai-155245942.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T15:34:00+00:00",
+    "source": "International Business Times",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Anthropic Gets Fast-Tracked Into The Nasdaq-100 Just Weeks After Its IPO. Elon Musk's SpaceX Got The Same Treatment.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/anthropic-gets-fast-tracked-nasdaq-153455410.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T15:01:00+00:00",
+    "source": "Quartz",
+    "source_domain": "qz.com",
+    "source_type": "FINVIZ",
+    "title": "Seven CEOs who returned to their companies, from Steve Jobs to Jensen Huang",
+    "url": "https://qz.com/seven-ceos-who-returned-to-their-companies"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T14:24:00+00:00",
+    "source": "Investing.com",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Kraken launches U.S.-regulated single-stock perpetual futures on Kraken Pro",
+    "url": "https://finance.yahoo.com/markets/options/articles/kraken-launches-u-regulated-single-142445937.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T10:52:00+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Mark Cuban still owns millions in crypto. His brutal warning should worry bitcoin bulls",
+    "url": "https://finance.yahoo.com/markets/crypto/article/mark-cuban-still-owns-millions-in-crypto-his-brutal-warning-should-worry-bitcoin-bulls-105228158.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T04:58:00+00:00",
+    "source": "CryptoProwl",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "01 Quantum Says Its Quantum-Safe Products Are Ready as NSA Urges Faster Encryption Upgrades",
+    "url": "https://finance.yahoo.com/technology/ai/articles/01-quantum-says-quantum-safe-045800244.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T02:50:00+00:00",
+    "source": "etf.com",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Crypto ETFs Crushed as AI Encryption Fears Hit Bitcoin",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/crypto-etfs-crushed-ai-encryption-025032009.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T02:31:00+00:00",
+    "source": "Investing.com",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "U.S. stock futures flat amid cybersecurity, rate hike risks; payrolls awaited",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-flat-amid-023100991.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T02:16:00+00:00",
+    "source": "Stocktwits",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Gold, Silver Prices Rebound Amid Bitcoin Crash: Peter Schiff Says 'Markets Are Finally Acting Rationally Again'",
+    "url": "https://finance.yahoo.com/markets/commodities/articles/gold-silver-prices-rebound-amid-021614798.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T01:16:00+00:00",
+    "source": "Reuters",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "NSA and Big Tech sound alarm over AI threat to encryption",
+    "url": "https://finance.yahoo.com/news/us-tech-companies-tell-organizations-052829924.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T22:26:00+00:00",
+    "source": "MarketWatch",
+    "source_domain": "marketwatch.com",
+    "source_type": "FINVIZ",
+    "title": "Hackers could steal your data and unlock it years later - unless a Y2K-style tech overhaul happens",
+    "url": "https://www.marketwatch.com/story/hackers-could-steal-your-data-and-unlock-it-years-later-unless-a-y2k-style-tech-overhaul-takes-place-d82e094e?mod=mw_FV"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T20:41:00+00:00",
+    "source": "Quartz",
+    "source_domain": "qz.com",
+    "source_type": "FINVIZ",
+    "title": "Tech CEOs who testified before Congress, from Bill Gates to Mark Zuckerberg",
+    "url": "https://qz.com/tech-ceos-in-congressional-hearings"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T18:57:00+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Meta considers smartphone and 'constellation' of other AI devices",
+    "url": "https://finance.yahoo.com/technology/article/meta-considers-smartphone-and-constellation-of-other-ai-devices-185735414.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T18:01:00+00:00",
+    "source": "Barrons.com",
+    "source_domain": "barrons.com",
+    "source_type": "FINVIZ",
+    "title": "Wall Street Adds Crypto Risks to Fed and Tech Angst. The December Rally Is at Risk.",
+    "url": "https://www.barrons.com/articles/stock-market-december-rally-bitcoin-nvidia-fed-7b116dd7?mod=bar_FV"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T18:01:00+00:00",
+    "source": "MarketWatch",
+    "source_domain": "marketwatch.com",
+    "source_type": "FINVIZ",
+    "title": "Anthropic shares reach a new high as cybersecurity fears spike",
+    "url": "https://www.marketwatch.com/story/anthropic-shares-reach-a-new-high-as-cybersecurity-fears-spike-6f632de1?mod=mw_FV"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T17:51:00+00:00",
+    "source": "Stocktwits",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "ANT Stock Surges Over 9% To Fresh Record High, Up 47% From IPO Price",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/ant-stock-surges-over-9-175130436.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T17:37:00+00:00",
+    "source": "MarketWatch",
+    "source_domain": "marketwatch.com",
+    "source_type": "FINVIZ",
+    "title": "Tech sector may be rising, but tech stocks are a big drag on the Dow",
+    "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-nasdaq-s-p-500-cybersecruity-encryption-warning-jensen-huang-public-hearing/card/tech-sector-may-be-rising-but-tech-stocks-are-a-big-drag-on-the-dow-gagjGOcVXhShkxs2TTiL?mod=mw_FV"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T16:52:00+00:00",
+    "source": "The Guardian",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Bitcoin dips to lowest level in two years after encryption warnings stoke fear",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-dips-lowest-level-two-165227174.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T16:40:00+00:00",
+    "source": "MarketWatch",
+    "source_domain": "marketwatch.com",
+    "source_type": "FINVIZ",
+    "title": "Why Big Tech's encryption warning sent bitcoin down over 10%",
+    "url": "https://www.marketwatch.com/story/why-big-techs-encryption-warning-sent-bitcoin-down-over-10-77ba7697?mod=mw_FV"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T16:15:00+00:00",
+    "source": "Investing.com",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Meta considers smartphone-like device as Muse AI reshapes hardware strategy",
+    "url": "https://finance.yahoo.com/technology/ai/articles/meta-considers-smartphone-device-muse-161511167.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T16:02:00+00:00",
+    "source": "Quartz",
+    "source_domain": "qz.com",
+    "source_type": "FINVIZ",
+    "title": "Apple tops the market-value ranking as Nvidia slips, after both reached $5 trillion",
+    "url": "https://qz.com/timeline-apple-and-nvidia-market-value-milestones"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T15:19:00+00:00",
+    "source": "Benzinga Prediction Markets",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Apple, Google, Microsoft Urge Encryption Overhaul Over AI Threat",
+    "url": "https://finance.yahoo.com/technology/ai/articles/apple-google-microsoft-urge-encryption-151928005.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T14:57:00+00:00",
+    "source": "PR Newswire",
+    "source_domain": "finviz.com",
+    "source_type": "FINVIZ",
+    "title": "Qtonic Quantum Corp Adds Retired General Who Helped Run the Pentagon's Networks, One Day After NSA Says Accelerate",
+    "url": "https://finviz.com/news/429826/qtonic-quantum-corp-adds-retired-general-who-helped-run-the-pentagons-networks-one-day-after-nsa-says-accelerate"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T14:56:00+00:00",
+    "source": "InvestorsHub",
+    "source_domain": "finviz.com",
+    "source_type": "FINVIZ",
+    "title": "Apple's iPhone Duo Narrows Early Sales Gap With Samsung's Galaxy Z Fold8 Series",
+    "url": "https://finviz.com/news/429825/apples-iphone-duo-narrows-early-sales-gap-with-samsungs-galaxy-z-fold8-series"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T14:00:00+00:00",
+    "source": "Business Wire",
+    "source_domain": "businesswire.com",
+    "source_type": "FINVIZ",
+    "title": "Apple reveals the winners of the 2026 App Store Awards",
+    "url": "https://www.businesswire.com/news/home/20261203617462/en/"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T13:55:00+00:00",
+    "source": "Stocktwits",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Apples Global Smartphone Revenue Share Rises To 50% In Q3 Even As iPhone Shipments Fall, Reports Counterpoint Research",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-global-smartphone-revenue-share-135530928.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T13:30:00+00:00",
+    "source": "Quartz",
+    "source_domain": "qz.com",
+    "source_type": "FINVIZ",
+    "title": "Apple is running short on iPhone Duo replacement screens and repair parts",
+    "url": "https://qz.com/apple-iphone-duo-repair-parts-shortage-cracked-screens-120326"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T13:29:00+00:00",
+    "source": "Barrons.com",
+    "source_domain": "barrons.com",
+    "source_type": "FINVIZ",
+    "title": "Why SpaceX Investors Don't Want a Tesla Merger",
+    "url": "https://www.barrons.com/articles/spacex-stock-price-tesla-merger-f1bf8868?mod=bar_FV"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T13:24:00+00:00",
+    "source": "Investing.com",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Apples iPhone Duo closes in on Samsungs Fold8 in early sales",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-iphone-duo-closes-samsung-132417078.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T13:01:00+00:00",
+    "source": "Investing.com",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Crypto stocks slide as quantum and cybersecurity shares rally on encryption fears",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/crypto-stocks-slide-quantum-cybersecurity-130119769.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T11:51:00+00:00",
+    "source": "InvestorsHub",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Why Is Palo Alto Networks Stock Surging Today?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/why-palo-alto-networks-stock-115135321.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T11:47:00+00:00",
+    "source": "Electronic Payments",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "HSBC India launches Apple Pay for credit card customers",
+    "url": "https://finance.yahoo.com/news/hsbc-india-launches-apple-pay-114735674.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T11:34:00+00:00",
+    "source": "Stocktwits",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Bitcoin Crashes Below $54K To Two-Year Low, $1.8B In Crypto Liquidations Hit Traders: Arthur Hayes Says Rip Up Your Charts",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-crashes-below-54k-two-113408571.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T11:09:00+00:00",
+    "source": "Stocktwits",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Cybersecurity Stocks Surge As Apple, Google And Other Tech Giants Back Encryption Upgrades Amid AI Threats",
+    "url": "https://finance.yahoo.com/technology/ai/articles/cybersecurity-stocks-surge-apple-google-110956772.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T10:30:00+00:00",
+    "source": "Unchained",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Bitcoin Plunges 10% as NSA, Big Tech Urge Quantum-Proof Encryption",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-plunges-10-nsa-big-103011116.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T10:30:00+00:00",
+    "source": "Barrons.com",
+    "source_domain": "barrons.com",
+    "source_type": "FINVIZ",
+    "title": "Your Stock Portfolio Created a Windfall. How to Protect It for Your Heirs.",
+    "url": "https://www.barrons.com/articles/estate-planning-stocks-taxes-trust-strategies-e3d9a5cb?mod=bar_FV"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T10:25:00+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "The NSA just issued a chilling security warning. CrowdStrike, Cloudflare and Palo Alto Networks stocks are soaring",
+    "url": "https://finance.yahoo.com/markets/article/the-nsa-just-issued-a-chilling-security-warning-crowdstrike-cloudflare-and-palo-alto-networks-stocks-are-soaring-102536720.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T09:37:00+00:00",
+    "source": "Benzinga Prediction Markets",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Elon Musk Jokes Bitcoin Is Safe For Now as NSAs Post-Quantum Guidelines Trigger Industry Unease",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/elon-musk-jokes-bitcoin-safe-093722039.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T08:32:00+00:00",
+    "source": "Stocktwits",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Tech Majors Commit To New Encryption Standard After Govt Push  Musk Calls It Very Important, Cloudflare CEO Says Do Not Ignore",
+    "url": "https://finance.yahoo.com/technology/ai/articles/tech-majors-commit-encryption-standard-083216516.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T08:20:00+00:00",
+    "source": "Bloomberg",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Anthropic, Apple Join Call For Encryption Overhaul on AI Threat",
+    "url": "https://finance.yahoo.com/technology/ai/articles/anthropic-apple-join-call-encryption-082024658.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T06:54:00+00:00",
+    "source": "Stocktwits",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "BB Stock Eyes Best Year Since 2003: Traders See A BlackBerry Payday In Trumps Push To Guard US Secrets",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/bb-stock-eyes-best-since-065423306.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T05:56:00+00:00",
+    "source": "DigiTimes",
+    "source_domain": "digitimes.com",
+    "source_type": "FINVIZ",
+    "title": "Apple plans OLED iPad Air expansion for 2027, but demand outlook is more cautious",
+    "url": "https://www.digitimes.com/news/a20261203PD219/apple-tablet-ipad-air-ipad-pro-expansion-2027.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T04:10:00+00:00",
+    "source": "DigiTimes",
+    "source_domain": "digitimes.com",
+    "source_type": "FINVIZ",
+    "title": "Apple reportedly faces repair-parts shortages for iPhone Duo amid display complaints",
+    "url": "https://www.digitimes.com/news/a20261203VL212/apple-iphone-duo-retail-display-iphone.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-02T20:30:00+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "What if a data center wasn't ugly? Go inside the Silicon Valley data center hiding in plain sight.",
+    "url": "https://finance.yahoo.com/technology/article/what-if-a-data-center-wasnt-ugly-go-inside-the-silicon-valley-data-center-hiding-in-plain-sight-203020306.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-02T20:21:00+00:00",
+    "source": "Wealth Management",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Finding Value: Investing Lessons from Warren Buffett, According to CIOs",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/finding-value-investing-lessons-warren-202153609.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-02T16:59:00+00:00",
+    "source": "Barrons.com",
+    "source_domain": "barrons.com",
+    "source_type": "FINVIZ",
+    "title": "Wall Street Is Betting Big on 2027. What Would Warren Buffett Do?",
+    "url": "https://www.barrons.com/articles/ai-warren-buffett-stock-market-c14399b9?mod=bar_FV"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-02T16:36:00+00:00",
+    "source": "MarketWatch",
+    "source_domain": "marketwatch.com",
+    "source_type": "FINVIZ",
+    "title": "Nasdaq-100 heads for worst day in more than a week",
+    "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-winning-streak-tech-rally-bond-yields-marvell-results/card/nasdaq-100-heads-for-worst-day-in-more-than-a-week-1syG4CxGi6mkmKRBwEsG?mod=mw_FV"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-02T16:21:00+00:00",
+    "source": "Quartz",
+    "source_domain": "qz.com",
+    "source_type": "FINVIZ",
+    "title": "From a failing textile mill to a trillion-dollar conglomerate: how Warren Buffett built Berkshire Hathaway",
+    "url": "https://qz.com/how-warren-buffett-built-berkshire-hathaway"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-02T15:02:00+00:00",
+    "source": "Digital Trends",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "OpenAI accuses Apple of sabotaging its hardware plans by flexing its supply chain muscle",
+    "url": "https://finance.yahoo.com/technology/ai/articles/openai-accuses-apple-sabotaging-hardware-150213381.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-02T14:00:00+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Warren Buffett dies: Tributes mourning the 'Oracle of Omaha' pour in from Greg Abel, Tim Cook, and others",
+    "url": "https://finance.yahoo.com/markets/live/warren-buffett-dies-tributes-mourning-the-oracle-of-omaha-pour-in-from-greg-abel-tim-cook-and-others-131051908.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-02T13:59:00+00:00",
+    "source": "Stocktwits",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Apple Wins UK Supreme Court Appeal Over $502M Patent Fee, Fresh Royalty Review Ordered",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-wins-uk-supreme-court-135923870.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-02T13:25:00+00:00",
+    "source": "The Telegraph",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "The deals that shaped Warren Buffetts legacy",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/deals-shaped-warren-buffett-legacy-132541483.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-02T13:00:00+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Warren Buffett dies: Tributes and reactions mourning the 'Oracle of Omaha' pour in from Greg Abel, Tim Cook, and others",
+    "url": "https://finance.yahoo.com/markets/live/warren-buffett-dies-tributes-and-reactions-mourning-the-oracle-of-omaha-pour-in-from-greg-abel-tim-cook-and-others-002204132.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-02T13:00:00+00:00",
+    "source": "Quartz",
+    "source_domain": "qz.com",
+    "source_type": "FINVIZ",
+    "title": "Apple overturned $502 million U.K. patent fee in Supreme Court win over Optis",
+    "url": "https://qz.com/apple-optis-uk-supreme-court-patent-fee-120226"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-02T12:47:00+00:00",
+    "source": "Barrons.com",
+    "source_domain": "barrons.com",
+    "source_type": "FINVIZ",
+    "title": "The Stock Market's Fitting Tribute to Warren Buffett",
+    "url": "https://www.barrons.com/articles/stock-market-things-to-know-today-496b55f3?mod=bar_FV"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-02T10:13:00+00:00",
+    "source": "Reuters",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Apple wins appeal against $502 million lump sum in UK patent dispute with Optis",
+    "url": "https://finance.yahoo.com/technology/articles/apple-wins-appeal-against-502-100947688.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-02T09:28:00+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Microsoft CEO Satya Nadella honors Warren Buffett",
+    "url": "https://finance.yahoo.com/technology/article/microsoft-ceo-satya-nadella-honors-warren-buffett-004356832.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-02T09:22:00+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Apple chair and former CEO Tim Cook says Buffett was 'one of a kind'",
+    "url": "https://finance.yahoo.com/technology/article/apple-chair-and-former-ceo-tim-cook-says-buffett-was-one-of-a-kind-000542396.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-02T08:13:00+00:00",
+    "source": "Proactive",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Warren Buffett dies aged 96, leaving behind a towering legacy in global investing",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/warren-buffett-dies-aged-96-081300432.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-02T06:22:00+00:00",
+    "source": "Stocktwits",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Michael Burry Says I Will Short PANW Today After Waiting For Better Entry  Insiders Line Up Over $19M In Share Sales",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-says-short-panw-062233759.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-02T03:15:00+00:00",
+    "source": "CNBC TV",
+    "source_domain": "youtube.com",
+    "source_type": "FINVIZ",
+    "title": "Rapid Recap: From Tim Cook to Jamie Dimon, tributes pour in for Warren Buffett",
+    "url": "https://www.youtube.com/watch?v=IfZGTwoiISw"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-02T01:54:00+00:00",
+    "source": "Barrons.com",
+    "source_domain": "barrons.com",
+    "source_type": "FINVIZ",
+    "title": "Tim Cook, Jamie Dimon, Bill Gates, and More Pay Tribute to Warren Buffett",
+    "url": "https://www.barrons.com/articles/warren-buffett-tributes-4b6fb73c?mod=bar_FV"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-02T01:31:00+00:00",
+    "source": "The Guardian",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Paying cash and swimming naked: Warren Buffetts words of wisdom",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/paying-cash-swimming-naked-warren-013111455.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-02T00:57:00+00:00",
+    "source": "Barrons.com",
+    "source_domain": "barrons.com",
+    "source_type": "FINVIZ",
+    "title": "Business Titans and Politicians Pay Tribute to Warren Buffett",
+    "url": "https://www.barrons.com/articles/business-leaders-politicians-tribute-to-warren-buffett-4b6fb73c?mod=bar_FV"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-02T00:22:00+00:00",
+    "source": "DigiTimes",
+    "source_domain": "digitimes.com",
+    "source_type": "FINVIZ",
+    "title": "Apple expands OpenAI trade secrets claim to 481, targets hardware chief Tang Tan",
+    "url": "https://www.digitimes.com/news/a20261201VL214/apple-openai-hardware-legal-iphone.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-02T00:14:00+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Warren Buffett: Tributes and reactions mourning the 'Oracle of Omaha' pour in from Greg Abel, Tim Cook, and others",
+    "url": "https://finance.yahoo.com/markets/live/warren-buffett-tributes-and-reactions-mourning-the-oracle-of-omaha-pour-in-from-greg-abel-tim-cook-and-others-235513132.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-01T23:37:00+00:00",
+    "source": "Stocktwits",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Warren Buffett Dies At 96 After Building Berkshire Into A $1.2 Trillion Giant: Wall Street, Retail Pays Tribute To Oracle Of Omaha",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/warren-buffett-dies-96-building-233737913.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-01T21:13:00+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Nvidia, Broadcom lead $500B rally as chips get their best start to December in nearly 30 years",
+    "url": "https://finance.yahoo.com/markets/article/nvidia-broadcom-lead-500b-rally-as-chips-get-their-best-start-to-december-in-nearly-30-years-211320709.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-01T21:08:00+00:00",
+    "source": "Axios",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Scoop: Apple explores selling its products through AI chatbots",
+    "url": "https://finance.yahoo.com/technology/ai/articles/scoop-apple-explores-selling-products-210807048.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-01T20:23:00+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Nvidia, Broadcom lead $500 billion rally as chips head for best start to December in nearly 30 years",
+    "url": "https://finance.yahoo.com/markets/article/nvidia-broadcom-lead-500-billion-rally-as-chips-head-for-best-start-to-december-in-nearly-30-years-202346565.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-01T18:06:00+00:00",
+    "source": "Barrons.com",
+    "source_domain": "barrons.com",
+    "source_type": "FINVIZ",
+    "title": "Stock 'Perps' Are Simple to Use. They Pose New Risks to Traders.",
+    "url": "https://www.barrons.com/articles/stocks-perpetual-futures-cftc-69ac8c1f?mod=bar_FV"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-01T17:28:00+00:00",
+    "source": "BeInCrypto",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Michael Burry Bets Against 10 Stocks Wall Street Considers Safe",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-bets-against-10-172809273.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-01T17:07:00+00:00",
+    "source": "Barrons.com",
+    "source_domain": "barrons.com",
+    "source_type": "FINVIZ",
+    "title": "Anthropic Has a Path to Be the Next Apple. There's a Darker Path Too.",
+    "url": "https://www.barrons.com/articles/anthropic-apple-arm-stocks-ai-tech-0ab1bd49?mod=bar_FV"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-01T16:44:00+00:00",
+    "source": "Proactive",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Michael Burry bets against Apple, Coca-Cola, JPMorgan and Costco",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-bets-against-apple-164400195.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-01T14:21:00+00:00",
+    "source": "Wall Street Horizon",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "SpaceX-Tesla Merger Rumors Heat Up Ahead of a Key December Shareholder Meeting",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-tesla-merger-rumors-heat-142117694.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-01T11:00:00+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Wall Street is wrestling with the ghosts of two Decembers past: Chart of the Day",
+    "url": "https://finance.yahoo.com/markets/article/wall-street-is-wrestling-with-the-ghosts-of-two-decembers-past-chart-of-the-day-110000720.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-01T10:03:00+00:00",
+    "source": "Reuters",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Analysis-US investors seek protection from market falls as tech risks multiply",
+    "url": "https://finance.yahoo.com/markets/options/articles/analysis-us-investors-seek-protection-100342777.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-01T02:07:00+00:00",
+    "source": "Above Avalon",
+    "source_domain": "aboveavalon.com",
+    "source_type": "FINVIZ",
+    "title": "Apple Signs Siri AI Deal With News Publishers",
+    "url": "https://www.aboveavalon.com/notes/2026/11/30/apple-signs-siri-ai-deal-with-news-publishers"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-11-30T23:39:00+00:00",
+    "source": "DigiTimes",
+    "source_domain": "digitimes.com",
+    "source_type": "FINVIZ",
+    "title": "Samsung Electro-Mechanics reportedly holds firms on MLCC prices in Apple talks",
+    "url": "https://www.digitimes.com/news/a20261130PD234/semco-apple-mlcc-component-price.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-11-30T23:38:00+00:00",
+    "source": "DigiTimes",
+    "source_domain": "digitimes.com",
+    "source_type": "FINVIZ",
+    "title": "Apple's Welcome Home event highlights Siri AI stability for smart homes",
+    "url": "https://www.digitimes.com/news/a20261130PD228/apple-siri-tv-demand-switch.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-11-30T21:43:00+00:00",
+    "source": "Barrons.com",
+    "source_domain": "barrons.com",
+    "source_type": "FINVIZ",
+    "title": "Dick's Sporting Goods, Urban Outfitters Join Retail Losers Despite Black Friday Boom",
+    "url": "https://www.barrons.com/articles/black-friday-dicks-sporting-goods-urban-outfitters-stock-e1cacaf8?mod=bar_FV"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-11-30T21:00:00+00:00",
+    "source": "Stocktwits",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Michael Burry Plans To Bet Against PANW and CRWD, While Revealing 10 Short Positions",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-plans-bet-against-210025942.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-11-30T16:01:00+00:00",
+    "source": "Investor's Business Daily",
+    "source_domain": "investors.com",
+    "source_type": "FINVIZ",
+    "title": "Apple, Amgen Lead 5 Dow Jones Stocks Holding In Or Near Buy Zones",
+    "url": "https://www.investors.com/news/apple-stock-amgen-dow-jones-stocks-buy-points-bullish-traits?mod=IBD_FV"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-11-30T15:53:00+00:00",
+    "source": "Investing.com",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Citis Top Global Smartphone Stocks to Watch in a Downcycle",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/citi-top-global-smartphone-stocks-155351684.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-11-30T14:50:00+00:00",
+    "source": "Quartz",
+    "source_domain": "qz.com",
+    "source_type": "FINVIZ",
+    "title": "Apple is reviving its Product(RED) line with five new devices for World AIDS Day",
+    "url": "https://qz.com/apple-product-red-five-devices-world-aids-day-113026"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-11-30T14:11:00+00:00",
+    "source": "TechCrunch",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Next-gen CPU startup Nuvacore hits $2.2B valuation",
+    "url": "https://finance.yahoo.com/technology/ai/articles/next-gen-cpu-startup-nuvacore-141143202.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-11-30T14:10:00+00:00",
+    "source": "Quartz",
+    "source_domain": "qz.com",
+    "source_type": "FINVIZ",
+    "title": "AI chip startup Nuvacore is raising more than $200M at a $2.2B valuation",
+    "url": "https://qz.com/nuvacore-ai-chip-startup-raising-200m-valuation-113026"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-11-30T13:00:00+00:00",
+    "source": "Axios",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "Ex-Apple veterans hit $2.2B valuation with backing from Arm for AI chip startup",
+    "url": "https://finance.yahoo.com/technology/ai/articles/ex-apple-veterans-hit-2-130004349.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-11-30T01:48:00+00:00",
+    "source": "Stocktwits",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "SPCX, AAPL, NVDA, VZ, PLTR: Why Retail Traders Couldnt Take Their Eyes Off These Stocks Last Week",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/spcx-aapl-nvda-vz-pltr-014802717.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-11-29T14:30:00+00:00",
+    "source": "The Daily Upside",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "The Diversification Dilemma: How the AI Trade Has Changed Investing",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/diversification-dilemma-ai-trade-changed-143000233.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-11-28T12:30:00+00:00",
+    "source": "MarketWatch",
+    "source_domain": "marketwatch.com",
+    "source_type": "FINVIZ",
+    "title": "These tech stocks may let you play defense without giving up on AI",
+    "url": "https://www.marketwatch.com/story/these-tech-stocks-may-let-you-play-defense-without-giving-up-on-ai-523ce26d?mod=mw_FV"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-11-28T00:33:00+00:00",
+    "source": "Investing.com",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "2027 smartphone market outlook: Apple to outperform as shipments fall 5%",
+    "url": "https://finance.yahoo.com/technology/articles/2027-smartphone-market-outlook-apple-003322633.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-11-27T21:29:00+00:00",
+    "source": "Stocktwits",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "S&P 500, Nasdaq End Best Week In Over A Year As AI Optimism Makes Comeback  VZ, ANT, ADBE, TSLA In Focus",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-nasdaq-end-best-212946185.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-11-27T20:41:00+00:00",
+    "source": "Investing.com",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "AI Chip Stocks Swung WildlyWhile Warren Buffetts Apple Climbed 26%",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/ai-chip-stocks-swung-wildly-204129003.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-11-27T20:13:00+00:00",
+    "source": "Stocktwits",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "FINVIZ",
+    "title": "OpenAI Reportedly Fires Back At Apple Over Trade Secrets And Hardware Suppliers",
+    "url": "https://finance.yahoo.com/technology/ai/articles/openai-reportedly-fires-back-apple-201353708.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-11-27T15:18:00+00:00",
+    "source": "Barrons.com",
+    "source_domain": "barrons.com",
+    "source_type": "FINVIZ",
+    "title": "Apple Stock Isn't Just an Anti-AI Haven. It's an All-Purpose Winner.",
+    "url": "https://www.barrons.com/articles/apple-stock-price-ai-winner-d9e7198e?mod=bar_FV"
+   }
+  ],
+  "GOOGLE_NEWS": [
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T06:15:00+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Apple (AAPL) Stock Could Be 31% Overvalued Following Encryption Push",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWThrTmRmeXVjczJ0RlplemJVMUpzZUxMR0FLcnFjT28zbWNNRmd4SjFoWGtvYmZaUHdzamp6bmhsOUJQV2t2R2kzQlpycmt2SThuZmt6VnU1a2FKMlE5S0t1MHBhcDBQWG9nNmY4cTVhd0NNTFBCTEhjRThuZzM3N2RvbVBCOHVMdXlUcWVBd3gzMms1?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T02:41:46+00:00",
+    "source": "Moomoo",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Apple (AAPL) Stock Forum and Discussion",
+    "url": "https://news.google.com/rss/articles/CBMiiANBVV95cUxQVlhQdzdrNVYxUVBhUUtpOENhRWlTejQwSmpfSFJNS29KTmVDd04tbW90cWhxQmVKbU5YbGh6dENYYUxsNWo4WG9HRUtqb2lXdU9xWjBQWFZJWjhzYnJ4YlFkeTFTM2FIQ3BaNENMZ3BmbnRJa1BpXzNjcnM1VnlzQkl2VlRPVFNWa1NEbFN3LXZCTnVOYm54aWpyVU1hWVN5bnV0dGNFRjBoZjc2Y3Y1eU1RdW94YlF1SXg5Z0ZlcWdYU2tuemJsV21Hd3dhN21pYjIzLTZEOG5ZX3VVWkhmMllLaUJkYWd4T3Vmc2xWNldlZGpBdHJta2docWxZTzg5czVKY3U1M0ZkZGo4VGhuY2R6VDQwWk4zazBEUnFqbG1KSVZKaVhIa2RhbkdvekZ2MWMteEhzdlFuZ2J4Sk9lcVEtLS1KSlVfelVWek9STWVTazBlR1loVVFzbjY0Vm5veFFVX1BlS0doQlV4RzdhRmtVR3hlRkJVdUlpQmpQa0R6TXhXWG04Uw?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T20:58:51+00:00",
+    "source": "Yahoo! Finance Canada",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "APPLE INC (AAPL-USD.SW) Interactive Stock Chart - Yahoo Finance",
+    "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9JU05PWjBEbEZBNnJsWm5XVFVYU01iWmdOWGc2QzJKOWtDSjJSZ3JGUkZOaFZyb2RGSjBNMkt3YzRNSWwtaWxhNXROZnEyOGozeGZkRXpPUmdZVWhhYVBPY09IVQ?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T09:49:21+00:00",
+    "source": "Investing.com Australia",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Form 4 Apple Inc: Jennifer Newstead (SVP, GC and Government Affairs) For: 1 December",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOWDMyNVBYVXhtWnRMR215U2lCN0RmNXNMZW1UblZtY1ZfR1Q4MmlUMzNFMDM3OFZocDJQcU5GNkJvWHdlMGRRSUVISkF1aV9xbG9ERmQydEt6Nlhob0FLN0lMcHY3S0NiMzhoRlZQMklmS0dCR2tFdENLNGljeEo1Vmh0Mzl1eEdpdGsza0E0cUxGeXp2Rml4NXkwbF9uLUgtYTRCZG9hRDk1QTBFUDJBZzNYV1dFOThZWHYzbllPRk0yV21aZDluVTNjSW9jamhybDdjckFPbw?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T19:19:00+00:00",
+    "source": "Kalkine",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Apple (NASDAQ:AAPL) Stock: OpenAI Trade Secrets Fight Grows as Shares Ease Back",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPZHYyeDlaSXJxVTdlaVZIQ05ER3B2MkdfZzdQV0prd2pMTk1tczRLYnlZakc3Y01lRDV1eUY4TVNGWjU0cFo5RWhaU1BROVpyQnZKSVh2S1BybU9ONE5ER3pGY0hDaG51azNycXpZZTJsU3A4WklXdWhTVDhKZVFmZEJZb1ZsR1hBd29ScUNtZUd4N1FpNDVTY1Jlckh6V3ltTDVzSmlLN1FBbmpBVDVzdzdMdnc?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T08:00:00+00:00",
+    "source": "TradingView",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Key facts: Apple Revenue +12%; 7%-10% Outlook; App Store Growth Slows",
+    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNZ3NoM3RoclQyOFdMR2tNcUhLSnN0eU9iYktfSWU2alM0Qnhxd3pmSGJ6Q2dibEpORkNrdTd4M2w4UFFGQU43MTdZb0p2UUd1OThZMXYydFBkVkZDV2J3Qms4cEdwN010WUxSYUtfTHNLcWVsWkpDSDJsQi1MMlRFbjByakpDUmZBZWtLTDZTZGltbTMxaERfdG91VDNkU29XNlZjdGVMVnh5N2lmclRlY3lVS3NfQnZPOHlINmp2RGhBdw?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T07:49:20+00:00",
+    "source": "ABC News - Breaking News, Latest News and Videos",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Apple CEO Tim Cook is stepping down, John Ternus set to replace him",
+    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOTXg5VFBDbk1xMmlfZEdLVW1sOW5pOUd5ZWY5NWtFbzFwQmpDMzQ3c1lrVjhyVEVpZmhuZmh5X0VHeVVNV1d5d3VWTi1jazI5QjRoRkFrMTd1TnJER0lkS05hTGR4WTQyNUFNeDBOMkRBRFhPNlFkQ2tNbDdJUGdJc0lVTWVQbWo3OW56OFdn0gGTAUFVX3lxTE9Zbjg0dnVYX2NodkpINTY0UXJaNGdlYUp5MXNFcTJ2c3ZRQW5lVE5rX1Z6dEtYUVJBdjdJRmVsMjJtN21MVWhlZFBveE9SYmJMeDM5VTRfQWUyejNTYnY3RlBBdjd0OWgwOXRwaWtEN0x1Y0czWXhuRlJSWVlQUy11LXE1TDNrUTAzZlFRWGw0OG5zaw?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T23:35:53+00:00",
+    "source": "Stock Titan",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Apple (AAPL) legal chief Jennifer Newstead sold 2,398 shares at $350.93 each under a trading plan.",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQLVdYLVlNRmRGRm5tWUtvcWlRRUNSVWU1VHVZQTJpM3lyc2lJaXBDZ0dRbnNvWWN5QmlJTkRWV0NLQ3Q1eEtvYW94ZjhteXNNSjM1aXY4SUE0M2tZMUFBMkYtWU9KV2xIMmE3anpKN21QdTEzMnY5cG9ZSzRLSEUtS2RubS1saEd5VWVocklILUVVaGxyZjJpVEFENHRiY0tNWmVlQ0VB?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T16:42:13+00:00",
+    "source": "Bloomberg.com",
+    "source_domain": "bloomberg.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Anthropic, Apple Join Call to Overhaul Encryption on AI Risk",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPMC1KdkRQblJsZ2dZekxIZTJJaWlNbGZpdDl0SXpsSzcyc09MZDFvYXJfQnJpWENXMDFmOFFldzVFVlZuRU0xSzB2ZmlCcU41S3dFYmVwR041TUg3YmxJNGotQXVlaHFmQnl4LVh6YVhhamVQZEhuNDgzN2hSUFNkR3dSOHFXT2xZcENmQnMzWGZZazNGNkhKME5ubnF4V2dFQXdKUF92UlVCRUZOOTlYWU1Raw?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T22:23:30+00:00",
+    "source": "MarketBeat",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Apple (NASDAQ:AAPL) Shares Down 1.2% - Here's What Happened",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQN1VLdUZETmNRRWV2MGpZVXBqQ19Ic21YVG1YMThIY3VPajh6TjZvZzZGZGVUc18tVXlDbUtkcjhyM3QtOHJzdWNYa3hxV0tranhMYWJJTXNUclBUenVrUmhoQmpUTkxIUnI1Q3ljcXF6bEtyci02YjZSQzV3bW1peDBLNlVwT1pjemJIMExNazZhUndmZmNtWDVMeThUNEhncjJTSXQ0X0FlSVVNeFZsRGJB?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T16:36:55+00:00",
+    "source": "Yahoo Finance UK",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Apple Inc. (AAPL) Stock forecasts",
+    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOYjVTYXZQN1JYWXNIQmh5OU9ZZ2g0aVExMjdvSmxPc0VTU2VkaG5NNUoySEpfQ3RvWDc5SEd3Z1hDYUNhSFhxYzdWWHM0WUplaVZFbkFUM1hqUENyWHlGMlVtMUVlU01DUXNZWDJHLWRqNlB1d1JkVTJuNXA5TTZiVE01SEVvcmdpWFZ3eg?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T19:36:42+00:00",
+    "source": "Benzinga",
+    "source_domain": "benzinga.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Quantum Computing Threat Could Trigger Cybersecurity Spending Boom: 3 ETFs Positioned to Gain",
+    "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPREd5QnlIckdxWWhhb2Q3Q1NDXzFQVk5ucmcxMER1bGk1b29zUXJ1cElvdldOckFCS0FHQjRUeFBhRjVhSkRTd296YkRMU2ZGZGlxREZrWWJVUlZwdXJKdjVueDVnMktocGFWWDcxeU1NTFVDcTBNaGR6U0VONlUxcHRNUFJ4ZnRtd1VKVFZjM1JJbG8tLW5YX3dHSGRBcUo1MWJ5SnhNRWozTFBVNEFmai1wS3NHX0VRLWtlRWdUVGt4bTBYSWt5YXVpSXFTdnI3MGctM2RDSXkwUU0wVk1pWGxkdw?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T22:16:32+00:00",
+    "source": "MLQ.ai",
+    "source_domain": "mlq.ai",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Apple says leaker Jon Prosser withholds evidence as he seeks 1-year delay",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOUk55dUIyMnItYWw5ZjdDN2Y0Y2pjRkN6aEJOLUktNkJTaU1EX3dGS3F2WWZZblpZaHlGbGVNNU1vZ1Z2ZGljUzdPX01xbWh6Sk05cHlCN3plRDFVNl9nRERZV25kc01hVHRLVWVKZl9GZTVWTXp0Q2JjcC1mRUUyVDdodlBFc0FfRlRaUV94WXhHck83RlZBVjl3?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T12:00:57+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Apple Inc. (AAPL) Stock Price, News, Quote & History",
+    "url": "https://news.google.com/rss/articles/CBMi7gJBVV95cUxOLXU3RGJZcUozU1JQWUoyckFtdFNRRi1SV2V5eGYzd3QzZEV3cnA1cEZVMmJFSzRjME8ybFVtVHRpb1BVckxmeV9jX2xpZk1iV0hjWUo2LV95cWdZa1dqajRfQkFoejQtbmltb1dvZ0ZKRmZ6dnlSZy1zcjJ1NlRQVnd2Um4yZVB3QjMwOVRPTWJFX0JJcWYzRUxVSVpva1RUbnc4c0U4TFRUNExnSnBOeFVwMENMd0MwWVYtSW10N24xVTdqWmV0WW1rZWxkdVo4emNjbVNRUlVydDlsS0FiWVUzRFNKRzFBamZacWFSZWxXOGNnX3E0WVlHQzRUb0kxUFUtMVFBNmpodDFZSTcwM0t1ekdFNmRNUW5teGh5YlZmY05Xam9uVm9WaS04NW5CZkhkV3BBdm1PRHdSaTBvdFFnSzNTZktscGk3bVdXTTdkR0JsZjltd2lpb2xqMmdrNGU4QzRaa194bm9BU2c?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T08:37:11+00:00",
+    "source": "Yahoo! Finance Canada",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Apple Inc. (AAPL19.BK) Stock Major Holders - Yahoo Finance",
+    "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9nZDJDVzR1TTNmUzYtaGJLNldVZ1F2bk9sZ3dTV25VMHRtclRYcUo5TjRsOU50OWcwLXphQ0NoTG5Ya202TUNESkE5RER6djJTVThTVzNwbWhUQkhha2NFMHJrTQ?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-05T04:18:52+00:00",
+    "source": "CME Group",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Tesla Futures Margins",
+    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFB5TVIwaXh0dC1DcURnNnZGbjFuSFgxVDNjOVBCOTQ5MHM5YUJvU09YVU5fSEd5Umo4cmZWUjNwSG9OUjlKZnpBRDdHLWRyRm5NVElmLUhlVGFDZHVvSUhpbDZ2VXEwZ2VQTVZRbUtHQ3B3YVhaWUl6dlRUYXdyZw?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-05T15:00:37+00:00",
+    "source": "Bloomberg.com",
+    "source_domain": "bloomberg.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Apple Fans Wish Company Went Further With New Product(RED) Line",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNUkliejMxNGEtRzhmSkw4WERJYzFqTWtxejlYOVpDbDBIWld5WnFBM0JXMVpJYlR2NFA1VDl2UlZ6Q1JLbUJpbEN5VUtLd1VLdVhMUG1RbzN0N3JnWklhY2xwdTZua0JiYWt1LWZmQ1U3UV92V1J6Rm8xSzQ4REk3em9hLVNna3BqOFpnY0NBcW10cGRRN2FCNk9BMG5wQVVEYVFkd183VTFqeG93M3NsT18zcHFBYkhCeFRTRzlqb2VfNEw3?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T18:46:03+00:00",
+    "source": "TradingView",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Apple Stocks Move Higher While AI Chip Names Slide on OpenAI Report",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNWXVnUG9nZmVWR0Y2THZPcFJmUWFRQVFBdXdFanhTRElRRWJNdy1UajBkcmxBWmJJazNnLWJ4S1AzWkkzdnBIMl9vdWNVdk4xZ1RiNkh5dnZYaDhEMFNCdTZXd01RRUE5emNkN29zT2o1Mi0xVWJhTTlLd1o5NXBsekx3NVMwSmozQXZ6TFhJVm82OFZ3VWhBWWVEMERLZGZKUGoyeWVfYS1VWjE1cjF0YjV1YVF5RWFTLXp1cl85M1JQS19pcVE?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T16:26:02+00:00",
+    "source": "Bloomberg.com",
+    "source_domain": "bloomberg.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Mozambique Targets Global Tech Giants With Digital Tax Rules",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPTmZUMzNjN0VOTTVLanFhdVVwWHJvVGNxYWZESlFaSk1iWDVwZDZ3TEZKakRqWmo4RGlremViZGZZM1RIOFY2bnZaN1l1eXFCRGhvNWtTVmtxd1AwdmJQck5VZ3FDY1BrbFNYWFBvWjBuTXU5RFRBeUFOc2RFdU1ITUlRWXVtSkJZVEF4ZTRUdlFzQmxEWmJDNkdIT05kRXJ6Z255NzlpYjFiQ21saFlNSw?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T21:31:49+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Why is Apple (AAPL) One of the Most Favored Dow Jones Names for Hedge Funds?",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNdmNSdGlJYnhuRGZ6OVdSaUhLM3JUUi05dUN4UDRBWlhkX20yR2hiSUExV3RPZEZKbWFpbjcxNVVKSFVraC1DdVE4RWFjMHI4UXVIcjdjSFNrQVI0ajdEZXBKR2xTdVJnVjZUdVlEUGtXUzUzMG1hc3NNSktxdkpBQzEyakc0Q1AyYkRwMmJLVGhJZw?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T16:41:27+00:00",
+    "source": "Benzinga",
+    "source_domain": "benzinga.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Apple's Former Design Chief Is Building Meta's iPhone Rival - Apple (NASDAQ:AAPL), Meta Platforms (NASDAQ",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOUFBWZ1RicjJXeElxMWJ3a1VzSkozd2hhYlpITk5DRl9qUUxyaE1tZU9xbnR5R1ZLc2hnMXg1aWljcFY2ZHNPakEwRGs3UkdhcC15SG80VGZaUUhpVk1VQThHQVhtUTNrZlQ1cXVJaThmeWR3TWFjUzEtdGpjaWlxdmxHVTZENXFqMnE5bEdMT1A2V0x3dklpRDMwbkgxTE50cnV1d1NUT044U1NH?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T21:06:00+00:00",
+    "source": "SiliconANGLE",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Tech giants, AI labs back push to accelerate post-quantum cryptography adoption",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQb1JNeGtLSkpMczh2RllLM3pmNkF4RlpRVzU3M1pxZDlIY0hEZE1KSEZ3VXJkaEVkc0MxTWRRemQxTHFUYXZyYUlrN0JoSVc0NWFMbnBJdGdfaldvbDI1SE4wM3FvekNNRjhpcVlrYXJBVkRXQ0lSZXVFVkg2aHZjMXZKdTdIbmFnT0tvaWtjU0E5NFVQYjFpaDVPdWpMZGFwXy1oUXFNQlRHMmJVVk1YdE9oaDNwdw?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T12:13:20+00:00",
+    "source": "TradingView",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Apple Stocks Fall 1.43% as November App Store Growth Slows to 6%",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNRmNfNWhLWWZaRW1TdWx0NzI0N2VyQW5GcEFLenNfcGRseXBCVzdKZy1jOWpqU1E0M0hMQ2Mwdmp2bzA0UVNFZFNwT3c0UU93cWF4Rmdrb0dIZVJXN0V1R3p5SVNQbFF2UUFlLThWUGRVZ0J2RUVzeGZ1b2FkU011QXk4YVRlSl85WmlYSWtIYXVTMWVGQk8zS0ItOXdvbWFPVGctMWNaZWE2MGRGb0FUWjltZkJFU2NKaEttcEFBQQ?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T19:05:07+00:00",
+    "source": "TradingView",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Why is Apple stock falling today?",
+    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNa24zTk9tNHZDOFVySEFoZ0doNWtaRllBWXhoMTdoRnNCeUI2WThaaENVS0Y1UTNmVTZHZ0EzcXBWNFZRTTVCRHpFaEhTSjRDNFVaRTk1TEdSaXJyQi1QMmw0YkFrbEl5SGg2d1JRTHNNTW9YV2hKdzdvWHhwSlhHOFNWNWd0eFBzY0ZZSVd6eXVla3M?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T16:15:45+00:00",
+    "source": "Streetwise Reports",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Raising a Cherry Coke to Warren Buffett's Timeless Lessons",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPX2o1QUdyRjhaa0FGd1UxVHh1dEtrdHlPMHZUUTI1Qy1VWDJDT281SWxwZzdFUTRmNllONFNEalFnWjlHdlpzbGJScUFmVVhtUjdTV3dRUlNTWnRPTlhEakZGc2xPeWlfRzRVaFhUMVRyTmR6NDJ2LU1rY1pTeTJUazZLMU12Uy1ULVlRaHlfMVI5WmNCeG84ZFAwZ0stcXFaS0ZHOGRuUGJpM1RrT1NqRzhFc1NHdw?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T17:59:34+00:00",
+    "source": "TradingView",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Apple's HomeView Could Lift Shrinking Wearables, Evercore Says",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPSTRSR19HQUI5WW8wRzFncFhiR1pYUklyVExWaHEzei0zX3lCS1VMUmhvYkEzc29kZ0Y0ODM1RFJhZHBaaGxkUzhaV0IxZEg3UE5fMWlDR2UtdFdrd1JaTTdnelJhMGFuanQtb2tlNkY3bG5kMkYwTUxpTFVSak1IMDVMaTczNDVOMzRYcjlEU0xBVjQySXVyWS1KMG1YcDF5NFE2ckNOc1haYXdZeE5rbEJrdmVPbk93WjE2TEpn?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T21:52:54+00:00",
+    "source": "Benzinga",
+    "source_domain": "benzinga.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Warren Buffett Dies, Payrolls Turn Negative, Bitcoin Sinks: This Week On Wall Street - Apple (NASDAQ:AAPL",
+    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQU2Q3cW5oRHA1X0ZrS2ZCR1dZUGxhNXZfYmVQOEZyMzlJWFp4Y01KNW1MRjVrcm1iM1lsYUZ0MWFmS1gtc3V4V25qY1JEQzFWcG1ZX1ZXTl9kSndJMGh2bUNKZjdvYnRDV2JoeElNb1ZQZmRPRWpqSHEtcHE2S3lLangzS09yZlpDOGpKZ1RGU1NmZDNGczBySWVHVWhIU1FISm9seF9rZGMyN3FGTUJNaGZZZjA5dG5ic051MkxmVFZDN2JBQTNHeThvR2hHYkQ4eFlHYW9rX0lSbGhpVllR?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-05T03:28:06+00:00",
+    "source": "TradingView",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Trump Claims TSMC Pledged $365 Billion in US, But Chipmaker Insists Investment Remains $265 Billion After Groundbreaking Ceremony for New Arizona Facility",
+    "url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxNbFdSazdSOEJ0TzhDUkN2SmhPWVVUR250eDdFWEQ1dnB5dlN6Z1M5UVljLUVtRkkwUXNMdzltazdEem84MWM2N1VacUlDYWpjR1g2Rl9BZlNWTVp6eFhZQmh1dlhMRUlVcDdQVXZaNzJFTXVZWkN5RDFIeGh6cmQ0ZDRTOEllYVdPcGQxTE9YbVlUclBWbUpKcHdrbEl2dFJObHlUbzkxMjV6Qng2YVdhbTZuTlV1UmFueVN0WW5Nc2RHVmplNE9lZU8ySFhUYmJCUkdqdlRWbF81d245dVZMaWNaN3hBNWZEWW5yX1pkNVFlN0hSdlVMblNYeXdmYjdZRUR0LTB6TjZrNjZrUnlNOGRSV3dLMFJXQlVQZC1LWHJ4dWRSbkFheHVjclpnbEo2SUxjZQ?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T15:29:38+00:00",
+    "source": "TradingView",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "EXCLUSIVE: Top 12 Most-Searched Tickers on Benzinga Pro in November — Nvidia Soars, Anthropic Joins Leaderboard After IPO",
+    "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOV0pMS0hKUUVZY3FDZzVibWNvZUNkb284Zm81M09YaVZJWDM0bTZmR2lQNHBLbHZBR3k2VnU4Z3ZpRmJlQjBaMUpvc3k2N0l6OFpJb3VjaV9XU29TX1RYRklQbDE1eGNJXzZlRkhUdTFDNDFVTE1WcGJFWXNfNXo1Z19yUjV6UFJIRDNiWXJ0dDV3Q0tkakp1VVRGdWZEUmJtNFM5cDlCZnV1VzE0Um1NYzJaTGFwemF0ZnVzZUdsRXp4MU94dHJybHJEc2hwNnUycW5JZGNuNVY2X3A2T0lmb0Q5WEZOYjc2NEowZHZxVXZMNTAyLXd2aEtNV0hVNVI0Y29xNXkwMA?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T01:25:00+00:00",
+    "source": "BigGo Finance",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Apple's iPhone Share of Global Smartphone Revenue Reaches 50% in Q3 as Average Selling Price Tops $1,000",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB0aHRrdFZubWxHR1VFR0dXejU3Sy01M2ZPQ1ZMTTRuaWdBTzdqNmpNYUo5bXJ1bDVYRDl6cmtlWXlxNVJkYU0ybll0Zng5MkE1bnpydDEteENOLW1MZ3VUSFNjS0ZnUUxFZWw2Qk56c2l4aWtCaEE?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T08:10:11+00:00",
+    "source": "Tech My Money",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "OpenAI Countersues Apple Over Hardware Trade Secrets",
+    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQMTlDMjlyODd0LWEtODhfbEdoNlpEUnc5cXpNUXAxRXRkQTNSamhpRktNendJNGZ5VmZQYmhwdTVrVkNwTWVfNXUyX0stdFhqbkV1UlZOemJUajdwdWFLalRhM2xiQUpPSjNxQ1RlOEhoVVRGY3BLeDk4WEVlcGJYN3FoS1BMQk1UTHZr0gGLAUFVX3lxTFAxOUMyOXI4N3QtYS04OF9sR2g2WkRSdzlxek1RcDFFdGRBM1JqaGlGS016d0k0ZnlWZlBiaHB1NWtWQ3BNZV81dTJfSy10WGpuRXVSVk56YlRqN3B1YUtqVGEzbGJBSk9KM3FDVGU4SGhVVEZjcEt4OThYRWVwYlg3cWhLUExCTVRMdms?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T22:51:51+00:00",
+    "source": "Baystreet.ca",
+    "source_domain": "baystreet.ca",
+    "source_type": "GOOGLE_NEWS",
+    "title": "In Focus: Oil Rises, Canada Trade Talk Stuck, and Nasdaq Drop",
+    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBpN2VTTWNVQXR0UmZBVUNjUkFYUmFSeXFrbmtMVUNNejRxQks1ZWRQd1ZvTmo3aHBzMmI4ZnpTa3J4R2xHQzlVd2pvLTFWTEVCaW43ZERFTlVlWm9WTDRQSEVwLThKZS1obXdVWVJpbkxKX2tFY0JsbtIBeEFVX3lxTFBpN2VTTWNVQXR0UmZBVUNjUkFYUmFSeXFrbmtMVUNNejRxQks1ZWRQd1ZvTmo3aHBzMmI4ZnpTa3J4R2xHQzlVd2pvLTFWTEVCaW43ZERFTlVlWm9WTDRQSEVwLThKZS1obXdVWVJpbkxKX2tFY0Jsbg?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-05T06:37:00+00:00",
+    "source": "Taiwan News",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "TSMC, Trump report inconsistent investment figures in Arizona fab",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE13dTg4NjhCb1hPMkE3ZGc5Tmhhc3cwQnE5TDFFYzIyNzJQMDVkVjhDTUJsOUR4WVJLTEp4YVpWUXpIdEhLc3FtY0VZY2RfUFlfV2ZOeEFFV3U?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T17:14:12+00:00",
+    "source": "MacTrast",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Score a $25 Gift Card at Jewelry Retailer Gorjana When You Pay Using Apple Pay",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNcXloQnBIOVNJZENMMHlKcGV5Y2s3a2dNemZDU3RMRkJGMWw0OGh4SUtPRXhJNGFEeEdURmh5bTZZdUE2d0VORzNjTmFKWlJmbVotVFowNnh4Sklhd0hVUVY3dmVuVE1qdUkxQlFGZ1hmclpMbmY4bWhnN0ZET1FheVEzRzBMOG14dDhZbzYtSUFSUVlxaTctTjd30gGfAUFVX3lxTE9Ga1Y5U0ZoYTlpaHZpSHYtdzVxNE5JdWRqZVVIem9SR0d5SUR4eGNKRHJjV0tmS2p3akpQUTNFeWpNTHlRUzBGUUdCdDRnLTFUb0hYOTRhV3UzMldKMktLLWZmaTl4eVprUnowS1pTZFFtYzRlMEFWQkVPTHhuc0xyWHNuVFY5ZEcwR1JreFR6aTBab0ViYlh3ZnZ0WVJOYw?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-05T09:59:05+00:00",
+    "source": "The Edge Singapore",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Hon Hai reports 49% increase in revenue on sustained AI demand",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQTU5hUXRQcV9UQ28zYmRKY2Q1ZDFONkE0SzlYTkRiV09od2VzakI1bGFMdnI3aVh6Y3k0TzBWVjlqUkxsSUpZaC01Y1VpeW9JMFBNNmFyeVVraTg4cERtUFNyNXZBM0FaUC11Wm1zaHpCYVNabGNlQ2ZRZ2p0cUFuY2dsbmR5X1VRZkRsMnhZX1U1YmNJQ2FqRGVPY2Nia0ZiSnUzb1Q2QkN2SkE?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T22:38:49+00:00",
+    "source": "Free Malaysia Today",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Bitcoin slumps 14% as AI, encryption concerns rattle crypto",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOcHYzYnE1eGZPRHl0SW43VmhIMW1pNzZUM0NiWC14cmVhUmJ6QV9ab0xfRjB0T0pHU292eFZWY1NRaE5DZXVhNjloRnJRV056bVBOUVU0dzRqeUQybW5GTllkdmU3T2tXY1duR1ZidUlWTW8yNVJOS3pzaDlJcGgydnl0dldRdHJybGpFSkZCNThsazVUYmt4enQ4N2FoRXR3NnA1SmxsSzlkU1UwMUVnRmxqQzNqbWJ4c1RtcmlR?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T07:29:00+00:00",
+    "source": "Luxembourg Times",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Crypto market value sinks below $2 trillion on AI, quantum panic",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNUDJyMWQxcWhpMllWYmIzSjg4cS1RMUhSQmNfSFlCbnUwSDBXZVNUSXpjcjB1ZVQxa3RkbjRUcENpN3lreEx6TnBTcmRSeFVoczRacG1oM0ZROEV4UmNpbkxnWFo0emtUeVIyVE1MUkh1LUdtdkNFUWZhbHhNSHlPR2VtRlNnZ2hLcmpWdVlVVUlidklmN3BRcnBoTk5mUXZaUDlZbUZ5R0tZOFgwTU04U0Q2d3JVZlBGQXBsT1Z1alY0ZHNCQVNSbVhVS2h1c1FLZ2NJV0Y0VQ?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T23:05:09+00:00",
+    "source": "The Edge Singapore",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "S&P 500 churns on Bitcoin selloff as Nvidia falls",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZUdMLV9RNzloR3ByeUhBUG9qMDh6c2RqNjJpbVVwSHpsOFhlRjkzTExGVU9zSHI5bVdyZEtQcVJ0MTU4Q3BZWmw2cWRrN0FzZVJSUnZqRDhBbDFPRUgwbHlhckVzUUpjR0hqUU56cXJtMmw0NDNiTUNtaFVwQjdna2FUS204T0FsdUlRcVJUaU9nbmVt?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-05T07:25:00+00:00",
+    "source": "Blockchain News",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Apple (AAPL) Stock Price Prediction: $346.99 price tests support as HomeView demand lifts Evercore’s $380 view",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOWUFjel9UbTlsNllYZ0NNRTdaZHdXOXRzV2lpbXJ0TjZfTVkxMFd1a0NuMHJRS3FoLVpIYTU0bE9lcTE0MklKWk1rN0o0a3RoeHY0ZVRrN1JfcC1RMTBTYmpmZnZTNDZfLUFjQmhnS2dNZ2FUNFBBU0w5aUVqNlJxRmpYd2g4eHdXV1A0bDJpV0pfUWJEUmcyVFRaUGZEcHA3YlFvTGREMA?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T08:00:00+00:00",
+    "source": "blockchain.news",
+    "source_domain": "blockchain.news",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Apple (AAPL) Stock Price, News & Forecasts",
+    "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9SeWpUS09jM3VEN0xGejBibHZLQ09VMmN0QVdfZjlxN3liN3A5U3pQdHRvY29hckQtSHIxcS13b1d2bGUzOUJzY3Y0Zw?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T02:12:06+00:00",
+    "source": "GuruFocus",
+    "source_domain": "gurufocus.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Apple Inc (AAPL) Insider Sale: SVP, General Counsel and Government Affairs Jennifer Newstead Sells 2,398 Shares",
+    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNbGhoUzVIMHZTUHN1S3V1bkRjQy1BczVnWUJEYU01VEwxVmZma3Q4ZEI0S1hKakZPQ0E5b09jR29fZ3U5YmtHQ2M1ck1XUDdRekI2Um04SXZNTm1xUlRnOTAxS1ByR1lnenJReEdHVjFQVjFrcnZpczVxTnVYNjJQVTJGZVNxTzd3X1hPRWZBSlJXaDlzVmN2OC1JLWlrdF9PWGxpSEFXSERURlVYWjJmQWtGX1lKTXk1NzlvVUhSQldRR2RzVUZNUXBpTmFHNGs2eGJtRkJRenNxeWtXQVE?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T08:08:00+00:00",
+    "source": "Blockchain News",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Apple (AAPL) Stock Price Prediction: $346.90 tests support as Evercore and Bernstein hold $380 targets on Apple demand and China share gains",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPcTlzVDgwVFUtLV9nZGUtVW42aXdkcjhVelhfNUhadVljU1oxRUhoQ0Y1NEhkR3BfWGx3bDM1WDY0Y25IZDlHV2VfaU9FUkhTNHY5YmdNUHo4eUxacDlwb1lJUHdVLWV3cDF3QUd1SEtXNFhSX1FlcXc0R1Jmcnd1aWxrTFNfNGlLRlZVR3Z6bXdPNzQ2eFFZaE9fZw?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-05T09:30:08+00:00",
+    "source": "AD HOC NEWS",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Apple stock: UK Supreme Court orders fresh patent fee review",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQN3pvbDdQN0t5a2NrNGhEdVdvbkZHQzdOT0Y3UnVVNXY0U2xjU3dTaTdqMnhHU1pCQWYyWnJMLVdOMEd3a2R5b3RxOHQ0WXdQdkJZbmpQYlVRYWZTNy1wNzJaZWoySU1hczU4RUpQX1NvQXFmb0J0dnFvRWxMOUdEOXg5X2hzRm9TaFI1ZHNwUFQxemRyRGF2UVB0UC1Hck9QS200WXZvLUZ6NGItazgyOUlmbDYtRHNFUGNydFItVQ?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T20:23:08+00:00",
+    "source": "AppleMagazine",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "The Morning Show Final Season Premieres March 31 on Apple TV - AppleMagazine",
+    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5kWE9jWEJEajZRTEhtUDh5X0lkY0ZqZExIMGZmOW8wNElyaF9ra1FIZ001WFI0bDdsX2ZXZE5FenpsOGRDdm1kdVhtbnA3aThGekpBY3hIYlVweDBVaWpwNXkwUU80aWt3bEpjTEs2WHYyWDQ5azB5VtIBeEFVX3lxTE5kWE9jWEJEajZRTEhtUDh5X0lkY0ZqZExIMGZmOW8wNElyaF9ra1FIZ001WFI0bDdsX2ZXZE5FenpsOGRDdm1kdVhtbnA3aThGekpBY3hIYlVweDBVaWpwNXkwUU80aWt3bEpjTEs2WHYyWDQ5azB5Vg?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T13:03:13+00:00",
+    "source": "AppleMagazine",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "iPhone Duo Apps Pass 400,000 Optimized Titles, Apple Says in New Update - AppleMagazine",
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBLV1ZFcTNGTU1wTXYtczNtMGFFODhuU2JVWXU0SVpOX0VONnhfS0tPWDNMckdxR3FoT3pTNWtlY1VjVlhYb3o5RUtZcmQ0NWh5b2FMREJnbF9OUWpnZUZ6dzFybF9MMlFGMl9n0gFwQVVfeXFMTlNUeElLVnVoUV9TTXd6RWp3bC1xYmQ5NnhHcDQ2RUZqR2dKNmtoNXBNQ0lvbi1fSFhEd1p6RXJsVE4wYkZBaGxOWjM5ZUhwV0JZS0pjbkt1Tm1paGNlMVJWT09HbVlzX0JfRF92ZUVhcQ?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-03T17:29:24+00:00",
+    "source": "AppleMagazine",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "iPhone Duo Repair Parts Shortages Leave Some Owners Waiting - AppleMagazine",
+    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1ZRFRNMlJGOVhRZW1aNDNGbGV5S1lJQWlaT2FNR1hVR3g1YnlURWhmb1pfMVRXZUp0RnpEMlZCZlI0djNOUmRwNktiamRXUmFFMWN1NTJ3OFBCd2tkZGdzbWxsWnRIUThnYlR4NGw0QVJsd9IBckFVX3lxTE1ZRFRNMlJGOVhRZW1aNDNGbGV5S1lJQWlaT2FNR1hVR3g1YnlURWhmb1pfMVRXZUp0RnpEMlZCZlI0djNOUmRwNktiamRXUmFFMWN1NTJ3OFBCd2tkZGdzbWxsWnRIUThnYlR4NGw0QVJsdw?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T23:54:35+00:00",
+    "source": "MEXC",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Biotech Stocks: Biotechnology Stocks & Prices | MEXC",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5tZ2FuWmZfWWVEdDVnUlBhRmwtSDYxUDFGUjR6MUx1NjVjMFB1T0JIVlZmZHA5VklWTGNINWx1RTVHM1BrOFNWb09Ib0lXdkd3djU4V2hqWmZkU0k?oc=5"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T22:21:45+00:00",
+    "source": "AppleMagazine",
+    "source_domain": "news.google.com",
+    "source_type": "GOOGLE_NEWS",
+    "title": "Apple TV AFI Honors Recognize Widow’s Bay and Margo’s Got Money Troubles - AppleMagazine",
+    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1CbzR6NnNSTEFia2czT1ktTFd6MlJIZ0l2anVRa1hzaV84Wnk3X2FGTG5wakpVMWxPN2VjUXFHSFZ6S1ZkYVlQQ2hfbFBQN3gyTlJYQmFoT0NDSWZWYUZIUFNGZHZSUdIBZkFVX3lxTE1CbzR6NnNSTEFia2czT1ktTFd6MlJIZ0l2anVRa1hzaV84Wnk3X2FGTG5wakpVMWxPN2VjUXFHSFZ6S1ZkYVlQQ2hfbFBQN3gyTlJYQmFoT0NDSWZWYUZIUFNGZHZSUQ?oc=5"
+   }
+  ],
+  "NASDAQ": [
+   {
+    "description": "The S&amp;P 500 Index ($SPX ) (SPY ) closed down -1.47% on Friday, the Dow Jones Industrial Average ($DOWI ) (DIA ) closed down -0.77%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) closed down -2.59%.  December E-mini S&amp;P futures (ESZ26 ) fell -1.56%, and December E-mini Nasdaq futures...",
+    "image": null,
+    "published_at": "2026-12-05T16:17:29+00:00",
+    "source": "Nasdaq",
+    "source_domain": "nasdaq.com",
+    "source_type": "NASDAQ",
+    "title": "Stocks End Sharply Lower on Tech Worries and Weak US Payrolls",
+    "url": "https://www.nasdaq.com/articles/stocks-end-sharply-lower-tech-worries-and-weak-us-payrolls"
+   },
+   {
+    "description": "Key PointsAnalysts expect Apple's earnings growth to slow down significantly next year.",
+    "image": null,
+    "published_at": "2026-12-05T11:50:02+00:00",
+    "source": "Nasdaq",
+    "source_domain": "nasdaq.com",
+    "source_type": "NASDAQ",
+    "title": "Prediction: Apple Stock Will Be Worth This Much by the End of 2027",
+    "url": "https://www.nasdaq.com/articles/prediction-apple-stock-will-be-worth-much-end-2027"
+   },
+   {
+    "description": "Key PointsIn 1999, Buffett wrote that Berkshire skipped tech because he couldn't spot which companies had lasting advantages.",
+    "image": null,
+    "published_at": "2026-12-05T00:42:01+00:00",
+    "source": "Nasdaq",
+    "source_domain": "nasdaq.com",
+    "source_type": "NASDAQ",
+    "title": "Warren Buffett Said He Didn't Understand Tech. Here's How Apple Became Berkshire Hathaway's Biggest Winner of All Time.",
+    "url": "https://www.nasdaq.com/articles/warren-buffett-said-he-didnt-understand-tech-heres-how-apple-became-berkshire-hathaways"
+   },
+   {
+    "description": "(RTTNews) - Apple Inc. (AAPL) said more than 400,000 apps are now optimized for its foldable iPhone Duo, doubling the number recorded just over two weeks ago as developers continue adapting their software to the device's distinctive screen design.",
+    "image": null,
+    "published_at": "2026-12-04T21:01:22+00:00",
+    "source": "Nasdaq",
+    "source_domain": "nasdaq.com",
+    "source_type": "NASDAQ",
+    "title": "Apple Says Over 400,000 Apps Are Optimized For IPhone Duo",
+    "url": "https://www.nasdaq.com/articles/apple-says-over-400000-apps-are-optimized-iphone-duo"
+   },
+   {
+    "description": "Key PointsA company can be highly successful merely by improving how well it generates earnings and cash flow from its assets.",
+    "image": null,
+    "published_at": "2026-12-04T20:30:01+00:00",
+    "source": "Nasdaq",
+    "source_domain": "nasdaq.com",
+    "source_type": "NASDAQ",
+    "title": "Warren Buffett's Greatest Lesson to Investors Powered His Biggest-Ever Win -- and Still Rings True Today",
+    "url": "https://www.nasdaq.com/articles/warren-buffetts-greatest-lesson-investors-powered-his-biggest-ever-win-and-still-rings"
+   },
+   {
+    "description": "(RTTNews) - Apple Inc. (AAPL) is reportedly preparing to equip its upcoming iPhone 18 and iPhone 18e models with the same A20 processor and 9GB of RAM, potentially bringing comparable processing capabilities to its standard and more affordable smartphone offerings.",
+    "image": null,
+    "published_at": "2026-12-04T18:55:43+00:00",
+    "source": "Nasdaq",
+    "source_domain": "nasdaq.com",
+    "source_type": "NASDAQ",
+    "title": "Apple IPhone 18, 18e Rumored To Share A20 Chipset And 9GB RAM",
+    "url": "https://www.nasdaq.com/articles/apple-iphone-18-18e-rumored-share-a20-chipset-and-9gb-ram"
+   },
+   {
+    "description": "Key PointsApple retook the market-value lead on Oct. 30 as AI stocks sold off, and Nvidia's shares fell further in November.",
+    "image": null,
+    "published_at": "2026-12-04T16:57:02+00:00",
+    "source": "Nasdaq",
+    "source_domain": "nasdaq.com",
+    "source_type": "NASDAQ",
+    "title": "Why Is Apple the Only $5 Trillion Company on the Planet?",
+    "url": "https://www.nasdaq.com/articles/why-apple-only-5-trillion-company-planet"
+   },
+   {
+    "description": "Comparing units outstanding versus one week ago at the coverage universe of ETFs at ETF Channel, the biggest inflow was seen in the Vanguard S&amp;P 500 ETF, which added 66,784,127 units, or a 4.4% increase week over week.  Among the largest underlying components of VOO, in morn",
+    "image": null,
+    "published_at": "2026-12-04T15:52:41+00:00",
+    "source": "Nasdaq",
+    "source_domain": "nasdaq.com",
+    "source_type": "NASDAQ",
+    "title": "VOO, THCR: Big ETF Inflows",
+    "url": "https://www.nasdaq.com/articles/voo-thcr-big-etf-inflows"
+   },
+   {
+    "description": "The Computer - Micro Computers industry participants like DELL and AAPL are benefiting from the strong demand for enterprise devices amid stiff macroeconomic challenges globally.",
+    "image": null,
+    "published_at": "2026-12-04T14:18:00+00:00",
+    "source": "Nasdaq",
+    "source_domain": "nasdaq.com",
+    "source_type": "NASDAQ",
+    "title": "2 Stocks to Watch From the Prospering Computer Industry",
+    "url": "https://www.nasdaq.com/articles/2-stocks-watch-prospering-computer-industry-0"
+   },
+   {
+    "description": "Key PointsJ.P. Morgan estimates that Nvidia will account for 22% of TSMC's 2026 revenue and Apple will make up another 16%.",
+    "image": null,
+    "published_at": "2026-12-04T12:55:02+00:00",
+    "source": "Nasdaq",
+    "source_domain": "nasdaq.com",
+    "source_type": "NASDAQ",
+    "title": "Apple and Nvidia Can't Make Their Chips Without This Foundry Company. Here's Why Its Stock Could Soar.",
+    "url": "https://www.nasdaq.com/articles/apple-and-nvidia-cant-make-their-chips-without-foundry-company-heres-why-its-stock-could"
+   },
+   {
+    "description": "Want to invest in Apple like Warren Buffett without taking on single-stock risk? These four ETFs offer diversified exposure with meaningful AAPL stakes.",
+    "image": null,
+    "published_at": "2026-12-04T11:08:00+00:00",
+    "source": "Nasdaq",
+    "source_domain": "nasdaq.com",
+    "source_type": "NASDAQ",
+    "title": "Grab These 4 ETFs to Own Apple Like Warren Buffett",
+    "url": "https://www.nasdaq.com/articles/grab-these-4-etfs-own-apple-warren-buffett"
+   },
+   {
+    "description": "Key PointsApple spent only $9 billion on capital expenditures in fiscal 2026, lifting free cash flow 38% to $136.1 billion.",
+    "image": null,
+    "published_at": "2026-12-04T10:05:02+00:00",
+    "source": "Nasdaq",
+    "source_domain": "nasdaq.com",
+    "source_type": "NASDAQ",
+    "title": "1 Stat That Makes Apple Hard to Ignore This December",
+    "url": "https://www.nasdaq.com/articles/1-stat-makes-apple-hard-ignore-december"
+   },
+   {
+    "description": "The S&amp;P 500 Index ($SPX ) (SPY ) is down -0.58% today, the Dow Jones Industrial Average ($DOWI ) (DIA ) is down -0.83%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is up +0.33%.  December E-mini S&amp;P futures (ESZ26 ) are down -0.56%, and December E-mini Nasdaq futures...",
+    "image": null,
+    "published_at": "2026-12-04T00:32:39+00:00",
+    "source": "Nasdaq",
+    "source_domain": "nasdaq.com",
+    "source_type": "NASDAQ",
+    "title": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets",
+    "url": "https://www.nasdaq.com/articles/stocks-pressured-bitcoin-rout-spurs-risk-asset-markets"
+   },
+   {
+    "description": "The S&amp;P 500 Index ($SPX ) (SPY ) is down -0.30% today, the Dow Jones Industrial Average ($DOWI ) (DIA ) is down -0.60%, and the Nasdaq 100 Index ($IUXX ) (QQQ ) is up +0.65%.  December E-mini S&amp;P futures (ESZ26 ) are down -0.24%, and December E-mini Nasdaq futures...",
+    "image": null,
+    "published_at": "2026-12-04T00:27:46+00:00",
+    "source": "Nasdaq",
+    "source_domain": "nasdaq.com",
+    "source_type": "NASDAQ",
+    "title": "AI Risk Warnings Weigh on Stocks",
+    "url": "https://www.nasdaq.com/articles/ai-risk-warnings-weigh-stocks"
+   },
+   {
+    "description": "(RTTNews) - Apple Inc. (AAPL) on Wednesday secured a favourable ruling from the UK Supreme Court in its long-running patent licensing dispute with Optis Cellular Technology, overturning a lower court order requiring the iPhone maker to pay $502 million, plus interest, for the use",
+    "image": null,
+    "published_at": "2026-12-03T19:23:06+00:00",
+    "source": "Nasdaq",
+    "source_domain": "nasdaq.com",
+    "source_type": "NASDAQ",
+    "title": "Apple Wins UK Supreme Court Appeal In $502 Mln Optis Patent Dispute",
+    "url": "https://www.nasdaq.com/articles/apple-wins-uk-supreme-court-appeal-502-mln-optis-patent-dispute"
+   }
+  ],
+  "SITEMAPS": [
+   {
+    "description": null,
+    "image": "https://images.mktw.net/im-08704240?size=1.44",
+    "published_at": "2026-12-03T20:32:00+00:00",
+    "source": "MarketWatch",
+    "source_domain": "marketwatch.com",
+    "source_type": "SITEMAPS",
+    "title": "Should you worry about AI cracking the encryption on your bank account? Here’s what to know.",
+    "url": "https://www.marketwatch.com/story/should-you-worry-about-ai-cracking-the-encryption-on-your-bank-account-heres-what-to-know-d5771d04"
+   },
+   {
+    "description": null,
+    "image": "https://images.mktw.net/im-14504368?size=1.78",
+    "published_at": "2026-12-04T11:26:00+00:00",
+    "source": "MarketWatch",
+    "source_domain": "marketwatch.com",
+    "source_type": "SITEMAPS",
+    "title": "Cybersecurity stocks rallied on encryption warnings — but these analysts warn the revenue boost won’t follow",
+    "url": "https://www.marketwatch.com/story/cybersecurity-stock-rallied-on-encryption-warnings-but-these-analysts-warn-the-revenue-boost-wont-follow-fba39550"
+   },
+   {
+    "description": null,
+    "image": "https://images.mktw.net/im-17346775?size=1.5",
+    "published_at": "2026-12-03T18:01:00+00:00",
+    "source": "MarketWatch",
+    "source_domain": "marketwatch.com",
+    "source_type": "SITEMAPS",
+    "title": "Anthropic shares reach a new high as cybersecurity fears spike",
+    "url": "https://www.marketwatch.com/story/anthropic-shares-reach-a-new-high-as-cybersecurity-fears-spike-6f632de1"
+   },
+   {
+    "description": null,
+    "image": "https://images.mktw.net/im-14504368?size=1.78",
+    "published_at": "2026-12-03T17:52:00+00:00",
+    "source": "MarketWatch",
+    "source_domain": "marketwatch.com",
+    "source_type": "SITEMAPS",
+    "title": "The internet has an encryption problem. These cybersecurity stocks could be the biggest winners.",
+    "url": "https://www.marketwatch.com/story/the-internet-has-an-encryption-problem-these-cybersecurity-stocks-could-be-the-biggest-winners-73731ea5"
+   },
+   {
+    "description": null,
+    "image": "https://cdn.benzinga.com/files/images/story/2026/12/05/Bill-Gates-is-perplexed-by-false-claims-.jpg?crop=600:400,smart&optimize=medium",
+    "published_at": "2026-12-05T08:43:19+00:00",
+    "source": "Benzinga",
+    "source_domain": "benzinga.com",
+    "source_type": "SITEMAPS",
+    "title": "Bill Gates Says AI Is a 'Replacement for Human Cognition,' Calls It Unlike Past Tech, Warns Safety Measures Are Falling Behind",
+    "url": "https://www.benzinga.com/markets/tech/26/12/63900117/bill-gates-warns-ai-unprecedented-risks-safeguards"
+   },
+   {
+    "description": null,
+    "image": "https://cdn.benzinga.com/files/images/story/2026/12/05/Former-President-Donald-Trump-Jr--Speaks.jpg?crop=600:400,smart&optimize=medium",
+    "published_at": "2026-12-05T03:28:06+00:00",
+    "source": "Benzinga",
+    "source_domain": "benzinga.com",
+    "source_type": "SITEMAPS",
+    "title": "Trump Claims TSMC Pledged $365 Billion in US, But Chipmaker Insists Investment Remains $265 Billion After Groundbreaking Ceremony for New Arizona Facility",
+    "url": "https://www.benzinga.com/markets/tech/26/12/63899865/tsmc-arizona-chips-trump-intel"
+   },
+   {
+    "description": null,
+    "image": "https://cdn.benzinga.com/files/images/story/2026/12/05/The-Word-chrome-From-The-Google-Chrome-L.jpg?crop=600:400,smart&optimize=medium",
+    "published_at": "2026-12-05T02:51:48+00:00",
+    "source": "Benzinga",
+    "source_domain": "benzinga.com",
+    "source_type": "SITEMAPS",
+    "title": "Could Your Browser's Encryption Be at Risk? Google, Mozilla Accelerate Security Changes After NSA Warning",
+    "url": "https://www.benzinga.com/markets/tech/26/12/63899804/browsers-encryption-google-mozilla"
+   },
+   {
+    "description": null,
+    "image": "https://cdn.benzinga.com/files/images/story/2026/12/04/Investor-Warren-Buffett-lectures-about-h.jpg?crop=600:400,smart&optimize=medium",
+    "published_at": "2026-12-04T21:52:54+00:00",
+    "source": "Benzinga",
+    "source_domain": "benzinga.com",
+    "source_type": "SITEMAPS",
+    "title": "Wall Street Says Goodbye to Warren Buffett, Bloom and Cyber Stocks Lead as Payrolls Turn Negative: This Week on Wall Street",
+    "url": "https://www.benzinga.com/markets/market-summary/26/12/63898219/warren-buffett-payrolls-bloom-energy-cybersecurity-bitcoin-this-week-on-wall-street"
+   },
+   {
+    "description": null,
+    "image": "https://cdn.benzinga.com/files/images/story/2026/12/04/Cellphone-Displaying-Galaxy-Digital-Hold.jpg?crop=600:400,smart&optimize=medium",
+    "published_at": "2026-12-04T17:36:05+00:00",
+    "source": "Benzinga",
+    "source_domain": "benzinga.com",
+    "source_type": "SITEMAPS",
+    "title": "Why Is Galaxy Digital Stock Falling Friday?",
+    "url": "https://www.benzinga.com/trading-ideas/movers/26/12/63884521/why-is-galaxy-digital-stock-falling-friday-2"
+   },
+   {
+    "description": null,
+    "image": "https://cdn.benzinga.com/files/images/story/2026/12/04/In-This-Photo-Illustration--The-Meta-Mus.jpg?crop=600:400,smart&optimize=medium",
+    "published_at": "2026-12-04T16:41:27+00:00",
+    "source": "Benzinga",
+    "source_domain": "benzinga.com",
+    "source_type": "SITEMAPS",
+    "title": "Apple’s Former Design Chief Now Building Meta’s iPhone Challenger",
+    "url": "https://www.benzinga.com/trading-ideas/long-ideas/26/12/63880894/apple-chief-building-meta-iphone-challenger"
+   },
+   {
+    "description": null,
+    "image": "https://cdn.benzinga.com/files/images/story/2026/12/04/Benzinga-dall-e.png?crop=600:400,smart&optimize=medium",
+    "published_at": "2026-12-04T15:29:38+00:00",
+    "source": "Benzinga",
+    "source_domain": "benzinga.com",
+    "source_type": "SITEMAPS",
+    "title": "EXCLUSIVE: Top 12 Most-Searched Tickers on Benzinga Pro in November — Nvidia Soars, Anthropic Joins Leaderboard After IPO",
+    "url": "https://www.benzinga.com/trading-ideas/long-ideas/26/12/63874971/exclusive-top-12-most-searched-tickers-on-benzinga-pro-in-november-nvidia-soars-anthropic-joins-leaderboard-after-ipo"
+   },
+   {
+    "description": null,
+    "image": "https://cdn.benzinga.com/files/images/story/2026/12/03/Cluj-napoca--Romania---February-20--2026.jpg?crop=600:400,smart&optimize=medium",
+    "published_at": "2026-12-03T20:53:24+00:00",
+    "source": "Benzinga",
+    "source_domain": "benzinga.com",
+    "source_type": "SITEMAPS",
+    "title": "QUICK SPARK: Anthropic Becomes 10th-Largest US Company Just 10 Sessions After IPO",
+    "url": "https://www.benzinga.com/markets/ipos/26/12/63854852/anthropic-10th-largest-us-company-10-sessions-after-ipo"
+   },
+   {
+    "description": null,
+    "image": "https://cdn.benzinga.com/files/images/story/2026/12/03/Warren-Buffett-Smiling--A-Closeup-Of-The.jpg?crop=600:400,smart&optimize=medium",
+    "published_at": "2026-12-03T19:50:13+00:00",
+    "source": "Benzinga",
+    "source_domain": "benzinga.com",
+    "source_type": "SITEMAPS",
+    "title": "Dave Ramsey Knows People Who Sold Their Companies to Warren Buffett. Here's What Buffett Did Next",
+    "url": "https://www.benzinga.com/markets/asset-sales/26/12/63851916/dave-ramsey-knows-people-who-sold-their-companies-to-warren-buffett-heres-what-buffett-did-next"
+   },
+   {
+    "description": null,
+    "image": "https://cdn.benzinga.com/files/images/story/2026/12/03/Ai-Monitoring-And-Detecting-Cybersecurit.jpg?crop=600:400,smart&optimize=medium",
+    "published_at": "2026-12-03T19:36:42+00:00",
+    "source": "Benzinga",
+    "source_domain": "benzinga.com",
+    "source_type": "SITEMAPS",
+    "title": "Quantum Computing Threat Could Trigger Cybersecurity Spending Boom: 3 ETFs Positioned to Gain",
+    "url": "https://www.benzinga.com/etfs/sector-etfs/26/12/63851284/quantum-computing-threat-could-trigger-cybersecurity-spending-boom-3-etfs-positioned-to-gain"
+   },
+   {
+    "description": null,
+    "image": "https://static.seekingalpha.com/cdn/s3/uploads/getty_images/1870491585/image_1870491585.jpg?io=getty-c-og",
+    "published_at": "2026-12-04T09:25:33-05:00",
+    "source": "Seeking Alpha",
+    "source_domain": "seekingalpha.com",
+    "source_type": "SITEMAPS",
+    "title": "Trading stocks like crypto? Corporate America isn't sold",
+    "url": "https://seekingalpha.com/news/4679502-tokenized-stock-trading-corporate-pushback"
+   },
+   {
+    "description": null,
+    "image": "https://static.seekingalpha.com/cdn/s3/uploads/getty_images/1569755914/image_1569755914.jpg?io=getty-c-og",
+    "published_at": "2026-12-04T08:57:37-05:00",
+    "source": "Seeking Alpha",
+    "source_domain": "seekingalpha.com",
+    "source_type": "SITEMAPS",
+    "title": "Kraken to launch single-stock perpetual futures for select users from December 7",
+    "url": "https://seekingalpha.com/news/4679508-kraken-launches-single-stock-perpetual-futures-for-select-users-from-december-7"
+   },
+   {
+    "description": null,
+    "image": "https://static.seekingalpha.com/assets/og_image_1200-29b2bfe1a595477db6826bd2126c63ac2091efb7ec76347a8e7f81ba17e3de6c.png",
+    "published_at": "2026-12-03T12:15:27-05:00",
+    "source": "Seeking Alpha",
+    "source_domain": "seekingalpha.com",
+    "source_type": "SITEMAPS",
+    "title": "Ondas tops technology stocks in short interest; Ubiquiti sees the lowest exposure",
+    "url": "https://seekingalpha.com/news/4678802-ondas-tops-technology-stocks-in-short-interest-ubiquiti-sees-the-lowest-exposure"
+   }
+  ],
+  "YAHOO_RSS": [
+   {
+    "description": "Is Apple stock priced for perfection, or can it crush analysts' expectations and head higher in 2027?",
+    "image": null,
+    "published_at": "2026-12-05T11:50:02+00:00",
+    "source": "fool.com",
+    "source_domain": "fool.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Prediction: Apple Stock Will Be Worth This Much by the End of 2027",
+    "url": "https://www.fool.com/investing/2026/12/05/prediction-apple-stock-will-be-worth-this-much-by-the-end-of-2027/?.tsrc=rss"
+   },
+   {
+    "description": "A tiny dividend-growth fund has quietly outrun Vanguard's $114 billion giant over the past year, yet almost nobody owns it. Its thin trading, higher fee, and wild payout swings hint at why.",
+    "image": null,
+    "published_at": "2026-12-05T09:29:57+00:00",
+    "source": "247wallst.com",
+    "source_domain": "247wallst.com",
+    "source_type": "YAHOO_RSS",
+    "title": "The Small-Cap Cousin of VIG Most Dividend Investors Have Never Heard Of",
+    "url": "https://247wallst.com/investing/etf/2026/12/05/the-small-cap-cousin-of-vig-most-dividend-investors-have-never-heard-of/?.tsrc=rss"
+   },
+   {
+    "description": "Buffett learned to see Apple as a business whose customers he could understand.",
+    "image": null,
+    "published_at": "2026-12-05T00:42:01+00:00",
+    "source": "fool.com",
+    "source_domain": "fool.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Warren Buffett Said He Didn't Understand Tech. Here's How Apple Became Berkshire Hathaway's Biggest Winner of All Time.",
+    "url": "https://www.fool.com/investing/2026/12/04/warren-buffett-said-he-didn-t-understand-tech-here-s-how-apple-became-berkshire-hathaway-s-biggest-winner-of-all-time/?.tsrc=rss"
+   },
+   {
+    "description": "on what we know, what we don't, and two things worth doing about itST. LOUIS, MO / ACCESS Newswire / December 4, 2026 / Yesterday the NSA, CISA and the Office of the National Cyber Director put out a statement saying AI companies have disclosed discoveries that affect the security of some of the cryptography in use right now.",
+    "image": null,
+    "published_at": "2026-12-04T22:35:00+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Post-AI Encryption: What the Federal Warning Means for Your Organization, and What to Do First",
+    "url": "https://finance.yahoo.com/technology/ai/articles/post-ai-encryption-federal-warning-223500857.html?.tsrc=rss"
+   },
+   {
+    "description": "A former Apple executive is helping reshape Meta's ambitions.",
+    "image": null,
+    "published_at": "2026-12-04T20:16:19+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Apple's Biggest Cash Cow Faces Bold New Threat From Meta",
+    "url": "https://finance.yahoo.com/technology/articles/apples-biggest-cash-cow-faces-201619883.html?.tsrc=rss"
+   },
+   {
+    "description": "Key TakeawaysElon Musk said at Tesla’s Dec. 3 annual meeting that it has no current plans for an in-car app store, since its install base is a few orders of magnitude smaller than iOS’s or Android’s.",
+    "image": null,
+    "published_at": "2026-12-05T14:51:05+00:00",
+    "source": "tikr.com",
+    "source_domain": "tikr.com",
+    "source_type": "YAHOO_RSS",
+    "title": "No Tesla App Store: Musk Says Its Install Base Is “Off by a Few Orders of Magnitude” From iOS",
+    "url": "https://www.tikr.com/blog/no-tesla-app-store-musk-says-its-install-base-is-off-by-a-few-orders-of-magnitude-from-ios?ref=yahoofinance&tlnk=yf-261205-3v8mxmg7&.tsrc=rss"
+   },
+   {
+    "description": "The billionaire who bet big on crypto's app revolution now calls it the most disappointing tech of all, yet he still hasn't cashed out. What does Mark Cuban see that keeps him holding while Bitcoin sinks?",
+    "image": null,
+    "published_at": "2026-12-05T11:42:05+00:00",
+    "source": "247wallst.com",
+    "source_domain": "247wallst.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Mark Cuban Admits “I Was Wrong. It Never Happened” About One Potential Crypto Application, As Bitcoin Falls To Its Lowest Level Since 2024",
+    "url": "https://247wallst.com/investing/2026/12/05/mark-cuban-admits-i-was-wrong-it-never-happened-about-one-potential-crypto-application-as-bitcoin-falls-to-its-lowest-level-since-2024/?.tsrc=rss"
+   },
+   {
+    "description": "This stock is the best bargain of all.",
+    "image": null,
+    "published_at": "2026-12-05T09:15:02+00:00",
+    "source": "fool.com",
+    "source_domain": "fool.com",
+    "source_type": "YAHOO_RSS",
+    "title": "If You Can Only Buy 1 “Magnificent Seven” Stock Before 2027, Make It This 1",
+    "url": "https://www.fool.com/investing/2026/12/05/if-you-can-only-buy-1-magnificent-seven-stock-before-2027-make-it-this-1/?.tsrc=rss"
+   },
+   {
+    "description": "Anthropic is now the seventh-largest U.S.-listed company by market cap, above Tesla but below AI and rocket launch company SpaceX.",
+    "image": null,
+    "published_at": "2026-12-04T21:57:12+00:00",
+    "source": "stocktwits.com",
+    "source_domain": "stocktwits.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Anthropic Overtakes Tesla, Hitting $1.7 Trillion Market Cap: But Still Trails SpaceX",
+    "url": "https://stocktwits.com/news-articles/markets/equity/anthropic-overtakes-tesla-hitting-1-7-trillion-market-cap-but-still-trails-space-x/cN5IBqER9sm?.tsrc=rss"
+   },
+   {
+    "description": "Following the Oracle of Omaha’s passing at 96, the capital-efficiency rule behind Berkshire Hathaway’s huge Apple bet still rings true in today's AI-driven market.",
+    "image": null,
+    "published_at": "2026-12-04T20:30:01+00:00",
+    "source": "fool.com",
+    "source_domain": "fool.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Warren Buffett's Greatest Lesson to Investors Powered His Biggest-Ever Win -- and Still Rings True Today",
+    "url": "https://www.fool.com/investing/2026/12/04/warren-buffett-s-greatest-lesson-to-investors-powered-his-biggest-ever-win-and-still-rings-true-today/?.tsrc=rss"
+   },
+   {
+    "description": "The 10-year result looks simple, but the fund behind it changed a great deal.",
+    "image": null,
+    "published_at": "2026-12-04T20:23:02+00:00",
+    "source": "fool.com",
+    "source_domain": "fool.com",
+    "source_type": "YAHOO_RSS",
+    "title": "If You'd Invested $1,000 in VOO 10 Years Ago, You'd Be Holding a Different Fund Today. Here's What Changed.",
+    "url": "https://www.fool.com/investing/2026/12/04/if-you-d-invested-usd1-000-in-voo-10-years-ago-you-d-be-holding-a-different-fund-here-s-what-changed/?.tsrc=rss"
+   },
+   {
+    "description": "A presidential megaphone, a CEO's \"another 100 billion,\" and a terse email hours later left one number in dispute. While investors sort out who is right, the real story on that Phoenix stage is about what TSMC's biggest customers begged for.",
+    "image": null,
+    "published_at": "2026-12-05T12:57:03+00:00",
+    "source": "247wallst.com",
+    "source_domain": "247wallst.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Trump Said $365 Billion. TSMC Says Its Arizona Investment Is Still $265 Billion",
+    "url": "https://247wallst.com/investing/2026/12/05/trump-said-365-billion-tsmc-says-its-arizona-investment-is-still-265-billion/?.tsrc=rss"
+   },
+   {
+    "description": "What was his secret sauce? Deep research, a focus on blue-chip companies, and the ability to make quick decisions.",
+    "image": null,
+    "published_at": "2026-12-04T22:54:00+00:00",
+    "source": "Yahoo Finance",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Warren Buffett: How He Did It",
+    "url": "https://finance.yahoo.com/m/77cb51a3-c2dc-3788-b534-0006350f94b0/warren-buffett%3A-how-he-did-it.html?.tsrc=rss"
+   },
+   {
+    "description": "Key TakeawaysPresident Trump praised TSMC’s $265 billion U. S.",
+    "image": null,
+    "published_at": "2026-12-04T21:59:18+00:00",
+    "source": "tikr.com",
+    "source_domain": "tikr.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Trump Says TSMC Has “Close to 100% of the Market.” Its $265 Billion U.S. Investment Has a Price",
+    "url": "https://www.tikr.com/blog/trump-says-tsmc-has-close-to-100-of-the-market-its-265-billion-u-s-investment-has-a-price?ref=yahoofinance&tlnk=yf-261204-gxc934gm&.tsrc=rss"
+   },
+   {
+    "description": "Fidelity is well-known for its actively managed mutual funds. The asset manager has also built a robust ETF lineup in recent years.",
+    "image": null,
+    "published_at": "2026-12-04T21:47:09+00:00",
+    "source": "kiplinger.com",
+    "source_domain": "kiplinger.com",
+    "source_type": "YAHOO_RSS",
+    "title": "5 Best Fidelity ETFs to Buy Now",
+    "url": "https://www.kiplinger.com/investing/etfs/best-fidelity-etfs?.tsrc=rss"
+   },
+   {
+    "description": "Nvidia’s Huang admitted chips are being smuggled into China, while Su took a star turn alongside Trump onstage in Phoenix.",
+    "image": null,
+    "published_at": "2026-12-04T20:56:57+00:00",
+    "source": "barchart.com",
+    "source_domain": "barchart.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Jensen Huang Got a Brutal Bipartisan Grilling This Week. AMD CEO Lisa Su Joined President Trump at Taiwan Semiconductor's Groundbreaking.",
+    "url": "https://www.barchart.com/story/news/9147319/jensen-huang-got-a-brutal-bipartisan-grilling-this-week-amd-ceo-lisa-su-joined-president-trump-at-taiwan-semiconductor-s-groundbreaking?.tsrc=rss"
+   },
+   {
+    "description": "Memory components necessary in video game consoles and smartphones are being siphoned to AI data center construction, raising prices.",
+    "image": null,
+    "published_at": "2026-12-04T20:03:26+00:00",
+    "source": "usatoday.com",
+    "source_domain": "usatoday.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Why are consoles, phones so expensive this holiday season?",
+    "url": "https://www.usatoday.com/story/tech/2026/12/04/holiday-shopping-console-phone-prices-high/93020628007/?.tsrc=rss"
+   },
+   {
+    "description": "Key TakeawaysCloudflare stock jumped 12% after the NSA urged a faster move to post-quantum encryption, and Strategy executive chairman Michael Saylor called the scare marketing. The push to upgrade looks real, but investors bought the upgrade story before any revenue showed up.",
+    "image": null,
+    "published_at": "2026-12-05T01:27:47+00:00",
+    "source": "tikr.com",
+    "source_domain": "tikr.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Michael Saylor Calls the Encryption Scare “Guerrilla Marketing” for Cloudflare. Its Stock Jumped 12% Anyway",
+    "url": "https://www.tikr.com/blog/michael-saylor-calls-the-encryption-scare-guerrilla-marketing-for-cloudflare-its-stock-jumped-12-anyway?ref=yahoofinance&tlnk=yf-261205-fq7q542g&.tsrc=rss"
+   },
+   {
+    "description": "Standard Chartered revises Bitcoin’s price targets through 2030.",
+    "image": null,
+    "published_at": "2026-12-05T00:06:51+00:00",
+    "source": "thestreet.com",
+    "source_domain": "thestreet.com",
+    "source_type": "YAHOO_RSS",
+    "title": "Standard Chartered revises Bitcoin price targets on AI threats",
+    "url": "https://www.thestreet.com/crypto/markets/standard-chartered-revises-bitcoin-price-targets-on-ai-threats?.tsrc=rss"
+   }
+  ],
+  "YAHOO_SEARCH": [
+   {
+    "description": null,
+    "image": "https://media.zenfs.com/en/tikr_258/78dcc167ab0d231cc01ab806ba0081f4",
+    "published_at": "2026-12-05T14:51:05+00:00",
+    "source": "TIKR",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "YAHOO_SEARCH",
+    "title": "No Tesla App Store: Musk Says Its Install Base Is “Off by a Few Orders of Magnitude” From iOS",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/no-tesla-app-store-musk-145105996.html"
+   },
+   {
+    "description": null,
+    "image": "https://media.zenfs.com/en/24_7_wall_st__718/4250e59e48000bc79241118da6b7275d.jpg",
+    "published_at": "2026-12-05T12:57:03+00:00",
+    "source": "24/7 Wall St.",
+    "source_domain": "247wallst.com",
+    "source_type": "YAHOO_SEARCH",
+    "title": "Trump Said $365 Billion. TSMC Says Its Arizona Investment Is Still $265 Billion",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/trump-said-365-billion-tsmc-125703796.html"
+   },
+   {
+    "description": null,
+    "image": "https://media.zenfs.com/en/motleyfool.com/f632a46a68ceb20e4ade6efb8acf2b22.jpg",
+    "published_at": "2026-12-05T11:50:02+00:00",
+    "source": "Motley Fool",
+    "source_domain": "fool.com",
+    "source_type": "YAHOO_SEARCH",
+    "title": "Prediction: Apple Stock Will Be Worth This Much by the End of 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/prediction-apple-stock-worth-much-115002529.html"
+   },
+   {
+    "description": null,
+    "image": "https://media.zenfs.com/en/24_7_wall_st__718/d64b9e91b0607746fae8b8f5dc00f315.jpg",
+    "published_at": "2026-12-05T11:42:05+00:00",
+    "source": "24/7 Wall St.",
+    "source_domain": "247wallst.com",
+    "source_type": "YAHOO_SEARCH",
+    "title": "Mark Cuban Admits “I Was Wrong. It Never Happened” About One Potential Crypto Application, As Bitcoin Falls To Its Lowest Level Since 2024",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/mark-cuban-admits-wrong-never-114205885.html"
+   },
+   {
+    "description": null,
+    "image": "https://media.zenfs.com/en/24_7_wall_st__718/cab2464e1ef4710981d69e60e9d2e06f.jpg",
+    "published_at": "2026-12-05T09:29:57+00:00",
+    "source": "24/7 Wall St.",
+    "source_domain": "247wallst.com",
+    "source_type": "YAHOO_SEARCH",
+    "title": "The Small-Cap Cousin of VIG Most Dividend Investors Have Never Heard Of",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/small-cap-cousin-vig-most-092957082.html"
+   },
+   {
+    "description": null,
+    "image": "https://media.zenfs.com/en/motleyfool.com/29372c482a9fa0af6d0709ae79ba4929.jpg",
+    "published_at": "2026-12-05T09:15:02+00:00",
+    "source": "Motley Fool",
+    "source_domain": "fool.com",
+    "source_type": "YAHOO_SEARCH",
+    "title": "If You Can Only Buy 1 “Magnificent Seven” Stock Before 2027, Make It This 1",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/only-buy-1-magnificent-seven-091502356.html"
+   },
+   {
+    "description": null,
+    "image": "https://media.zenfs.com/en/tikr_258/dd4e33cde69f70a859262bd38a001ebe",
+    "published_at": "2026-12-05T01:27:47+00:00",
+    "source": "TIKR",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "YAHOO_SEARCH",
+    "title": "Michael Saylor Calls the Encryption Scare “Guerrilla Marketing” for Cloudflare. Its Stock Jumped 12% Anyway",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/michael-saylor-calls-encryption-scare-012747720.html"
+   },
+   {
+    "description": null,
+    "image": "https://media.zenfs.com/en/motleyfool.com/fd8626a8b67fb3f1e192f00fbc18e349.jpg",
+    "published_at": "2026-12-05T00:42:01+00:00",
+    "source": "Motley Fool",
+    "source_domain": "fool.com",
+    "source_type": "YAHOO_SEARCH",
+    "title": "Warren Buffett Said He Didn't Understand Tech. Here's How Apple Became Berkshire Hathaway's Biggest Winner of All Time.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/warren-buffett-said-didnt-understand-004201550.html"
+   },
+   {
+    "description": null,
+    "image": "https://media.zenfs.com/en/thestreet_881/6e0fe39528bca2f08f8a694f3d322f5e.jpg",
+    "published_at": "2026-12-05T00:06:51+00:00",
+    "source": "TheStreet",
+    "source_domain": "thestreet.com",
+    "source_type": "YAHOO_SEARCH",
+    "title": "Standard Chartered revises Bitcoin price targets on AI threats",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/standard-chartered-revises-bitcoin-price-000651914.html"
+   },
+   {
+    "description": null,
+    "image": "https://media.zenfs.com/en/Barrons.com/83de46995656d5b300b7c5fcd39cf0bd.jpg_up.jpg",
+    "published_at": "2026-12-04T22:54:00+00:00",
+    "source": "Barrons.com",
+    "source_domain": "barrons.com",
+    "source_type": "YAHOO_SEARCH",
+    "title": "Warren Buffett: How He Did It",
+    "url": "https://finance.yahoo.com/m/77cb51a3-c2dc-3788-b534-0006350f94b0/warren-buffett%3A-how-he-did-it.html"
+   },
+   {
+    "description": null,
+    "image": "https://media.zenfs.com/en/accesswire.ca/7d12ad1bc2ebb1264a9276c68e538b44.png_up.jpg",
+    "published_at": "2026-12-04T22:35:00+00:00",
+    "source": "ACCESS Newswire",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "YAHOO_SEARCH",
+    "title": "Post-AI Encryption: What the Federal Warning Means for Your Organization, and What to Do First",
+    "url": "https://finance.yahoo.com/technology/ai/articles/post-ai-encryption-federal-warning-223500857.html"
+   },
+   {
+    "description": null,
+    "image": "https://media.zenfs.com/en/tikr_258/37bc3c71003db2c335540438a12e804c",
+    "published_at": "2026-12-04T21:59:18+00:00",
+    "source": "TIKR",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "YAHOO_SEARCH",
+    "title": "Trump Says TSMC Has “Close to 100% of the Market.” Its $265 Billion U.S. Investment Has a Price",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/trump-says-tsmc-close-100-215918948.html"
+   },
+   {
+    "description": null,
+    "image": "https://media.zenfs.com/en/stocktwits_383/586bfcf887370bc891d83149d135602a.jpg",
+    "published_at": "2026-12-04T21:57:12+00:00",
+    "source": "Stocktwits",
+    "source_domain": "stocktwits.com",
+    "source_type": "YAHOO_SEARCH",
+    "title": "Anthropic Overtakes Tesla, Hitting $1.7 Trillion Market Cap: But Still Trails SpaceX",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/anthropic-overtakes-tesla-hitting-1-215712672.html"
+   },
+   {
+    "description": null,
+    "image": "https://media.zenfs.com/en/kiplinger_425/6f0efe32a823fbacd93f3efdebeb29dd.jpg_up.jpg",
+    "published_at": "2026-12-04T21:47:09+00:00",
+    "source": "Kiplinger",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "YAHOO_SEARCH",
+    "title": "5 Best Fidelity ETFs to Buy Now",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/5-best-fidelity-etfs-buy-214709539.html"
+   },
+   {
+    "description": null,
+    "image": "https://media.zenfs.com/en/barchart_com_477/5509c372ff26c3ba9b74f31b755bf742.jpg",
+    "published_at": "2026-12-04T20:56:57+00:00",
+    "source": "Barchart",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "YAHOO_SEARCH",
+    "title": "Jensen Huang Got a Brutal Bipartisan Grilling This Week. AMD CEO Lisa Su Joined President Trump at Taiwan Semiconductor's Groundbreaking.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/jensen-huang-got-brutal-bipartisan-205657371.html"
+   },
+   {
+    "description": null,
+    "image": "https://media.zenfs.com/en/motleyfool.com/14b6989b80f709765823bca8357b22b4.jpg",
+    "published_at": "2026-12-04T20:30:01+00:00",
+    "source": "Motley Fool",
+    "source_domain": "fool.com",
+    "source_type": "YAHOO_SEARCH",
+    "title": "Warren Buffett's Greatest Lesson to Investors Powered His Biggest-Ever Win -- and Still Rings True Today",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/warren-buffetts-greatest-lesson-investors-203001121.html"
+   },
+   {
+    "description": null,
+    "image": "https://media.zenfs.com/en/motleyfool.com/830b8efebaeb72e38cba94fb33f3d444.jpg",
+    "published_at": "2026-12-04T20:23:02+00:00",
+    "source": "Motley Fool",
+    "source_domain": "fool.com",
+    "source_type": "YAHOO_SEARCH",
+    "title": "If You'd Invested $1,000 in VOO 10 Years Ago, You'd Be Holding a Different Fund Today. Here's What Changed.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/youd-invested-1-000-voo-202302755.html"
+   },
+   {
+    "description": null,
+    "image": null,
+    "published_at": "2026-12-04T20:16:19+00:00",
+    "source": "GuruFocus.com",
+    "source_domain": "gurufocus.com",
+    "source_type": "YAHOO_SEARCH",
+    "title": "Apple's Biggest Cash Cow Faces Bold New Threat From Meta",
+    "url": "https://finance.yahoo.com/technology/articles/apples-biggest-cash-cow-faces-201619883.html"
+   },
+   {
+    "description": null,
+    "image": "https://media.zenfs.com/en/fox_business_text_367/858b7de755d191a1c62d854937e472aa.png_up.jpg",
+    "published_at": "2026-12-04T19:48:56+00:00",
+    "source": "Fox Business",
+    "source_domain": "finance.yahoo.com",
+    "source_type": "YAHOO_SEARCH",
+    "title": "Bitcoin falls below $50,000 as NSA quantum computing warning rattles crypto markets",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-falls-below-50-000-194856632.html"
+   },
+   {
+    "description": null,
+    "image": "https://media.zenfs.com/en/24_7_wall_st__718/4b151195a754fddbe65508b1624353a6",
+    "published_at": "2026-12-04T19:46:15+00:00",
+    "source": "24/7 Wall St.",
+    "source_domain": "247wallst.com",
+    "source_type": "YAHOO_SEARCH",
+    "title": "‘If You Gave Me All the Crypto in the World for Free, I Wouldn’t Take It’: Ramsey Replays Buffett’s Line as Bitcoin Crashes 12%",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/gave-crypto-world-free-wouldn-194615965.html"
+   }
+  ]
+ },
+ "prices": {
+  "cnbc": {
+   "change": -0.98,
+   "change_percent": -0.28,
+   "currency": "USD",
+   "exchange": "NASDAQ",
+   "last_point": null,
+   "points": 0,
+   "previous_close": 346.85,
+   "price": 345.87,
+   "source": "cnbc",
+   "symbol": "AAPL"
+  },
+  "nasdaq": {
+   "change": -1.16,
+   "change_percent": -0.33,
+   "currency": "USD",
+   "exchange": "NASDAQ-GS",
+   "last_point": null,
+   "points": 0,
+   "previous_close": 346.85,
+   "price": 345.69,
+   "source": "nasdaq",
+   "symbol": "AAPL"
+  },
+  "yahoo": {
+   "change": -0.980006,
+   "change_percent": -0.283,
+   "currency": "USD",
+   "exchange": "NMS",
+   "last_point": {
+    "close": 345.869995,
+    "high": 350.920013,
+    "low": 344.269989,
+    "open": 349.76001,
+    "ts": "2026-12-04T14:30:00Z",
+    "volume": 34364000
+   },
+   "points": 21,
+   "previous_close": 346.850006,
+   "price": 345.87,
+   "source": "yahoo",
+   "symbol": "AAPL"
+  }
+ }
+}

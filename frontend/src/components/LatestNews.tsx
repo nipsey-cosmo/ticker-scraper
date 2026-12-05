@@ -11,14 +11,6 @@ interface LatestNewsProps {
   onOpenArticle: (article: NewsArticle) => void;
 }
 
-/**
- * Straight recency, no images — the counterweight to Trending's ranking, and
- * the cheapest section on the page to render.
- *
- * Carries no top margin of its own: above 1400px this is the middle column and
- * has to line up with Trending's rule, so the page grid owns the spacing.
- * Headlines are sized for that ~280px column, not for the full width.
- */
 const LatestNews = ({ filter, onSelectSymbol, onOpenArticle }: LatestNewsProps) => {
   const { data: articles = [], isLoading, isError } = useLatestNews(filter);
 

@@ -63,9 +63,9 @@ class TestSeedCatalogue:
         seed_catalogue.seed(write_seed(tmp_path, ("AAPL", "Apple Inc.", "STOCK", "USD")))
 
         apple = db.stocks.get_stock("AAPL")
-        assert apple["name"] == "Apple Inc."      # refreshed from the file
-        assert apple["yahoo_symbol"] == "AAPL"    # resolution survives
-        assert apple["price"] == 338.19           # so does the quote
+        assert apple["name"] == "Apple Inc."
+        assert apple["yahoo_symbol"] == "AAPL"
+        assert apple["price"] == 338.19
         assert "AAPL" in db.watchlist.get_symbols()
 
 
