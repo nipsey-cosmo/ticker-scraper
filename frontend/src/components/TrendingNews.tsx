@@ -53,10 +53,7 @@ const TrendingNews = ({ filter, onSelectSymbol, onOpenArticle }: TrendingNewsPro
           {isError
             ? 'Could not load trending stories.'
             : isSearching(filter)
-              ? // Was `${filter}` — a FeedFilter object, so this read "Nothing
-                // stored for [object Object] yet." Naming the parts that are
-                // actually set is what the message was reaching for.
-                `Nothing stored for ${describeFilter(filter)} yet.`
+              ? `Nothing stored for ${describeFilter(filter)} yet.`
               : // The server falls back to older news, and to unpriced stocks,
                 // before it returns nothing — so an empty section here means
                 // the table is genuinely empty, not that the ranking starved.

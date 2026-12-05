@@ -65,7 +65,6 @@ const AXIS = {
   automargin: true,
 };
 
-/** Merge order matters: `extra` wins, and its axes replace rather than merge. */
 export const layout = (extra: Record<string, unknown> = {}) => ({
   paper_bgcolor: 'rgba(0,0,0,0)',
   plot_bgcolor: 'rgba(0,0,0,0)',

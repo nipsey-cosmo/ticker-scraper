@@ -41,9 +41,6 @@ export default defineConfig({
     // engines that will never load it.
     target: "es2020",
     cssMinify: true,
-    // One page, one route: the only worthwhile split is the watchlist editor,
-    // which React.lazy already carves out. Manual vendor chunks would just add
-    // a second blocking request for code the first paint needs anyway.
     reportCompressedSize: true,
   },
 });

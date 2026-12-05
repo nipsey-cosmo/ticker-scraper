@@ -59,7 +59,6 @@ scheduler.add_job(
     max_instances=1, coalesce=True,
 )
 
-# Rollups after the US close (21:30 UTC in summer), then housekeeping.
 scheduler.add_job(jobs.aggregate_sentiment, "cron", hour=22, minute=0, id="sentiment")
 scheduler.add_job(jobs.prune, "cron", hour=3, minute=30, id="prune")
 # Before the US pre-market window, so a date announced overnight is on the

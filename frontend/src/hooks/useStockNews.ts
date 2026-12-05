@@ -103,12 +103,6 @@ export const useTrendingNews = (filter: FeedFilter = DEFAULT_FILTER) =>
     staleTime: STALE_TIME.news,
   });
 
-/**
- * How many articles Latest pulls to fill its column, and how many survive.
- *
- * The gap is the de-duplication below. The river resumes at LATEST_FETCH, not
- * at LATEST_SHOWN, so the two never overlap.
- */
 export const LATEST_FETCH = 40;
 export const LATEST_SHOWN = 14;
 
