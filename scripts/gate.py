@@ -20,6 +20,16 @@ GATE_ALLOW_LOOSEN=1 set.
 and a Postgres 18 test database, which it wipes: STOCKY_TEST_DSN, or
 stocky_test on localhost:5432 or 127.0.0.1:5433. A missing prerequisite is a
 failure, never a skip: a gate that quietly checks less is not a gate.
+
+Speed and memory budgets are per platform, because a ratio measured on one
+machine says nothing about another. On a platform with no baseline in
+`.budgets.json` (a CI runner) those metrics are measured and reported but not
+judged; every other check still applies. A platform that has a baseline cannot
+lose it without tripping the comparison with the last commit.
+
+The labelled headline pairs in backend/tests/golden/dedup_pairs.json are held
+the same way as the budgets: a pair may be added, but none removed or moved to
+the other label, and the floors beside them only tighten.
 """
 
 from __future__ import annotations
@@ -44,6 +54,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BACKEND = ROOT / "backend"
 FRONTEND = ROOT / "frontend"
 BUDGETS = ROOT / ".budgets.json"
+PAIRS = "backend/tests/golden/dedup_pairs.json"
 PLATFORM = platform.system().lower()
 TEST_DSNS = [
     "postgresql://postgres@localhost:5432/stocky_test",
@@ -344,6 +355,44 @@ def check_not_loosened(budgets: dict) -> Result:
     )
 
 
+def weakened_labels(now: dict, was: dict) -> list[str]:
+    out = []
+    for label in ("same", "different"):
+        kept = {tuple(pair) for pair in now.get(label, [])}
+        gone = [pair for pair in was.get(label, []) if tuple(pair) not in kept]
+        out.extend(f"'{label}' pair removed or relabelled: {pair[1]!r} / {pair[2]!r}" for pair in gone)
+    floors, old = now.get("floors", {}), was.get("floors", {})
+    if "recall" in old and floors.get("recall", 0) < old["recall"]:
+        out.append(f"recall floor {old['recall']:g} -> {floors.get('recall', 0):g}")
+    if "max_false_merges" in old and floors.get("max_false_merges", float("inf")) > old["max_false_merges"]:
+        out.append(f"max_false_merges {old['max_false_merges']} -> {floors.get('max_false_merges', 'unset')}")
+    return out
+
+
+def check_golden_labels() -> Result:
+    label = "labelled dedup pairs and floors no weaker than the last commit"
+    proc = subprocess.run(["git", "show", f"HEAD:{PAIRS}"], cwd=ROOT, capture_output=True, text=True)
+    if proc.returncode != 0:
+        return Result("accurate", label, True, "not committed yet, nothing to compare")
+    was = json.loads(proc.stdout)
+    path = ROOT / PAIRS
+    if not path.is_file():
+        return Result("accurate", label, False, f"{PAIRS} was deleted")
+    try:
+        now = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return Result("accurate", label, False, f"{PAIRS} is not valid JSON: {exc}")
+    changes = weakened_labels(now, was)
+    if changes and os.getenv("GATE_ALLOW_LOOSEN") == "1":
+        return Result("accurate", label, True, "weakened with GATE_ALLOW_LOOSEN=1: " + "; ".join(changes))
+    pairs = sum(len(now.get(k, [])) for k in ("same", "different"))
+    return Result(
+        "accurate", label, not changes,
+        "; ".join(changes) + "; only a person may do this, by committing with GATE_ALLOW_LOOSEN=1"
+        if changes else f"{pairs} pairs, matches or tightens HEAD",
+    )
+
+
 def run(cmd: list[str], cwd: Path, env: dict | None = None, timeout: int = 900) -> subprocess.CompletedProcess:
     try:
         return subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, timeout=timeout)
@@ -504,6 +553,7 @@ def collect(full: bool, budgets: dict) -> tuple[dict, list[Result]]:
         check_lazy_imports(rules),
         check_hosts(rules),
         check_credentials(rules),
+        check_golden_labels(),
     ]
     if full:
         for goal, label, step in FULL_STEPS:
@@ -521,10 +571,13 @@ def fmt(value) -> str:
     return f"{value:g}" if isinstance(value, float) else str(value)
 
 
-def judge(metric: Metric, value, budget) -> Result:
+def judge(metric: Metric, value, budget, has_baseline: bool = True) -> Result:
     if value is None:
         return Result(metric.goal, metric.label, False, "not measured (see the BLOCKED line above)")
     shown = f"{fmt(value)}{metric.unit}"
+    if metric.per_platform and not has_baseline:
+        return Result(metric.goal, metric.label, True,
+                      f"{shown}, not judged: .budgets.json has no baseline for {PLATFORM}")
     if budget is None:
         where = f"perf.{PLATFORM}" if metric.per_platform else "ratchets"
         return Result(metric.goal, metric.label, False,
@@ -575,7 +628,8 @@ def cmd_check(full: bool) -> int:
     for metric in METRICS:
         if metric.full and not full:
             continue
-        results.append(judge(metric, measured.get(metric.key), budget_for(budgets, metric)))
+        results.append(judge(metric, measured.get(metric.key), budget_for(budgets, metric),
+                             has_baseline=bool(budgets["perf"].get(PLATFORM))))
     return report(results)
 
 
