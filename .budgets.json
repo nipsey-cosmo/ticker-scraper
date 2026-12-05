@@ -57,7 +57,7 @@
     "frontend_runtime_deps": 6,
     "bundle_initial_gzip_kb": 73.8,
     "bundle_total_gzip_kb": 486.2,
-    "backend_tests_passed": 915,
+    "backend_tests_passed": 946,
     "backend_tests_skipped": 16,
     "frontend_tests_passed": 128,
     "frontend_type_errors": 2

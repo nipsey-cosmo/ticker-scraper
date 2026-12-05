@@ -38,3 +38,4 @@ one-line pointer: `# WORKAROUND: see ADR-0007` (or `// ...` in TypeScript).
 | [ADR-0025](0025-visual-design-layout-and-loading.md) | Visual design, layout and loading |
 | [ADR-0026](0026-accessibility-and-ui-components.md) | Accessibility and UI components |
 | [ADR-0027](0027-testing-conventions.md) | Testing conventions |
+| [ADR-0028](0028-live-canary.md) | A nightly live canary |

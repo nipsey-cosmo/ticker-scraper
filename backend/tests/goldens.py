@@ -81,8 +81,8 @@ def load(case: str) -> tuple[datetime, Cassette]:
     return datetime.fromisoformat(data["frozen_at"]), Cassette(data["entries"])
 
 
-def save(case: str, frozen_at: datetime, cassette: Cassette) -> None:
-    folder = GOLDEN / case
+def save(case: str, frozen_at: datetime, cassette: Cassette, root: Path = GOLDEN) -> None:
+    folder = root / case
     folder.mkdir(parents=True, exist_ok=True)
     payload = json.dumps({"frozen_at": frozen_at.isoformat(), "entries": cassette.entries},
                          sort_keys=True).encode()
