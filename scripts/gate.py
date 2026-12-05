@@ -545,7 +545,7 @@ def tightened(metric: Metric, value, budget):
     if metric.direction == "min":
         return value if value > budget else None
     if metric.tolerance:
-        return value if value < budget * (1 - metric.tolerance / 2) else None
+        return value if value < budget * (1 - metric.tolerance) else None
     return value if value < budget else None
 
 
