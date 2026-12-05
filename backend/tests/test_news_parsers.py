@@ -213,9 +213,6 @@ class TestImageExtraction:
         assert images.extract_image("<html><body><p>text</p></body></html>", "https://x.com") is None
 
 
-# Trimmed from live pulls of all three wires. The Arabic item is the trap:
-# Business Wire's home feed carries every release in up to ten languages, they
-# all name the ticker, and token overlap cannot match Arabic to English.
 WIRE_RSS = """<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
 <title>Business Wire News</title>
@@ -489,7 +486,6 @@ class TestBodyBackfill:
         row = db.news.get_news_by_id(ids[0])
         assert "Space Force" in row["body"]
 
-        # The whole point: the scorer now reads the article, not the headline.
         sentiment_service.score_rows([row])
         assert db.news.get_news_by_id(ids[0])["sentiment"] == \
             sentiment_service.score_article(row["title"], row["body"])
@@ -548,13 +544,6 @@ class TestBodyReachesTheEventPrompt:
         assert events._BATCH_SIZE <= 40
 
 
-# ── RNS: UK regulatory announcements (3.6) ───────────────────────────────
-
-# Synthetic, not captured. Investegate's terms cover their content, and this
-# repo is public — so the fixture reproduces the *shape* of the listing (the
-# permalink structure and the relative timestamp) without carrying anybody's
-# announcements. The live check that the real page still has this shape is
-# `test_live_sources.py`, which is opt-in.
 RNS_INDEX = """
 <html><body>
 <ul class="announcements">
@@ -755,12 +744,6 @@ class TestRnsFirehose:
         assert rns.for_stock("NWG", "Northern Widget Group") == []
         assert len(calls) == 1
 
-
-# ── Publisher news sitemaps ──────────────────────────────────────────────
-#
-# Synthetic, like the RNS fixture: these are publishers' headlines, and their
-# terms were never read. The shapes are the real ones — CNBC's `n:` prefix,
-# everyone else's `news:` with an `image:` block after the article.
 
 SITEMAP_N = """<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -1031,7 +1014,6 @@ class TestSitemapsThroughPrepare:
         prepared = dedup.prepare(raw, "AAPL", "Apple")
 
         assert [r["relevance"] for r in prepared.rows] == ["related"]
-        # The `tickers` set on the raw article never reaches a stored row.
         assert len(db.news.insert_news_many(prepared.rows)) == 1
 
     def test_another_companys_headline_is_still_dropped(self, monkeypatch):

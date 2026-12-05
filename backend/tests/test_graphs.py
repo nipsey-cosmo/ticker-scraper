@@ -49,8 +49,6 @@ class TestBucketing:
         assert graphs._bucket_start("2026-07-17", "day") == "2026-07-17"
 
     def test_weeks_start_on_monday(self):
-        # 2026-07-17 is a Friday; 2026-07-19 the Sunday after it. Both belong
-        # to the week that began Monday the 13th.
         assert graphs._bucket_start("2026-07-17", "week") == "2026-07-13"
         assert graphs._bucket_start("2026-07-19", "week") == "2026-07-13"
         assert graphs._bucket_start("2026-07-20", "week") == "2026-07-20"
@@ -81,7 +79,7 @@ class TestTrailingMean:
         makes a 6-day average that can never be computed, because no six
         consecutive calendar days are all trading days."""
         result = graphs._trailing_mean([1.0, None, 3.0, 4.0, 5.0], 3)
-        assert result[:3] == [None, None, None]          # only two observations yet
+        assert result[:3] == [None, None, None]
         assert result[3] == pytest.approx((1 + 3 + 4) / 3)
         assert result[4] == pytest.approx((3 + 4 + 5) / 3)
 
@@ -184,7 +182,7 @@ class TestWeightedSentiment:
              "positive": 0, "negative": 0, "neutral": 9},
         ]
         result = graphs._bucketed_sentiment(rows, ["2026-07-13"], "week")
-        assert result["sentiment"] == [pytest.approx(0.1)]   # not 0.5
+        assert result["sentiment"] == [pytest.approx(0.1)]
         assert result["articles"] == [10]
 
     def test_a_bucket_with_no_coverage_is_null_with_zero_articles(self):
@@ -230,8 +228,6 @@ class TestStockEndpoint:
         assert body["samples"][index] == [0.6, -0.2, 0.4]
         assert body["articles"][index] == 3
         assert body["sentiment"][index] == pytest.approx((0.6 - 0.2 + 0.4) / 3)
-        # 0.4 and 0.6 clear the +0.2 positive threshold; -0.2 is not below
-        # -0.2, so it counts as neutral rather than negative.
         assert (body["positive"][index], body["neutral"][index],
                 body["negative"][index]) == (2, 1, 0)
 
@@ -291,13 +287,12 @@ class TestUniverseEndpoint:
     def test_covers_the_watchlist_and_nothing_else(self, client):
         """Coverage lingers for stocks that were followed once and dropped; a
         heatmap row for a stock the user no longer holds is noise."""
-        scored("SHEL", days_ago_iso(3)[:10], [0.9])       # stored, not watched
+        scored("SHEL", days_ago_iso(3)[:10], [0.9])
         body = client.get("/graphs/universe", params={"days": 30}).json()
         assert {s["symbol"] for s in body["stocks"]} == {"AAPL", "6RJ0"}
 
     def test_divergence_is_relative_to_the_rest_of_the_universe(self, client):
         day_old, day_new = days_ago_iso(20)[:10], days_ago_iso(2)[:10]
-        # AAPL: sentiment up, price down. 6RJ0: sentiment down, price up.
         scored("AAPL", day_old, [-0.5])
         scored("AAPL", day_new, [0.5])
         scored("6RJ0", day_old, [0.5])
@@ -310,12 +305,12 @@ class TestUniverseEndpoint:
         stocks = {s["symbol"]: s for s in
                   client.get("/graphs/universe", params={"days": 30}).json()["stocks"]}
 
-        assert stocks["AAPL"]["divergence"] > 0     # narrative ran ahead of price
-        assert stocks["6RJ0"]["divergence"] < 0     # price ran ahead of narrative
+        assert stocks["AAPL"]["divergence"] > 0
+        assert stocks["6RJ0"]["divergence"] < 0
 
     def test_a_stock_missing_either_input_is_not_scored(self, client):
         """Rather than scored against a mean it did not contribute to."""
-        scored("AAPL", days_ago_iso(3)[:10], [0.4])      # no prices for anyone
+        scored("AAPL", days_ago_iso(3)[:10], [0.4])
         body = client.get("/graphs/universe", params={"days": 30}).json()
         assert all(s["divergence"] is None for s in body["stocks"])
 

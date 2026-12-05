@@ -19,23 +19,18 @@ import db
 import jobs
 from services import prices, stream, yahoo
 
-# A post-market AAPL tick and a BTC tick cut off at field 47's tag, both
-# captured from the live stream.
 AAPL_POST_MARKET = "CgRBQVBMFa5nr0MYsJOIt71oKgNOTVMwCDgCRbQKoL5lAM2Mv9gBBPUCACn8v/0Cv/QOvw=="
 BTC_TRUNCATED = (
     "CgdCVEMtVVNEFeYAfEcYwOSHt71oIgNVU0QqA0NDQzApOAFFPtuOv0iAgOzA/gFVjsR+R127lndH"
     "ZYAINsR9YDx9R7ABgIDswP4B2AEE4AGAgOzA/gHoAYCA7MD+AfIBA0JUQ4ECAAAAwIQuc0GJAgAA"
     "OMAq3nJC9QKACDbE/QI"
 )
-# Complete ticks captured 2026-11-23 ~20:18 UTC, US regular session open.
 BTC_LIVE = (
     "CgdCVEMtVVNEFXEib0cYgKH9oMFoIgNVU0QqA0NDQzApOAFFIrwmP0iAwJm4xAJVRtl6R13Pz2tH"
     "ZQASxkN9MupuR7ABgMCZuMQC2AEE4AGAwJm4xALoAYDAmbjEAvIBA0JUQ4ECAAAAgDovc0GJAgAA"
     "3qAZ9nFC9QIAEsZD/QIivCY/"
 )
 AAPL_REGULAR = "CgRBQVBMFRROr0MYsJH9oMFoKgNOTVMwCDgBRfNoFkBIuMORHmXAzABBsAHIAdgBBPUCwMwAQf0C82gWQA=="
-# Received 2026-11-23 20:38:59 UTC, four hours after the London close, and
-# still flagged as the regular session. Its own timestamp says 16:35:30.
 FTSE_REPLAYED = "CgVeRlRTRRVIwyNGGKDhmZTBaCIDR0JQKgNGR0kwCTgBRXNfpj9lAHsGQ9gBBPUCAHsGQ/0Cc1+mPw=="
 
 
@@ -57,7 +52,6 @@ def encode(symbol: str, price: float, market_hours: int = 1,
     name = symbol.encode()
     body = b"\x0a" + _varint(len(name)) + name + b"\x15" + struct.pack("<f", price)
     if age is not None:
-        # sint64, zigzag: a non-negative n travels as 2n.
         body += b"\x18" + _varint(int((time.time() - age) * 1000) << 1)
     if market_hours:
         body += b"\x38" + _varint(market_hours)
@@ -77,7 +71,7 @@ class FakeClock:
         return self.now
 
 
-WAIT = object()   # script item: nothing arrives before the session's deadline
+WAIT = object()
 
 
 class FakeSocket:
@@ -130,8 +124,6 @@ def session(*script) -> tuple[FakeSocket, int]:
     return ws, stream._session(ws, clock)
 
 
-# ── Decoding ─────────────────────────────────────────────────────────────
-
 class TestDecode:
     def test_post_market_sample_decodes(self):
         decoded = yahoo.parse_pricing(AAPL_POST_MARKET)
@@ -142,9 +134,6 @@ class TestDecode:
 
     def test_truncated_payload_returns_none(self):
         assert yahoo.parse_pricing(BTC_TRUNCATED) is None
-        # The capture lost its base64 padding too, which alone is fatal. Put
-        # it back and the cut protobuf underneath must still be refused: the
-        # last field has a tag and no value.
         padded = BTC_TRUNCATED + "=" * (-len(BTC_TRUNCATED) % 4)
         assert base64.b64decode(padded, validate=True)
         assert yahoo.parse_pricing(padded) is None
@@ -192,22 +181,16 @@ class TestDecode:
         assert yahoo.minor_units == {"SHEL.L": 100.0, "AAPL": 1.0}
 
 
-# ── One session ──────────────────────────────────────────────────────────
-
 class TestSession:
     def test_many_ticks_in_one_window_are_one_write_of_the_last_price(self, streaming):
         session(tick("AAPL", 340.0), tick("AAPL", 341.0), tick("AAPL", 342.5), WAIT, WAIT)
 
-        # One write, and the quiet window after it writes nothing: re-flushing
-        # an old tick would keep re-stamping it fresh and stop a silent stream
-        # ever handing the stock back to the poll.
         assert len(streaming) == 1
         assert [(q["short_name"], q["price"]) for q in streaming[0]] == [("AAPL", 342.5)]
         stored = db.stocks.get_stock("AAPL")
         assert stored["price"] == 342.5
-        # Each to its own column: the percent is a percent (0.5, not 0.005).
         assert (stored["price_change"], stored["price_change_percent"]) == (1.5, 0.5)
-        assert stored["quote_currency"] == "USD"      # a None currency keeps it
+        assert stored["quote_currency"] == "USD"
 
     def test_a_post_market_tick_never_reaches_the_stock_row(self, streaming):
         before = db.stocks.get_stock("AAPL")
@@ -219,7 +202,6 @@ class TestSession:
             before["price"], before["price_updated_at"])
 
     def test_a_replayed_tick_from_a_shut_market_is_not_stored(self, streaming):
-        # The captured replay, for a followed listing the stream may price.
         db.stocks.upsert_stock("UKX", "FTSE 100")
         db.stocks.set_resolution("UKX", "^FTSE", "FGI", "GBP")
         db.watchlist.add("UKX")
@@ -233,13 +215,11 @@ class TestSession:
 
     @pytest.mark.parametrize("age, stored", [
         (5, True),
-        (15 * 60 + 2, True),      # Tokyo: a delayed exchange, live at a distance
+        (15 * 60 + 2, True),
         (stream.MAX_TICK_AGE_SECONDS + 30, False),
-        (None, False),            # no time field at all
+        (None, False),
     ])
     def test_only_a_tick_that_is_itself_recent_is_stored(self, streaming, age, stored):
-        # Storing an old tick would stamp its price as updated now, and a
-        # fresh stamp is exactly what keeps the poll away from the stock.
         before = db.stocks.get_stock("AAPL")
         session(tick("AAPL", 400.0, age=age), WAIT)
 
@@ -250,7 +230,6 @@ class TestSession:
             assert after["price_updated_at"] == before["price_updated_at"]
 
     def test_tick_lands_on_the_short_name_not_the_yahoo_symbol(self, streaming):
-        # A second short name for the same listing must move with it.
         db.stocks.upsert_stock("RKLB", "Rocket Lab")
         db.stocks.set_resolution("RKLB", "RKLB", "NMS", "USD")
         db.watchlist.add("RKLB")
@@ -267,12 +246,12 @@ class TestSession:
 
         ws, _ = session(tick("SHEL.L", 2650.0), WAIT)
 
-        assert "SHEL.L" in ws.sent[0]["subscribe"]    # followed, just not stored
+        assert "SHEL.L" in ws.sent[0]["subscribe"]
         assert streaming == []
         assert db.stocks.get_stock("SHEL")["price"] is None
 
     def test_unknown_divisor_is_skipped_not_guessed(self, streaming):
-        del yahoo.minor_units["RKLB"]                 # never charted
+        del yahoo.minor_units["RKLB"]
         session(tick("RKLB", 21.5), tick("AAPL", 340.0), WAIT)
 
         assert db.stocks.get_stock("6RJ0")["price"] is None
@@ -284,7 +263,7 @@ class TestSession:
             db.watchlist.add("TSLA")
             db.watchlist.remove("6RJ0")
 
-        ws, _ = session(change_watchlist, WAIT, WAIT, WAIT)   # 5 s, 10 s, 15 s
+        ws, _ = session(change_watchlist, WAIT, WAIT, WAIT)
 
         assert ws.sent == [
             {"subscribe": ["AAPL", "RKLB"]},
@@ -305,14 +284,11 @@ class TestSession:
         monkeypatch.setattr(db.stocks, "bulk_set_quotes", flaky)
         _, ticks = session(tick("AAPL", 340.0), WAIT, tick("RKLB", 21.5), WAIT)
 
-        assert ticks == 2                             # still reading after the failure
+        assert ticks == 2
         assert len(calls) == 2
-        # The failed window's quote is kept and lands with the next one.
         assert db.stocks.get_stock("AAPL")["price"] == 340.0
         assert db.stocks.get_stock("6RJ0")["price"] == 21.5
 
-
-# ── Reconnecting ─────────────────────────────────────────────────────────
 
 class Stop(Exception):
     pass
@@ -346,8 +322,6 @@ class TestReconnect:
         assert run_until(5, lambda: next(attempts)()) == [1, 2, 4, 1, 2]
 
 
-# ── The poll behind it (jobs.refresh_prices) ─────────────────────────────
-
 @pytest.fixture
 def poll(stocked_db, monkeypatch):
     """Which stocks each refresh_prices call actually refreshed. The market is
@@ -373,7 +347,6 @@ def age_quotes(*short_names: str) -> None:
 
 class TestPollGate:
     def test_fresh_quotes_skip_the_fast_poll(self, poll):
-        # stocked_db just quoted AAPL, as a stream flush would; 6RJ0 has none.
         jobs.refresh_prices()
         assert poll == ["6RJ0"]
 
@@ -383,7 +356,7 @@ class TestPollGate:
         assert sorted(poll) == ["6RJ0", "AAPL"]
 
     def test_the_full_sweep_still_runs_hourly_while_streaming(self, poll, monkeypatch):
-        db.stocks.bulk_set_quotes([{"short_name": "6RJ0", "price": 21.5}])   # both fresh
+        db.stocks.bulk_set_quotes([{"short_name": "6RJ0", "price": 21.5}])
         jobs.refresh_prices()
         assert poll == []
 
@@ -391,7 +364,7 @@ class TestPollGate:
         jobs.refresh_prices()
         assert sorted(poll) == ["6RJ0", "AAPL"]
 
-        poll.clear()                                  # the pass re-stamped the hour
+        poll.clear()
         jobs.refresh_prices()
         assert poll == []
 

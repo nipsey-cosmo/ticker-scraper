@@ -3,14 +3,6 @@ interface ToastProps {
   onDismiss: () => void;
 }
 
-/**
- * The message `useToast` is currently holding. Nothing but presentation — the
- * timer lives in the hook.
- *
- * `role="status"` and `aria-live="polite"` so the change is announced without
- * stealing focus: this always follows a deliberate click, so interrupting the
- * user to tell them what they just did would be rude to a screen reader too.
- */
 const Toast = ({ message, onDismiss }: ToastProps) => {
   if (!message) return null;
 

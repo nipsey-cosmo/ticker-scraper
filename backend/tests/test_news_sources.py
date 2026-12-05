@@ -13,8 +13,6 @@ from types import SimpleNamespace
 import settings
 from services.news import bing_news, nasdaq_news, publishers, sec_edgar
 
-# Bing wraps every link in an apiclick redirect that carries the real URL in a
-# query param, and attributes republished stories as "<publisher> on MSN".
 BING_RSS = """<?xml version="1.0" encoding="utf-8" ?>
 <rss version="2.0" xmlns:News="https://www.bing.com/news/search">
 <channel><title>"Rocket Lab" stock - BingNews</title>
@@ -54,9 +52,6 @@ NASDAQ_RSS = """<?xml version="1.0" encoding="utf-8"?>
 </item>
 </channel></rss>"""
 
-# Real data.sec.gov shape: `filings.recent` is columnar — parallel lists rather
-# than a list of filings — and routine insider forms (4, 144) outnumber
-# everything else. Nothing in it names the company except the top-level `name`.
 SEC_SUBMISSIONS = json.dumps({
     "cik": 320193,
     "name": "Apple Inc.",
@@ -76,7 +71,6 @@ SEC_SUBMISSIONS = json.dumps({
     }},
 })
 
-# The ticker -> CIK map, keyed by row index rather than by symbol.
 SEC_TICKERS = json.dumps({
     "0": {"cik_str": 320193, "ticker": "AAPL", "title": "Apple Inc."},
     "1": {"cik_str": 1318605, "ticker": "TSLA", "title": "Tesla, Inc."},
@@ -314,8 +308,6 @@ class TestCollectionAccounting:
         news_pkg.collect("AAPL", "Apple Inc.", "AAPL", "NMS")
 
         rows = {r["source_type"]: r for r in db.sources.yields()}
-        # RNS is the exception, and deliberately: a New York listing files with
-        # the SEC, not the LSE, so it is recorded as skipped rather than asked.
         assert set(rows) == {"GOOGLE_NEWS", "YAHOO_SEARCH", "YAHOO_RSS",
                              "BING_NEWS", "WIRES", "FINVIZ", "NASDAQ",
                              "SEC_EDGAR", "SEC_FULLTEXT", "RNS", "SITEMAPS"}
@@ -391,16 +383,12 @@ class TestFastLane:
         from services import news as news_pkg
         TestCollectionAccounting._quiet(monkeypatch)
 
-        # A London listing: EDGAR is genuinely skipped, the rest are just not
-        # in this lane.
         news_pkg.collect("SHEL", "Shell plc", "SHEL.L", "LSE",
                          only=news_pkg.FAST_SOURCES)
 
         rows = {r["source_type"]: r for r in db.sources.yields()}
         assert set(rows) == {"SEC_EDGAR", "WIRES"}
         assert rows["SEC_EDGAR"]["skips"] == 1
-        # The wires are not US-gated: a London listing is exactly what they
-        # cover that Finviz, Nasdaq and EDGAR never will.
         assert rows["WIRES"]["fetches"] == 1
 
     def test_the_fast_lane_does_not_run_event_detection(self, stocked_db, monkeypatch):
@@ -441,8 +429,6 @@ class TestFastLane:
         assert detected
 
 
-# ── Insider counters and EDGAR full-text (3.5) ───────────────────────────
-
 def submissions_payload(forms, dates=None, cik=320193):
     """A columnar `filings.recent` block, the shape data.sec.gov actually
     returns: parallel lists, not a list of filings."""
@@ -475,7 +461,6 @@ class TestInsiderCounters:
         articles = sec_edgar.parse_data(data, "Apple Inc.")
         counts = sec_edgar.insider_counts(data)
 
-        # The 8-K is the only thing that reaches the feed.
         assert [a["title"] for a in articles] == ["Apple Inc. filed 8-K"]
         assert counts == {("2026-08", "4"): 3, ("2026-08", "3"): 1}
 
@@ -600,8 +585,6 @@ class TestEdgarFullText:
 
         assert len(articles) == 1
         item = articles[0]
-        # Both names: the stock so the relevance filter keeps it, the filer so
-        # the headline says who said it.
         assert item["title"] == "Beta Motors Inc names Rocket Lab in its 10-K"
         assert item["source_type"] == "SEC_FULLTEXT"
         assert "999888" in item["url"]

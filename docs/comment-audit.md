@@ -8,6 +8,8 @@ Line numbers are as of commit `8a29854`. Re-check a verdict against the code bef
 
 - [x] All 7 Stale comments deleted
 - [x] `backend/settings.py`: ADR-0002 to ADR-0006 written, 6 pointers left; setting units moved to the `backend/README.md` table
+- [x] Every other file: ADR-0007 to ADR-0027 written. 1,863 comment lines are now 174 `WORKAROUND` pointers plus 1 kept comment (`frontend/src/services/api.ts`, the empty `catch` that ESLint's `no-empty` needs)
+- [ ] Issue to file: verify stream price units for minor-unit (pence) lines and lift the `divisor != 1` guard (`backend/services/stream.py` `_session`; see ADR-0013)
 
 ## Summary
 

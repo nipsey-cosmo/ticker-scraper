@@ -34,22 +34,10 @@ router = APIRouter(tags=["System"])
 
 CHANNEL = "stocky_changed"
 
-# The listener is a sync connection on a thread rather than psycopg's async
-# API, because psycopg refuses to run async on Windows' ProactorEventLoop —
-# which is exactly what uvicorn uses here by default. Threading it sidesteps
-# the event-loop policy entirely instead of forcing a global change on the
-# whole app to suit one endpoint.
-#
-# ponytail: one thread per open socket. Fine for a single-user tool with a
-# handful of tabs; share one listener across sockets if that ever stops being
-# true.
+# WORKAROUND: see ADR-0021
 _STOP_CHECK_SECONDS = 1.0
 
-# A refresh commits many statements across several minutes of scraping. The
-# client gains nothing from a second message in the same breath — the first one
-# already invalidated every query — so a burst is flattened to one message per
-# window. Leading edge, so an isolated change still arrives immediately and
-# only a storm is throttled.
+# WORKAROUND: see ADR-0021
 COALESCE_SECONDS = 2.0
 
 
@@ -57,7 +45,7 @@ COALESCE_SECONDS = 2.0
 async def live_updates(ws: WebSocket) -> None:
     origin = ws.headers.get("origin")
     if origin is not None and origin not in settings.CORS_ORIGINS:
-        await ws.close(code=1008)  # policy violation
+        await ws.close(code=1008)
         return
 
     changed = asyncio.Event()
@@ -70,10 +58,7 @@ async def live_updates(ws: WebSocket) -> None:
     )
     listener.start()
 
-    # Subscribed *before* the handshake completes, not after. The other order
-    # leaves a gap in which the client believes it is connected while the
-    # server is not yet listening, and anything committed inside that gap is
-    # missed with no later message to correct it.
+    # WORKAROUND: see ADR-0021
     await asyncio.to_thread(subscribed.wait, 10.0)
     await ws.accept()
 
@@ -83,8 +68,6 @@ async def live_updates(ws: WebSocket) -> None:
             changed.clear()
             await ws.send_json({"type": "changed"})
             await asyncio.sleep(COALESCE_SECONDS)
-    # ponytail: a silently-vanished client is only noticed at the next send or
-    # uvicorn's ws ping (20s default); add a reader task if that ever matters.
     except (WebSocketDisconnect, RuntimeError):
         pass
     finally:
@@ -104,11 +87,9 @@ def _listen(loop, changed: asyncio.Event,
         conn.execute(f"LISTEN {CHANNEL}")
         subscribed.set()
         while not stop.is_set():
-            # stop_after returns the moment a notification lands, so the push
-            # stays immediate; the timeout only bounds how long an *idle* wait
-            # runs before rechecking whether the socket has gone away.
             for _ in conn.notifies(timeout=_STOP_CHECK_SECONDS, stop_after=1):
                 loop.call_soon_threadsafe(changed.set)
     finally:
-        subscribed.set()  # never leave the handshake blocked on a failed connect
+        # WORKAROUND: see ADR-0021
+        subscribed.set()
         conn.close()

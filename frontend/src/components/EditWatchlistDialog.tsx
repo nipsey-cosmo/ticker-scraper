@@ -14,15 +14,6 @@ interface EditWatchlistDialogProps {
   onRemoveStock: (symbol: string) => Promise<unknown>;
 }
 
-/**
- * The wheel's editor. Unchanged in behaviour from the old Edit Pie dialog —
- * search the catalogue, click to follow, X to unfollow — restyled onto FT
- * paper and lazy-loaded, since nobody needs it on first paint.
- *
- * Radix straight, without the shadcn wrapper: the focus trap, the escape key
- * and the aria wiring are worth a dependency; a `cn()` helper over two
- * class-string libraries, for one dialog, is not.
- */
 const EditWatchlistDialog = ({
   open,
   onOpenChange,

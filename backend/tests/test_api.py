@@ -11,7 +11,6 @@ from uuid import uuid4
 import pytest
 
 import db
-# Fixture dates are relative to today: a fixed date ages out of the ?days= windows.
 from normalize import days_ago_iso, hours_ago_iso, now_iso
 
 
@@ -126,7 +125,7 @@ class TestSearchFallsBackToYahoo:
         results = client.get("/stocks/search?q=NEWCO").json()["results"]
         assert [r["symbol"] for r in results] == ["NEWCO"]
         assert results[0]["name"] == "NewCo Holdings Inc"
-        assert results[0]["type"] == "STOCK"      # EQUITY mapped to our vocabulary
+        assert results[0]["type"] == "STOCK"
         assert results[0]["sector"] == "Technology"
 
     def test_a_stored_exact_ticker_skips_yahoo_entirely(self, client, yahoo_quotes):
@@ -216,8 +215,8 @@ class TestSectors:
     def test_lists_sectors_on_the_watchlist(self, client):
         results = client.get("/stocks/sectors").json()["results"]
         assert {r["sector"] for r in results} == {
-            "Industrials", "Technology",                      # coarse buckets
-            "Aerospace & Defense", "Consumer Electronics",    # precise industries
+            "Industrials", "Technology",
+            "Aerospace & Defense", "Consumer Electronics",
         }
 
     def test_offers_both_levels_so_broad_and_narrow_both_work(self, client):
@@ -304,9 +303,6 @@ class TestStockDetail:
         assert client.get("/stocks/..%2Fetc").status_code == 404
 
     def test_price_history_shape(self, client):
-        # Dated relative to today, not fixed: a hardcoded pair eventually ages
-        # past the ?days= window and the test starts failing on a calendar
-        # boundary rather than on a code change.
         from normalize import days_ago_iso
 
         db.prices.upsert_points("AAPL", [
@@ -488,7 +484,6 @@ class TestNewsFeed:
         assert client.get(f"/news/{first['id']}").json()["title"] == first["title"]
 
     def test_unknown_article_is_404(self, client):
-        # A well-formed id that simply isn't there.
         assert client.get(f"/news/{uuid4()}").status_code == 404
 
     def test_a_malformed_article_id_is_rejected_as_invalid_not_missing(self, client):
@@ -517,7 +512,6 @@ class TestTrendingNews:
     def seed(self, client):
         db.watchlist.add("TSLA")
         db.stocks.bulk_set_quotes([
-            # AAPL is already priced at -0.556% by the stocked_db fixture.
             {"short_name": "TSLA", "price": 210.0, "change": 18.0,
              "change_percent": 9.4, "currency": "USD"},
         ])
@@ -532,7 +526,6 @@ class TestTrendingNews:
              "url": "https://reuters.com/t1", "url_hash": "ht1", "source": "Reuters",
              "source_domain": "reuters.com", "source_type": "GOOGLE_NEWS",
              "publish_time": days_ago_iso(10), "relevance": "direct"},
-            # 6RJ0 is followed but has no quote, so it has no move to rank by.
             {"short_name": "6RJ0", "title": "Rocket Lab wins a launch contract",
              "title_key": "r1", "url": "https://reuters.com/r1", "url_hash": "hr1",
              "source": "Reuters", "source_domain": "reuters.com",
@@ -636,7 +629,7 @@ class TestWatchlistRoutes:
         row = db.stocks.get_stock("NEWCO")
         assert row["name"] == "NewCo Holdings Inc"
         assert row["type"] == "STOCK"
-        assert row["yahoo_symbol"] is None      # resolution is the backfill's job
+        assert row["yahoo_symbol"] is None
         assert "NEWCO" in db.watchlist.get_symbols()
 
     def test_only_the_exact_ticker_is_followed(self, client, yahoo_quotes):
@@ -774,8 +767,6 @@ class TestRefresh:
         assert calls == [1]
 
 
-# Trimmed from a live pull. `time` is Nasdaq's marker; a day with no earnings
-# answers 200 with a null `rows`, which is not a failure.
 EARNINGS_DAY = {
     "data": {
         "asOf": "Thu, Aug 20, 2026",
@@ -943,8 +934,6 @@ class TestEarningsInTheEventPrompt:
         assert "UPCOMING" not in events._build_prompt("AAPL", [], [])
 
 
-# Trimmed from a live pull. Walmart is the shape that matters: 13 mentions to
-# 155 in a day is the signal, and its absolute level says nothing on its own.
 APEWISDOM = {
     "count": 100, "pages": 1, "current_page": 1,
     "results": [

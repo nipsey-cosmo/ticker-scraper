@@ -1,12 +1,5 @@
 import { API_BASE_URL } from '@/config/api';
 
-/**
- * One fetch wrapper for the whole app.
- *
- * No auth headers: the backend has no accounts. Errors carry the server's
- * `detail` message so the UI can show why something failed rather than a bare
- * status code.
- */
 export class ApiError extends Error {
   constructor(
     public readonly status: number,
@@ -16,18 +9,15 @@ export class ApiError extends Error {
     this.name = 'ApiError';
   }
 
-  /** The stock is already on the watchlist. */
   get isConflict() {
     return this.status === 409;
   }
 
-  /** A feature that needs an optional API key the backend doesn't have. */
   get isUnavailable() {
     return this.status === 503;
   }
 }
 
-/** The above-the-fold requests index.html starts before the bundle boots. */
 export type BootKey = 'watchlist' | 'trending' | 'latest' | 'movers';
 
 declare global {
@@ -37,13 +27,7 @@ declare global {
   }
 }
 
-/**
- * Claim a preloaded response, once.
- *
- * Only valid while the app is pointed at the origin the preload used, and only
- * for the first render — after that the query has real params and has to ask
- * the server itself.
- */
+// WORKAROUND: see ADR-0022
 const takeBoot = <T>(key: BootKey): Promise<T> | null => {
   const boot = window.__BOOT__;
   if (!boot?.[key] || window.__BOOT_BASE__ !== API_BASE_URL) return null;
@@ -57,7 +41,6 @@ interface RequestOptions {
   body?: unknown;
   params?: Record<string, string | number | undefined | null>;
   signal?: AbortSignal;
-  /** Serve the first call from index.html's preload if it is still unclaimed. */
   boot?: BootKey;
 }
 
@@ -66,7 +49,7 @@ export const apiFetch = async <T>(path: string, options: RequestOptions = {}): P
 
   if (boot) {
     const preloaded = takeBoot<T>(boot);
-    // A failed preload is not a failed request — fall through and ask properly.
+    // WORKAROUND: see ADR-0022
     if (preloaded) return preloaded.catch(() => apiFetch<T>(path, { ...options, boot: undefined }));
   }
 
@@ -99,7 +82,7 @@ export const apiFetch = async <T>(path: string, options: RequestOptions = {}): P
 const errorMessage = async (response: Response): Promise<string> => {
   try {
     const body = await response.json();
-    // FastAPI puts the reason in `detail`; validation errors make it a list.
+    // WORKAROUND: see ADR-0020
     if (typeof body?.detail === 'string') return body.detail;
     if (Array.isArray(body?.detail)) {
       return body.detail.map((d: { msg?: string }) => d.msg).filter(Boolean).join(', ');

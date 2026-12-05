@@ -46,8 +46,6 @@ def trending(days: int = Query(3, ge=1, le=30), limit: int = Query(6, ge=1, le=2
         recent, baseline = delta.get("recent_sentiment"), delta.get("baseline_sentiment")
         if recent is None:
             continue
-        # A stock that just turned negative is news; one that is always
-        # negative is not.
         drop = recent - baseline if baseline is not None else recent
         if recent < -0.05 and drop < 0:
             stock = stocks.get(symbol, {})

@@ -50,8 +50,6 @@ describe('SearchBar', () => {
   });
 
   it('leaves the ticker filter alone when searching', () => {
-    // They are separate controls now, so "NVDA + launch" is a legitimate
-    // combination rather than two settings fighting each other.
     const { onChange } = setup({ symbol: 'NVDA' });
     fireEvent.change(newsBox(), { target: { value: 'launch' } });
     fireEvent.keyDown(newsBox(), { key: 'Enter' });
@@ -59,8 +57,6 @@ describe('SearchBar', () => {
   });
 
   it('commits an empty query when the box is cleared', () => {
-    // The native clear button on a search input fires no Enter, so without
-    // this the results would stay up with an empty box.
     const { onChange } = setup({ query: 'launch' });
     fireEvent.input(newsBox(), { target: { value: '' } });
     expect(onChange).toHaveBeenCalledWith({ query: '' });
@@ -74,8 +70,6 @@ describe('SearchBar', () => {
   });
 
   it('searches within the followed tickers', () => {
-    // The point of the searchable dropdown: a long watchlist must not become
-    // an unscannable list.
     setup();
     fireEvent.focus(tickerBox());
     fireEvent.change(tickerBox(), { target: { value: 'rocket' } });
@@ -92,7 +86,6 @@ describe('SearchBar', () => {
 
   it('shows the chosen ticker as a chip that clears itself', () => {
     const { onChange } = setup({ symbol: 'NVDA' });
-    // By name, not by text: "NVDA" also appears in the clear-all summary.
     fireEvent.click(screen.getByRole('button', { name: /clear the ticker filter/ }));
     expect(onChange).toHaveBeenCalledWith({ symbol: null });
   });
@@ -104,7 +97,6 @@ describe('SearchBar', () => {
   });
 
   it('clears the sector back to null, not the empty string', () => {
-    // '' would be sent to the API as a sector named "", which matches nothing.
     const { onChange } = setup({ sector: 'Industrials' });
     fireEvent.change(screen.getByLabelText('Sector'), { target: { value: '' } });
     expect(onChange).toHaveBeenCalledWith({ sector: null });

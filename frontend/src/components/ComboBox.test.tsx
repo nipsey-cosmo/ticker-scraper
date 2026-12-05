@@ -64,8 +64,6 @@ describe('ComboBox', () => {
   });
 
   it('clears its own text after a selection', () => {
-    // Otherwise the box still reads "nvd" next to a chosen ticker, which looks
-    // like a pending search that never ran.
     const { onQueryChange } = setup();
     fireEvent.click(screen.getByText('NVDA'));
     expect(onQueryChange).toHaveBeenCalledWith('');

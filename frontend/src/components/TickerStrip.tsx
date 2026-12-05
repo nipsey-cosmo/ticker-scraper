@@ -10,18 +10,9 @@ interface TickerStripProps {
   onEdit: () => void;
   onSelect: (symbol: string) => void;
   onOpenAiSettings: () => void;
-  /** LLM grading is actually running — drives the masthead flicker. */
   grading: boolean;
 }
 
-/**
- * The very top of the page: wheel, scrolling quotes, masthead.
- *
- * The marquee is one CSS animation over a doubled list — no scroll listener, no
- * timer, no per-frame React state. The old version ticked a `setInterval` every
- * 30ms and re-rendered the whole strip to move it one pixel; this runs on the
- * compositor and stops entirely under `prefers-reduced-motion`.
- */
 const TickerStrip = ({
   stocks,
   onEdit,
@@ -30,7 +21,6 @@ const TickerStrip = ({
   grading,
 }: TickerStripProps) => {
   const quoted = stocks.filter((s) => s.price !== null);
-  // Enough of a lap that a long watchlist doesn't sprint past.
   const duration = Math.max(30, quoted.length * 6);
 
   return (
@@ -46,7 +36,7 @@ const TickerStrip = ({
               className="flex w-max animate-marquee group-hover:[animation-play-state:paused]"
               style={{ ['--marquee-duration' as string]: `${duration}s` }}
             >
-              {/* Doubled so the -50% wrap is seamless. The clone is decorative. */}
+              {/* WORKAROUND: see ADR-0025 */}
               {[0, 1].map((copy) => (
                 <div key={copy} className="flex" aria-hidden={copy === 1}>
                   {quoted.map((stock) => (

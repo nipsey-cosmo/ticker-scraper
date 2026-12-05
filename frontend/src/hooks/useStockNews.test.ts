@@ -48,8 +48,6 @@ describe('trendingQuery', () => {
   });
 
   it('fills the section when the reader filtered to one ticker', () => {
-    // The real failure: one article in Trending and a column of white space,
-    // while the same ticker had plenty stored.
     const query = trendingQuery({ ...DEFAULT_FILTER, symbol: 'NVDA' });
     expect(query.perStock).toBe(TRENDING_LIMIT);
     expect(query.days).toBeGreaterThan(trendingQuery(DEFAULT_FILTER).days);
@@ -63,8 +61,6 @@ describe('diversify', () => {
   });
 
   it('stops one filing wire from owning the column', () => {
-    // The real failure: marketbeat posts a near-identical NVDA holdings story
-    // every few minutes, and straight recency showed ten of them in a row.
     const flood = Array.from({ length: 20 }, () => article('NVDA', 'marketbeat.com'));
     const kept = diversify([...flood, article('AAPL', 'reuters.com')], true);
 
@@ -84,8 +80,6 @@ describe('diversify', () => {
   });
 
   it('lifts the per-ticker cap when the reader filtered to that ticker', () => {
-    // Capping by symbol while filtered to one symbol would trim the very
-    // column the reader asked for.
     const input = Array.from({ length: 8 }, (_, i) => article('NVDA', `wire${i}.com`));
     expect(diversify(input, false)).toHaveLength(8);
     expect(diversify(input, true)).toHaveLength(3);
@@ -97,9 +91,6 @@ describe('diversify', () => {
   });
 
   it('prints a cross-listed story once, not once per ticker', () => {
-    // The real failure: one Yahoo piece named both Apple and Microsoft, so the
-    // backend stored two rows, and Latest showed the identical headline twice
-    // in a row tagged MSFT +15.51% and AAPL -1.41%.
     const url = 'https://finance.yahoo.com/m/dow-jones-futures';
     const asMsft = { ...article('MSFT', 'finance.yahoo.com'), url };
     const asAapl = { ...article('AAPL', 'finance.yahoo.com'), url };

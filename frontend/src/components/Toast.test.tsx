@@ -53,7 +53,6 @@ describe('useToast', () => {
     act(() => result.current.show('LLM scraping on.'));
 
     expect(result.current.message).toBe('LLM scraping on.');
-    // The first message's timer must not cut the second one short.
     act(() => void vi.advanceTimersByTime(2500));
     expect(result.current.message).toBe('LLM scraping on.');
   });

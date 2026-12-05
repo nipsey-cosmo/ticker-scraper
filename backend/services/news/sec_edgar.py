@@ -56,36 +56,28 @@ _SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik:010d}.json"
 _FULLTEXT_URL = "https://efts.sec.gov/LATEST/search-index"
 
 _MAX_ENTRIES = 25
-# `recent` carries up to a thousand filings and most of them are form 4s.
-# Scanning a slice bounds how far back a first backfill reaches; anything
-# older than this is history, not news.
 _MAX_SCAN = 300
 
-# Prefixes, so amendments (`8-K/A`) and series (`424B5`) come along for free.
+# WORKAROUND: see ADR-0009
 _MATERIAL_FORMS = (
-    "8-K",      # material event — the one that moves prices
-    "10-K",     # annual report
-    "10-Q",     # quarterly report
-    "6-K",      # foreign private issuer interim report
-    "20-F",     # foreign private issuer annual report
-    "40-F",     # Canadian annual report
-    "425",      # merger / business combination communication
-    "DEF 14A",  # proxy statement
-    "DEFM14A",  # merger proxy
-    "SC 13D",   # activist stake
-    "SC TO",    # tender offer
-    "S-1",      # registration — IPO or new shares
-    "S-3",      # shelf registration
-    "424B",     # prospectus supplement, i.e. an actual raise
+    "8-K",
+    "10-K",
+    "10-Q",
+    "6-K",
+    "20-F",
+    "40-F",
+    "425",
+    "DEF 14A",
+    "DEFM14A",
+    "SC 13D",
+    "SC TO",
+    "S-1",
+    "S-3",
+    "424B",
 )
 
-# Counted, never published. Prefixes again, so 4/A comes along with 4.
 _INSIDER_FORMS = ("3", "4", "5", "13F")
 
-# Full-text hits worth surfacing. An annual or quarterly report naming another
-# company is the concentration-risk case; a proxy or an 8-K naming one is
-# usually a business relationship. Insider forms are excluded here too — a
-# form 4 mentioning a company is its own filer's paperwork, not news about it.
 _FULLTEXT_FORMS = ("10-K", "10-Q", "8-K", "20-F", "DEF 14A")
 _FULLTEXT_MAX = 10
 
@@ -136,7 +128,6 @@ def fetch(ticker: str, company_name: str,
     if cik is None:
         return []
 
-    # Zero-padded to ten digits in the URL, unpadded in the payload.
     response = scraper.get(_SUBMISSIONS_URL.format(cik=cik), headers=headers())
     if not response or not response.ok:
         return []
@@ -222,8 +213,6 @@ def parse_data(data: dict, company_name: str) -> list[dict]:
         if not url:
             continue
 
-        # Usually just the form again ("8-K"), which would title as
-        # "Apple Inc. filed 8-K: 8-K". Dropped when it says nothing.
         description = str(_at(recent, "primaryDocDescription", index) or "").strip()
         if description.upper() == form.upper():
             description = ""
@@ -231,9 +220,7 @@ def parse_data(data: dict, company_name: str) -> list[dict]:
         articles.append({
             "title": _title(company_name, form, description),
             "url": url,
-            # `acceptanceDateTime` is what makes this a real-time source.
-            # `filingDate` is a date alone, so every filing that day would
-            # carry the same timestamp and sort arbitrarily.
+            # WORKAROUND: see ADR-0009
             "published_at": parse_datetime(_at(recent, "acceptanceDateTime", index)
                                            or _at(recent, "filingDate", index)),
             "description": description or None,
@@ -278,8 +265,6 @@ def _title(company_name: str, form: str, form_name: str) -> str:
     return f"{company_name} filed {form}{suffix}"
 
 
-# ── Full-text search: filings that mention us but are not ours ───────────
-
 def full_text(ticker: str, company_name: str, days: int = 7) -> list[dict]:
     """Filings by *other* companies that name this one.
 
@@ -297,9 +282,7 @@ def full_text(ticker: str, company_name: str, days: int = 7) -> list[dict]:
 
     own_cik = cik_for(ticker)
     response = scraper.get(_FULLTEXT_URL, params={
-        # Quoted, so the phrase matches as a phrase. Unquoted, "Rocket Lab"
-        # matches every filing containing "rocket" or "lab", which is the
-        # over-broad search that made GDELT unusable in this package.
+        # WORKAROUND: see ADR-0009
         "q": f'"{company_name}"',
         "forms": ",".join(_FULLTEXT_FORMS),
         "dateRange": "custom",
@@ -334,20 +317,17 @@ def parse_full_text(payload: str, company_name: str,
 
         ciks = [_int_or_none(c) for c in (source.get("ciks") or [])]
         if own_cik is not None and own_cik in ciks:
-            continue                    # our own filing, already in the feed
+            continue
 
         filer = _filer_name(source)
-        # `form` is the parent filing, `file_type` the individual document. A
-        # hit inside an exhibit reports file_type "EX-99.1", which reads as
-        # nonsense in a headline — the thing that was filed is the 8-K.
+        # WORKAROUND: see ADR-0009
         form = str(source.get("form") or source.get("file_type") or "").strip()
         url = _fulltext_url(hit.get("_id"), ciks)
         if not filer or not form or not url:
             continue
 
         articles.append({
-            # Names both companies on purpose: the stock so the relevance
-            # filter keeps it, and the filer so the headline says who said it.
+            # WORKAROUND: see ADR-0009
             "title": f"{filer} names {company_name} in its {form}",
             "url": url,
             "published_at": parse_datetime(source.get("file_date")),

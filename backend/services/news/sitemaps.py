@@ -55,35 +55,24 @@ from ..http_client import scraper
 
 SOURCE_TYPE = "SITEMAPS"
 
-# (source, url, path prefixes to skip)
 _FEEDS = (
-    # `/data-news/` is automated copy: price moves and filings written by a bot.
     ("MarketWatch", "https://www.marketwatch.com/mw_news_sitemap.xml", ("/data-news/",)),
     ("Barron's", "https://www.barrons.com/bol_news_sitemap.xml", ()),
     ("Benzinga", "https://www.benzinga.com/sitemap-benzinga.com/www/googlenews.xml", ()),
-    # `/article/` is contributor opinion, half the file; `/news/` is the newsroom.
     ("Seeking Alpha", "https://seekingalpha.com/sitemap_news.xml", ("/article/",)),
-    # UK, and no tickers at all: it is matched on the name in the title.
     ("The Market Reporter", "https://www.themarketreporter.co.uk/news-sitemap.xml", ()),
 )
 
-# Exchange prefixes that mean a US listing. ARCA, BATS and OTCMKTS are how
-# Benzinga and Seeking Alpha write NYSE Arca, Cboe BZX and OTC Markets.
 _US_PREFIXES = frozenset({"US", "NASDAQ", "NYSE", "NYSEARCA", "ARCA", "AMEX",
                           "BATS", "OTC", "OTCMKTS"})
 _MAX_TICKERS = 5
 
-# Barron's writes the Nasdaq Composite as a bare `COMP`, which is also Compass
-# Inc's NYSE symbol, so a Compass holder would get every index story.
-# ponytail: one collision, found by reading one day of tags. Another one goes
-# here too; past a handful, a list of each publisher's index codes.
+# WORKAROUND: see ADR-0008
 _NOT_LISTINGS = frozenset({"COMP"})
 
-# A news sitemap promises two days. MarketWatch's ran to a month, which would
-# feed `prepare` old stories that sort as new to a freshly followed stock.
+# WORKAROUND: see ADR-0008
 _MAX_AGE = timedelta(days=3)
 
-# One file per publisher serves every stock. Matched to the hourly lane.
 _TTL = settings.NEWS_REFRESH_MINUTES * 60
 
 _cache: tuple[float, list[dict]] | None = None
@@ -146,7 +135,7 @@ def parse(xml: str, source: str, skip: tuple[str, ...] = ()) -> list[dict]:
         root = ET.fromstring(xml.strip())
     except ET.ParseError:
         return []
-    if _local(root.tag) != "urlset":      # an index, or a bot check that parsed
+    if _local(root.tag) != "urlset":
         return []
 
     articles = []
@@ -192,8 +181,7 @@ def _tickers(raw: str | None) -> set[str]:
         if not token[:1].isalnum():
             continue
         prefix, _, symbol = token.rpartition(":")
-        # "NYSE: S" is the same tag as "NYSE:S". Unstripped it became " S",
-        # which matches no stock.
+        # WORKAROUND: see ADR-0008
         prefix, symbol = prefix.strip(), symbol.strip()
         if symbol and (not prefix or prefix in _US_PREFIXES):
             symbols.add(symbol.replace(".", "-").replace("/", "-"))

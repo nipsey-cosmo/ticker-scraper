@@ -54,47 +54,21 @@ from normalize import (
 
 from . import embeddings
 
-# Two headlines are the same story if they share a normalised key, or read
-# almost the same. token_set_ratio already ignores word order and padding, so
-# this can sit high without missing rewrites.
+# WORKAROUND: see ADR-0010
 _SIMILARITY_THRESHOLD = 88
 _CLUSTER_WINDOW = timedelta(hours=72)
 
-# Which sources may contribute an article that never names the stock.
-#
-# Finviz's quote page is a genuinely hand-curated per-ticker table, so an
-# unnamed item there is real sector context — "Space stocks are falling hard"
-# matters to a Rocket Lab holder, and is kept as `related`.
-#
-# Yahoo's search and RSS endpoints look symbol-keyed but silently fall back to
-# generic market news when they have nothing for a ticker: asking for IVU.DE
-# returned "Warsh-led Fed leaves rates on hold" and a Jersey Mike's IPO notice.
-# So they, like Google News, must name the stock to count.
-#
-# The publisher sitemaps are trusted for the same reason Finviz is: an unnamed
-# item only gets this far when the publisher's own editors tagged the article
-# with this stock's symbol, and that tag is the curation. Nothing else about
-# them is trusted — spam, churn and the other-company test below still apply.
+# WORKAROUND: see ADR-0010
 _RELATED_ALLOWED = frozenset({"FINVIZ", "SITEMAPS"})
 
 DIRECT = "direct"
 RELATED = "related"
 
-# The dominant false positive from symbol-keyed sources is an article about a
-# different company entirely: Yahoo's news search for RKLB returned "IBRX Stock
-# Extends 5-Day Losing Streak". Such headlines lead with the other ticker.
-#
-# The leading group is deliberately case-*sensitive*: tickers are written in
-# caps. With IGNORECASE it also matched ordinary capitalised words, so "Space
-# stocks are falling hard" and "Tesla shares rise" were read as other
-# companies' tickers and dropped.
+# WORKAROUND: see ADR-0010
 _LEADS_WITH_TICKER = re.compile(
     r"^\(?([A-Z]{1,5})\)?[:,]?\s+(?:[Ss]tock|[Ss]hares|[Ss]hare|[Ee]arnings|[Qq][1-4]\b)"
 )
 
-# Only unambiguous advertising. Press releases are deliberately *not* filtered:
-# a company's own earnings release is often the most important item of the day,
-# and the previous version discarded all of them.
 _SPAM_MARKERS = (
     "sponsored content", "sponsored by", "advertorial", "paid content",
     "paid post", "promoted content", "partner content", "brandpost",
@@ -103,24 +77,8 @@ _SPAM_MARKERS = (
 
 _MIN_TITLE_LENGTH = 15
 
-# Churn: unique, on-topic, zero-information SEO filler. It passes every other
-# filter — it names the stock, it isn't an ad, and each outlet's version is a
-# genuinely different article — so nothing before this catches it, and on a
-# quiet day it is most of the feed.
-#
-# Same philosophy as _SPAM_MARKERS: *only unambiguous churn*. Deliberately
-# kept, because they carry information and the sentiment lexicon scores them:
-# analyst actions (price targets, up/downgrades), earnings coverage, press
-# releases, and event-reporting headlines ("Why Nvidia fell 5% today").
-#
-# Apostrophes are a character class throughout: half these publishers emit the
-# curly one.
-# Several patterns are unanchored on purpose: the live feed puts the same
-# question at the end as often as the start ("NVIDIA Stock Price Up 2.9% -
-# Should You Buy?"), and the `.{1,60}?` gaps exist because publishers pad the
-# subject out to "NVIDIA Corp (NVDA) Stock" rather than "Nvidia".
+# WORKAROUND: see ADR-0010
 _CHURN_PATTERNS = tuple(re.compile(p, re.IGNORECASE) for p in (
-    # Advice questions — the headline *is* the question, so there is no news.
     r"\bShould You Buy\b",
     r"\bIs It Too Late to Buy\b",
     r"\bIs .{1,60}? a (Buy|Bargain|Millionaire[- ]Maker)\b",
@@ -129,18 +87,15 @@ _CHURN_PATTERNS = tuple(re.compile(p, re.IGNORECASE) for p in (
     r"^Can .* Make You",
     r"\bBuy, Sell,? or Hold\b",
     r"\bWhich .{0,30}?Stock (Is|Could|Should|Will)\b",
-    # Listicles.
     r"^\d+ (Reasons|Stocks|Things|Top|Best|Magnificent|Unstoppable)",
     r"^(Top|Best) \d+",
     r"\bStocks to (Buy|Consider)\b",
-    # Fool-style hype.
     r"\bIf You(['’]d| Had)? Invested\b",
     r"\bMillionaire\b",
     r"\bSet You Up for Life\b",
     r"\bNo[- ]Brainer\b",
     r"^Prediction:",
     r"^Here['’]s Why I\b",
-    # Zacks and aggregator boilerplate.
     r"\bWhat (You|Investors) (Should|Need to) Know\b",
     r"\bHere['’]s What Happened\b",
     r"\bWhy .* Outpaced the (Stock )?Market\b",
@@ -149,7 +104,6 @@ _CHURN_PATTERNS = tuple(re.compile(p, re.IGNORECASE) for p in (
     r"\b(According to|Among) Hedge Funds\b",
 ))
 
-# Generic corporate scaffolding, dropped before matching a company name.
 _LEGAL_SUFFIXES = frozenset("""
 inc inc. incorporated corp corp. corporation ltd ltd. limited llc plc co co.
 company group holdings holding holdings. sa nv ag ab asa oyj spa se kgaa
@@ -167,8 +121,6 @@ class Prepared:
     def count(self, reason: str) -> None:
         self.dropped[reason] = self.dropped.get(reason, 0) + 1
 
-
-# ── Relevance and spam ───────────────────────────────────────────────────
 
 def company_keywords(company_name: str) -> list[str]:
     """Distinctive words of a company name.
@@ -201,7 +153,6 @@ def is_relevant(text: str, short_name: str, company_name: str,
     if keywords and all(_whole_word(k, lowered) for k in keywords):
         return True
 
-    # A distinctive single-word name is enough on its own ("Nvidia", "Tesla").
     if len(keywords) == 1 and len(keywords[0]) >= 5 and _whole_word(keywords[0], lowered):
         return True
 
@@ -246,8 +197,6 @@ def is_churn(title: str) -> bool:
     return any(p.search((title or "").strip()) for p in _CHURN_PATTERNS)
 
 
-# ── Clustering ───────────────────────────────────────────────────────────
-
 def same_story(a: dict, b: dict) -> bool:
     """Whether two articles report the same story.
 
@@ -284,8 +233,6 @@ def quality(article: dict) -> tuple:
     )
 
 
-# ── Preparation ──────────────────────────────────────────────────────────
-
 def prepare(
     articles: list[dict],
     short_name: str,
@@ -316,7 +263,6 @@ def prepare(
             if article["source_type"] not in _RELATED_ALLOWED:
                 result.count("off_topic")
                 continue
-            # Even a curated table sometimes lists another company's story.
             if focuses_on_other_stock(article["title"], short_name, aliases):
                 result.count("other_stock")
                 continue
@@ -337,7 +283,7 @@ def prepare(
         seen_hashes.add(article["url_hash"])
         candidates.append(article)
 
-    # Best copy first, so the first article to claim a cluster is its winner.
+    # WORKAROUND: see ADR-0010
     candidates.sort(key=quality)
 
     stored = [_normalise_existing(e) for e in (existing or [])]
@@ -346,7 +292,6 @@ def prepare(
     for article in candidates:
         match = _find(stored, article)
         if match is not None:
-            # Already have this story: keep the stored row, top it up.
             enrichment = _enrichment(match, article)
             if enrichment:
                 result.enrichments[match["id"]] = {
@@ -365,8 +310,6 @@ def prepare(
     _semantic_pass(result, clusters, stored)
     return result
 
-
-# ── Third pass: the semantic tail ────────────────────────────────────────
 
 def _semantic_pass(result: Prepared, clusters: list[dict],
                    stored: list[dict]) -> None:
@@ -402,13 +345,9 @@ def _semantic_pass(result: Prepared, clusters: list[dict],
     rows: list[dict] = []
     threshold = settings.EMBED_SIMILARITY
 
-    # clusters is in quality order, so the first copy of a story to be examined
-    # is the best one — the same rule the lexical passes elect winners by.
     for article, vector, row in zip(clusters, fresh, result.rows):
         match = _nearest(article, vector, zip(stored, prior), threshold)
         if match is not None:
-            # Same story as something already stored: keep the stored row and
-            # top it up, exactly as the lexical already-stored path does.
             enrichment = _enrichment(match, article)
             if enrichment:
                 result.enrichments[match["id"]] = {
@@ -477,11 +416,9 @@ def _normalise(raw: dict, short_name: str) -> dict | None:
     when = raw.get("published_at")
     if not hasattr(when, "tzinfo"):
         when = parse_datetime(when)
-    # No date at all means we can't place it in the feed; treat as now rather
-    # than discard, since scraped pages sometimes omit it.
     when = when or now_utc()
     if when > now_utc() + timedelta(hours=6):
-        return None  # bogus future date
+        return None
 
     return {
         "short_name": short_name,

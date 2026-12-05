@@ -158,10 +158,10 @@ class TestConditionalGet:
         scraper = make_scraper(self._versioned(seen), clock=clock, cache_ttl=60.0)
 
         first = scraper.get("https://example.com/feed")
-        clock.now += 61                       # body stale, validator is not
+        clock.now += 61
         second = scraper.get("https://example.com/feed")
 
-        assert len(seen) == 2                 # it really did go back out
+        assert len(seen) == 2
         assert seen[1].get("if-none-match") == "\"v1\""
         assert second.text == first.text == "feed body"
         assert second.from_cache and second.ok
@@ -187,7 +187,7 @@ class TestConditionalGet:
         scraper = make_scraper(self._versioned([]), clock=clock, cache_ttl=60.0)
 
         scraper.get("https://example.com/feed")
-        for _ in range(3):                    # three unchanged polls in a row
+        for _ in range(3):
             clock.now += 61
             assert scraper.get("https://example.com/feed").text == "feed body"
 
@@ -198,10 +198,10 @@ class TestConditionalGet:
 
         scraper.get("https://example.com/feed")
         clock.now += 61
-        scraper.get("https://example.com/feed")     # 304, freshness pushed out
-        scraper.get("https://example.com/feed")     # inside the new window
+        scraper.get("https://example.com/feed")
+        scraper.get("https://example.com/feed")
 
-        assert len(seen) == 2                       # the third never left
+        assert len(seen) == 2
 
     def test_a_changed_feed_still_returns_the_new_body(self):
         bodies = iter(["old", "new"])
@@ -246,7 +246,6 @@ class TestConditionalGet:
         host = next(s for s in scraper.stats() if s["host"] == "example.com")
         assert host["failures"] == 0 and host["throttled"] == 0
         assert not host["circuit_open"]
-        # Nine clean 304s past _PROBE_AFTER: they count as headroom evidence.
         assert host["rate_per_sec"] > _DEFAULT_RATE[0]
 
 
@@ -285,7 +284,6 @@ class TestAdaptiveRate:
         before = state.rate
         for i in range(3):
             scraper.get(f"https://example.com/{i}")
-        # Three halvings would reach before/8, but the floor clamps it.
         assert state.rate <= before * 0.25
         assert state.rate >= 0.2
 
@@ -308,11 +306,9 @@ class TestAdaptiveRate:
         clock = FakeClock()
         scraper = make_scraper(ok, clock=clock)
         state = scraper._state("example.com")
-        state.rate = state.max_rate = 2.0      # 2 per second, pinned so the
-        for i in range(10):                    # probe can't confuse the pacing
+        state.rate = state.max_rate = 2.0
+        for i in range(10):
             scraper.get(f"https://example.com/{i}")
-        # One burst second is spendable up front (3 slots at 2/s: -1.0s, -0.5s,
-        # now), then every request waits out its own 0.5s slot.
         assert clock.slept == [0.5] * 7
         assert clock.now == 1003.5
 
@@ -329,8 +325,6 @@ class TestAdaptiveRate:
         state.rate = 1.0
         for i in range(5):
             scraper.get(f"https://example.com/{i}")
-        # Two go on the burst allowance, the rest queue a second apart. The old
-        # code gave [1.0, 1.0, 1.0] — three waiters landing on the same instant.
         assert clock.slept == [1.0, 2.0, 3.0]
 
     def test_a_404_storm_does_not_probe_the_rate_upward(self):
@@ -378,7 +372,7 @@ class TestRetries:
 
         result = make_scraper(handler, max_retries=2).get("https://example.com/a")
         assert result is None
-        assert len(attempts) == 3          # initial + 2 retries
+        assert len(attempts) == 3
 
     def test_transport_errors_are_retried(self):
         attempts = []
@@ -446,7 +440,7 @@ class TestCircuitBreaker:
             scraper.get(f"https://example.com/{i}")
 
         responses["fail"] = False
-        clock.now += 700          # past the maximum cooldown
+        clock.now += 700
         assert scraper.get("https://example.com/after").ok
 
     def test_one_dead_host_does_not_block_another(self):
@@ -524,8 +518,6 @@ class TestHeadersAndStats:
         assert stats["example.com"]["circuit_open"] is False
 
 
-# ── The impersonating transport (3.4) ────────────────────────────────────
-
 class FakeCurlResponse:
     """A curl_cffi response: `ok`, not httpx's `is_success`."""
 
@@ -568,7 +560,7 @@ def make_curl_scraper(handler, clock=None, **kwargs) -> Scraper:
         cache_ttl=kwargs.pop("cache_ttl", 300.0),
         **kwargs,
     )
-    scraper._client.close()                 # drop the real httpx client
+    scraper._client.close()
     scraper._client = FakeCurlClient(handler)
     scraper._errors = (FakeCurlError,)
     scraper._clock_obj = clock
@@ -640,8 +632,7 @@ class TestTransportSelection:
         from concurrent.futures import ThreadPoolExecutor
 
         client = _Impersonator("chrome", timeout=5.0)
-        # A barrier, not just three tasks: a pool will happily serve all three
-        # from one worker, and then the test passes whatever the code does.
+        # WORKAROUND: see ADR-0005
         gate = threading.Barrier(3, timeout=10)
 
         def grab(_):
@@ -652,7 +643,7 @@ class TestTransportSelection:
             sessions = list(pool.map(grab, range(3)))
 
         assert len(set(sessions)) == 3
-        assert id(client._session()) not in sessions      # and one for this thread
+        assert id(client._session()) not in sessions
         client.close()
 
     def test_close_releases_every_session(self):
@@ -711,7 +702,7 @@ class TestLimiterIsTransportAgnostic:
             return 503, ""
 
         assert transport(plan, max_retries=2).get("https://example.com/a") is None
-        assert len(attempts) == 3          # initial + 2 retries
+        assert len(attempts) == 3
 
     def test_a_transport_error_is_retried(self, transport):
         """The reason `except httpx.HTTPError` had to go: curl_cffi's error is

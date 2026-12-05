@@ -1,12 +1,4 @@
-/**
- * Minimal declarations for the custom Plotly build in `@/lib/plotly`.
- *
- * `@types/plotly.js` describes `plotly.js-dist`, not `plotly.js/lib/core` plus
- * registrations, and pulling it in would type a bundle this app deliberately
- * does not ship. Only the four calls actually made are declared; `data` and
- * `layout` stay `unknown[]`/`object` because every chart passes a different
- * trace shape and a hand-written union would be wrong within a week.
- */
+// WORKAROUND: see ADR-0023
 declare module 'plotly.js/lib/core' {
   interface PlotlyStatic {
     react(el: HTMLElement, data: unknown[], layout?: object, config?: object): Promise<void>;

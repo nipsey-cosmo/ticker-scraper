@@ -80,8 +80,6 @@ _CNBC_BARS_URL = ("https://ts-api.cnbc.com/harmony/app/bars/{symbol}/1D/"
                   "{start}/{end}/unadjusted/EST5EDT.json")
 _NASDAQ_URL = "https://api.nasdaq.com/api/quote/{symbol}/info"
 
-# Yahoo exchange suffix → CNBC country code, for the cases where CNBC will not
-# take the Yahoo symbol as-is.
 _CNBC_SUFFIX = {
     "L": "GB", "DE": "DE", "F": "DE", "PA": "FR", "AS": "NL", "BR": "BE",
     "MI": "IT", "MC": "ES", "SW": "CH", "ST": "SE", "CO": "DK", "OL": "NO",
@@ -106,8 +104,6 @@ def _to_float(value) -> float | None:
     except ValueError:
         return None
 
-
-# ── Sources ──────────────────────────────────────────────────────────────
 
 def from_yahoo(yahoo_symbol: str, range_: str = "1mo") -> dict | None:
     chart = yahoo.chart(yahoo_symbol, range_=range_, interval="1d")
@@ -260,9 +256,6 @@ def _cnbc_quote(symbol: str) -> dict | None:
     }
 
 
-# Always the same window, whatever range the refresh asked Yahoo for: the
-# fallback only runs once the stored series is days behind, and a month covers
-# any gap the grace window lets open plus the chart's own span.
 _HISTORY_DAYS = 31
 
 
@@ -278,15 +271,11 @@ def _cnbc_history(yahoo_symbol: str) -> list[dict]:
     The endpoint is unofficial and undocumented, so it can vanish without
     notice; `test_cnbc_history` in the live suite is the alarm.
     """
-    # ponytail: Yahoo stamps Sydney and Auckland daily bars one UTC day early,
-    # so CNBC's local-date bars would land a day off Yahoo's rows and duplicate
-    # or drop a session at the seam. Those venues get no fallback history.
-    # Upgrade path: fix Yahoo's stamping for them, then delete this skip.
+    # WORKAROUND: see ADR-0012
     if yahoo_symbol.upper().endswith((".AX", ".NZ")):
         return []
 
-    # Whole-day stamps, so every refresh on the same day asks for the same URL
-    # and the scraper's cache can answer a repeat.
+    # WORKAROUND: see ADR-0012
     today = now_utc().date()
     start = (today - timedelta(days=_HISTORY_DAYS)).strftime("%Y%m%d") + "000000"
     end = today.strftime("%Y%m%d") + "235959"
@@ -338,7 +327,6 @@ def parse_cnbc_bars(data, divisor: float) -> list[dict]:
             "open": major(bar.get("open")),
             "high": major(bar.get("high")),
             "low": major(bar.get("low")),
-            # A share count, so never divided into major units.
             "volume": None if volume is None else int(volume),
         })
     return bars
@@ -355,8 +343,6 @@ def get_quote(yahoo_symbol: str, range_: str = "1mo") -> dict | None:
             or from_nasdaq(yahoo_symbol)
             or from_cnbc(yahoo_symbol))
 
-
-# ── Refresh (writes to the DB) ───────────────────────────────────────────
 
 def ensure_resolved(stock: dict) -> str | None:
     """The Yahoo symbol for a stock, resolving and caching it on first use."""
@@ -425,11 +411,7 @@ def refresh_stock(short_name: str, range_: str = "5d") -> dict | None:
         return None
 
     if not quote.get("points"):
-        # First, because the backfill rescales by the splits *on record*. Yahoo
-        # can answer with a price and a split but no bars (a halted line); left
-        # to `_store`, that split would be recorded after the old-scale bars
-        # were built and its one rescale would run before they were written.
-        # `_store` repeating this is a no-op: `record_split` is the guard.
+        # WORKAROUND: see ADR-0012
         _store_corporate_actions(short_name, quote)
         quote["points"] = _history_backfill(short_name, yahoo_symbol)
 
@@ -437,13 +419,8 @@ def refresh_stock(short_name: str, range_: str = "5d") -> dict | None:
     return quote
 
 
-# A daily bar can legitimately be this old and still be current: Friday's close
-# is the newest thing that exists until Monday, and a public holiday stretches
-# that further.
 _HISTORY_GRACE_DAYS = 4
 
-# short_name → the UTC date the fallback was last asked for it. In memory only:
-# a restart costing one extra request per stale stock is not worth a table.
 _history_asked: dict[str, str] = {}
 
 
@@ -518,17 +495,10 @@ def _rescaled(bar: dict, ratio: float) -> dict:
 
 
 def _store(short_name: str, quote: dict) -> None:
-    # Before the points, and that ordering is the whole trick. Yahoo returns
-    # the requested window *already* split-adjusted, so incoming bars are on
-    # the new scale while rows stored before the split are still on the old
-    # one. Adjusting first moves only the stale rows; the fresh ones then land
-    # on top at the scale they arrived in. Insert first and the adjustment
-    # would divide the new bars through a second time.
+    # WORKAROUND: see ADR-0012
     _store_corporate_actions(short_name, quote)
 
     if quote.get("points"):
-        # Daily bars are stamped at midnight UTC so one trading day is one row
-        # regardless of which session time the exchange reports.
         db.prices.upsert_points(
             short_name,
             [{**bar, "ts": bar["ts"][:10] + "T00:00:00Z"} for bar in quote["points"]],
@@ -563,7 +533,7 @@ def _store_corporate_actions(short_name: str, quote: dict) -> None:
             continue
         if not db.prices.record_split(short_name, split["ex_date"],
                                       split["numerator"], split["denominator"]):
-            continue                                   # already applied
+            continue
         moved = db.prices.adjust_for_split(short_name, split["ex_date"], ratio)
         print(f"[prices] {short_name}: {split['numerator']:g}:"
               f"{split['denominator']:g} split on {split['ex_date']}, "
@@ -584,11 +554,6 @@ def _store_snapshot(short_name: str, price: float) -> None:
     db.prices.upsert_points(short_name, [(stamp, price)], interval="snap")
 
 
-# ── Intraday bars ────────────────────────────────────────────────────────
-
-# One trading day of 5m bars is ~78 rows. A day's range is all that is needed:
-# the fortnight of history builds up a day at a time from repeated calls, and
-# asking for more would re-download bars already stored on every tick.
 _INTRADAY_RANGE = "1d"
 
 
@@ -617,16 +582,13 @@ def in_session(chart: dict) -> list[dict]:
     if not session:
         return points
 
-    # "HH:MM:SS" out of an ISO stamp. Fixed width, so string order is clock
-    # order and no parsing is needed.
     start, end = session["start"][11:19], session["end"][11:19]
 
     def in_hours(stamp: str) -> bool:
         clock = stamp[11:19]
         if start <= end:
             return start <= clock <= end
-        # Sydney and Tokyo open before midnight UTC and close after it, so the
-        # window wraps rather than being empty.
+        # WORKAROUND: see ADR-0011
         return clock >= start or clock <= end
 
     return [bar for bar in points if in_hours(bar["ts"])]
@@ -669,8 +631,8 @@ def refresh_watchlist_intraday() -> dict:
     def one(short_name: str) -> int:
         try:
             return refresh_intraday(short_name)
-        except Exception as exc:                      # one bad symbol must not
-            print(f"[prices] intraday {short_name} errored: {exc}")   # stall the rest
+        except Exception as exc:
+            print(f"[prices] intraday {short_name} errored: {exc}")
             return 0
 
     workers = min(settings.SCRAPE_CONCURRENCY, len(watched))
@@ -745,8 +707,6 @@ def refresh_watchlist(range_: str = "5d", stale_only: bool = False) -> dict:
     """
     if stale_only:
         cutoff = to_iso(now_utc() - timedelta(minutes=2 * settings.QUOTE_REFRESH_MINUTES))
-        # price_updated_at is canonical ISO, so string order is time order.
-        # A stock never quoted has none and compares as "" — stale.
         watched = [row["short_name"] for row in db.watchlist.get_watchlist()
                    if (row.get("price_updated_at") or "") < cutoff]
     else:
@@ -757,14 +717,13 @@ def refresh_watchlist(range_: str = "5d", stale_only: bool = False) -> dict:
     def refresh_one(short_name: str) -> bool:
         try:
             ok = bool(refresh_stock(short_name, range_=range_))
-            # After the quote, so a classification lookup can never cost the
-            # price its refresh. Only ever does work once per stock.
+            # WORKAROUND: see ADR-0012
             stock = db.stocks.get_stock(short_name)
             if stock:
                 ensure_classified(stock)
             return ok
-        except Exception as exc:                      # one bad symbol must not
-            print(f"[prices] {short_name} errored: {exc}")   # stall the rest
+        except Exception as exc:
+            print(f"[prices] {short_name} errored: {exc}")
             return False
 
     workers = min(settings.SCRAPE_CONCURRENCY, len(watched))

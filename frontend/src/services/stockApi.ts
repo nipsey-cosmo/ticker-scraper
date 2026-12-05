@@ -12,7 +12,6 @@ export const searchStocks = (query: string, signal?: AbortSignal): Promise<Stock
   apiFetch<StockListResponse>('/stocks/search', { params: { q: query }, signal })
     .then((data) => data.results);
 
-/** Sectors that actually hold a followed stock — the filter menu. */
 export const getSectors = (): Promise<Sector[]> =>
   apiFetch<SectorListResponse>('/stocks/sectors').then((data) => data.results);
 

@@ -12,7 +12,7 @@ us.
 ## Decision
 
 - **DB_DSN** assumes a local Postgres with trust auth, which is what
-  `scoop install postgresql` gives you; docker-compose overrides it.
+  `scoop install postgresql` gives you; the Docker image overrides it.
 - **DB_POOL_SIZE** (10) is enough for the API's request handlers plus the
   scraper's worker threads.
 - **DEEPSEEK_MODEL is env-overridable** because DeepSeek retires aliases

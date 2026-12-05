@@ -44,9 +44,6 @@ DIGEST_PROMPT = (
 )
 
 
-# Tripped by the first 401/403. Process-local on purpose: a restart is how you
-# retry a key you have just fixed, and persisting it would mean a bad key that
-# has since been corrected stays disabled with no obvious way back.
 _key_rejected = False
 
 
@@ -85,32 +82,15 @@ def _get_client():
             _client = OpenAI(
                 api_key=settings.DEEPSEEK_KEY,
                 base_url=settings.DEEPSEEK_BASE_URL,
-                # A reasoning model is slow in wall-clock, not just in tokens:
-                # a 60-article event prompt spends ~7,000 reasoning tokens and
-                # takes ~57 seconds. The old 45s ceiling silently killed those
-                # calls, so whole refreshes came back unjudged with nothing but
-                # a timeout in the log. Every caller is a background job, so a
-                # generous ceiling costs latency we are not waiting on.
+                # WORKAROUND: see ADR-0018
                 timeout=180.0,
             )
     return _client
 
 
-# deepseek-v4-flash thinks before it answers, and `max_tokens` caps the
-# reasoning and the answer *together*. How long it thinks varies run to run —
-# the same trivial prompt spent 32 reasoning tokens on one call and blew a
-# 320-token cap on the next, coming back with finish_reason='length' and empty
-# content. A real 80-article event prompt spent 6,716. So a caller's max_tokens
-# is treated as its *content* budget and the thinking gets headroom on top.
-#
-# Sized well above the worst case observed, because this is a ceiling and not a
-# reservation: tokens that are not generated are not billed, so headroom costs
-# nothing while a cap that is too tight costs the whole reply.
+# WORKAROUND: see ADR-0018
 _REASONING_HEADROOM = 16000
 
-# 401 expired/revoked/typo'd, 403 valid but not entitled. Both mean no amount
-# of retrying helps. 429 and 5xx are explicitly *not* here — those are worth
-# trying again on the next refresh.
 _AUTH_FAILURES = frozenset({401, 403})
 
 
@@ -135,9 +115,7 @@ def _complete(system: str, user: str, max_tokens: int,
             **extra,
         )
     except Exception as exc:
-        # Read off the exception rather than catching openai's classes: the SDK
-        # renames them between majors, and every HTTP error it raises carries
-        # the status. A missing attribute just means "not an auth error".
+        # WORKAROUND: see ADR-0018
         if getattr(exc, "status_code", None) in _AUTH_FAILURES:
             _key_rejected = True
             print(f"[ai] key rejected ({exc}); disabling AI until restart")
@@ -148,8 +126,6 @@ def _complete(system: str, user: str, max_tokens: int,
     choice = (response.choices or [None])[0]
     text = (choice.message.content or "").strip() if choice else ""
     if not text:
-        # Worth saying out loud: an empty reply reads to every caller as "the
-        # AI is down", and the usual cause is the token budget, not the API.
         reason = getattr(choice, "finish_reason", "?") if choice else "no choices"
         print(f"[ai] empty response (finish_reason={reason})")
         return None
@@ -161,8 +137,6 @@ def _complete(system: str, user: str, max_tokens: int,
         "tokens_out": getattr(usage, "completion_tokens", 0) or 0,
     }
 
-
-# ── Single article ───────────────────────────────────────────────────────
 
 def summarise_article(news_id: UUID) -> dict | None:
     """Summarise one article, caching the result on its row."""
@@ -192,8 +166,6 @@ def summarise_article(news_id: UUID) -> dict | None:
     db.news.update_news(news_id, ai_summary=result["text"])
     return {"id": news_id, "ai_summary": result["text"], "cached": False}
 
-
-# ── Whole-stock digest ───────────────────────────────────────────────────
 
 def summarise_stock(short_name: str, days: int = 7, max_age_hours: int = 24) -> dict | None:
     """Digest of a stock's recent coverage, cached for a day.
@@ -253,6 +225,5 @@ def _still_fresh(cached: dict, short_name: str, max_age_hours: int) -> bool:
     if (now_utc() - created).total_seconds() > max_age_hours * 3600:
         return False
 
-    # Any article newer than the summary makes it stale.
     newer = db.news.get_news([short_name], since=cached["created_at"], limit=1)
     return not newer

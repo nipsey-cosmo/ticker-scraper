@@ -2,7 +2,7 @@
 
 - Status: accepted
 - Date: 2026-12-05
-- Code: `backend/settings.py` (`SCRAPE_IMPERSONATE`, `SEC_CONTACT`, `sec_enabled`)
+- Code: `backend/settings.py` (`SCRAPE_IMPERSONATE`, `SEC_CONTACT`, `sec_enabled`), `backend/services/http_client.py` (`_FINGERPRINTS`, `_on_throttle`, `_Impersonator`), `backend/tests/test_http_client.py` (`TestTransportSelection.test_sessions_are_per_thread`)
 
 ## Context
 
@@ -28,7 +28,35 @@ address returns 200. <https://www.sec.gov/os/accessing-edgar-data>
   regulator that asked to know who we are, without telling it, is not worth
   one extra source.
 
+### Browser header sets (`backend/services/http_client.py` `_FINGERPRINTS`)
+
+Without impersonation the scraper still sends browser headers, drawn from
+`_FINGERPRINTS`: real, current header sets (currently Chrome 140 on Windows
+and Chrome 139 on macOS, each with matching `sec-ch-ua`,
+`sec-ch-ua-platform` and `Accept-Language`). A mismatched trio (Chrome UA +
+Firefox Accept + no `sec-ch-ua`) is a stronger bot signal than an old UA, so
+each set is kept internally consistent.
+
+When a host throttles us, `_on_throttle` rotates to another fingerprint: a
+host that dislikes us may dislike this fingerprint, so try another.
+
+### One curl_cffi session per thread (`_Impersonator`)
+
+`Scraper` is shared across the price and news thread pools, and a libcurl
+handle is not safe to drive from two threads at once, so `_Impersonator`
+keeps its session in a `threading.local`.
+`test_sessions_are_per_thread` holds three workers on a barrier, not just
+three tasks: a pool will happily serve all three from one worker, and then the
+test passes whatever the code does.
+
 ## Consequences
 
 Never send EDGAR requests without the contact address, and never put a
 placeholder or a URL in its place.
+
+- Editing one header in a `_FINGERPRINTS` entry (bumping the UA version
+  alone, or dropping `sec-ch-ua`) makes the set inconsistent and more
+  detectable, not less. Update the whole set together from a real browser.
+- Sharing one curl_cffi session across threads breaks under the price and
+  news pools. Removing the barrier from `test_sessions_are_per_thread` makes
+  the test pass even when sessions are shared.

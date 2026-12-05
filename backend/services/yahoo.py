@@ -20,8 +20,6 @@ from normalize import to_iso
 
 from .http_client import Fetched, scraper
 
-# Two hostnames serve identical data. When one starts throttling, the other is
-# usually still happy — a free extra token bucket.
 _CHART_HOSTS = [
     "https://query1.finance.yahoo.com",
     "https://query2.finance.yahoo.com",
@@ -32,12 +30,10 @@ _SEARCH_HOSTS = [
     "https://query1.finance.yahoo.com",
 ]
 
-# Quotes come back in the exchange's minor unit for a few venues; divide to get
-# major units so the number next to a "£" is actually pounds.
 _MINOR_UNIT_DIVISORS = {
-    "GBP": 1.0, "GBp": 100.0, "GBX": 100.0,   # LSE quotes in pence
-    "ZAC": 100.0, "ZAR": 1.0,                  # Johannesburg in cents
-    "ILA": 100.0, "ILS": 1.0,                  # Tel Aviv in agorot
+    "GBP": 1.0, "GBp": 100.0, "GBX": 100.0,
+    "ZAC": 100.0, "ZAR": 1.0,
+    "ILA": 100.0, "ILS": 1.0,
 }
 
 
@@ -47,7 +43,6 @@ def normalise_currency(currency: str | None) -> tuple[str, float]:
         return "", 1.0
     divisor = _MINOR_UNIT_DIVISORS.get(currency)
     if divisor is None:
-        # Unknown code: pass through untouched rather than guess.
         return currency.upper(), 1.0
     major = {"GBp": "GBP", "GBX": "GBP", "ZAC": "ZAR", "ILA": "ILS"}.get(currency, currency)
     return major.upper(), divisor
@@ -73,18 +68,12 @@ def _try_hosts(hosts: list[str], path: str, params: dict, cache: bool = True) ->
     return None
 
 
-# Intervals fine enough that a cached response would be served as live.
+# WORKAROUND: see ADR-0007
 _INTRADAY = frozenset({"1m", "2m", "5m", "15m"})
 
-# Yahoo symbol -> minor-unit divisor, as last seen on a chart call. The price
-# stream carries no currency for equities, so this is the only place it can
-# learn that SHEL.L is quoted in pence; a symbol with no entry yet has simply
-# not been charted since start-up. Written by the job threads and read by the
-# stream thread — single key assignments, which the GIL keeps whole.
+# WORKAROUND: see ADR-0013
 minor_units: dict[str, float] = {}
 
-
-# ── Chart: quote + history in one request ────────────────────────────────
 
 def chart(symbol: str, range_: str = "1mo", interval: str = "1d") -> dict | None:
     """Parsed chart payload, or None.
@@ -131,10 +120,7 @@ def parse_chart(data: dict) -> dict | None:
     opens, highs, lows = bars.get("open"), bars.get("high"), bars.get("low")
     volumes = bars.get("volume")
 
-    # A bar with no close is a market holiday and is skipped entirely. The
-    # other four are independent: Yahoo will happily hand back a real close
-    # with a null high, so each is read separately and stored as nullable
-    # rather than defaulted to zero, which would render as a real trade.
+    # WORKAROUND: see ADR-0012
     points: list[dict] = []
     for index, (ts, close) in enumerate(zip(stamps, closes)):
         if close is None or ts is None:
@@ -145,9 +131,7 @@ def parse_chart(data: dict) -> dict | None:
             "open": _major(_at(opens, index), divisor),
             "high": _major(_at(highs, index), divisor),
             "low": _major(_at(lows, index), divisor),
-            # Volume is a share count, not money. Dividing it by the
-            # minor-unit divisor would report a hundredth of the real
-            # turnover on every LSE line.
+            # WORKAROUND: see ADR-0014
             "volume": _shares(_at(volumes, index)),
         })
 
@@ -158,8 +142,7 @@ def parse_chart(data: dict) -> dict | None:
         return None
     price = price / divisor
 
-    # previousClose is the reliable field; chartPreviousClose is the close
-    # before the window; the prior bar is the last resort.
+    # WORKAROUND: see ADR-0012
     previous = meta.get("previousClose")
     if previous is None and len(points) >= 2:
         previous = points[-2]["close"] * divisor
@@ -192,8 +175,7 @@ def parse_chart(data: dict) -> dict | None:
     }
 
 
-# Spark answers twenty symbols per request; a twenty-first fails the whole
-# request with a 400 rather than truncating.
+# WORKAROUND: see ADR-0012
 _SPARK_CHUNK = 20
 
 
@@ -220,7 +202,7 @@ def spark(symbols: list[str]) -> dict[str, dict]:
             cache=False,
         )
         if not data:
-            continue                                   # costs only this chunk
+            continue
         for entry in (data.get("spark") or {}).get("result") or []:
             try:
                 symbol, nodes = entry["symbol"], entry["response"]
@@ -231,9 +213,6 @@ def spark(symbols: list[str]) -> dict[str, dict]:
             parsed = parse_chart({"chart": {"result": nodes}})
             if parsed:
                 out[symbol] = parsed
-                # Same as chart(): the stream learns a new follow's divisor
-                # from whichever call names the symbol first, and spark names
-                # it within a minute where the chart pass can take an hour.
                 minor_units[symbol] = parsed["divisor"]
     return out
 
@@ -272,9 +251,7 @@ def _corporate_actions(node: dict, divisor: float) -> tuple[list[dict], list[dic
         amount, stamp = entry.get("amount"), entry.get("date")
         if amount is None or stamp is None:
             continue
-        # A dividend is money, quoted in the same minor unit as the price, so
-        # an LSE payout arrives in pence and has to come down with everything
-        # else. Volume is the only field here that must *not* be scaled.
+        # WORKAROUND: see ADR-0014
         dividends.append({"ex_date": _iso_from_epoch(stamp)[:10],
                           "amount": round(amount / divisor, 6)})
 
@@ -323,10 +300,6 @@ def _iso_from_epoch(seconds: int) -> str:
     return to_iso(datetime.fromtimestamp(seconds, timezone.utc))
 
 
-# ── Price stream: one protobuf tick ──────────────────────────────────────
-
-# Stream field numbers that are read; every other field is skipped by its wire
-# type, so a field Yahoo adds tomorrow costs nothing.
 _ID, _PRICE, _TIME, _MARKET_HOURS, _CHANGE_PERCENT, _CHANGE = 1, 2, 3, 7, 8, 12
 
 
@@ -359,9 +332,9 @@ def parse_pricing(message_b64: str) -> dict | None:
                     size = 8 if wire == 1 else 4
                 value, pos = data[pos:pos + size], pos + size
                 if pos > len(data):
-                    return None                    # cut off mid-value
+                    return None
             else:
-                return None                        # groups: not in this schema
+                return None
             fields[key >> 3] = value
 
         symbol = fields[_ID].decode()
@@ -398,8 +371,6 @@ def _zigzag(n: int) -> int:
 def _float32(raw: bytes) -> float:
     return float(f"{struct.unpack('<f', raw)[0]:.7g}")
 
-
-# ── Search: symbol resolution + a news side-channel ──────────────────────
 
 def search(query: str, quotes: int = 10, news: int = 0) -> dict:
     """Yahoo's autocomplete. Doubles as a news source with real thumbnails."""

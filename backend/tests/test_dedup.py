@@ -38,8 +38,8 @@ class TestRelevance:
         )
 
     @pytest.mark.parametrize("text", [
-        "Apples are cheaper this autumn",          # 'apples' must not match AAPL
-        "A new application framework launched",     # 'application' must not match APP
+        "Apples are cheaper this autumn",
+        "A new application framework launched",
     ])
     def test_substring_matches_are_rejected(self, text):
         assert not dedup.is_relevant(text, "AAPL", "Apple")
@@ -92,7 +92,6 @@ class TestChurn:
     it, so if these leak the feed fills with them on a quiet day."""
 
     @pytest.mark.parametrize("title", [
-        # Advice questions
         "Should You Buy Nvidia Stock Before August?",
         "Is It Too Late to Buy Apple Stock?",
         "Is Nvidia a Buy Right Now?",
@@ -100,8 +99,6 @@ class TestChurn:
         "Where Will Nvidia Stock Be in 5 Years?",
         "Can Rocket Lab Make You a Fortune?",
         "Nvidia Stock: Buy, Sell, or Hold?",
-        # Advice questions, as the live feed actually writes them: the question
-        # trails the headline, and the subject is padded out to a full name.
         "NVIDIA (NASDAQ:NVDA) Stock Price Up 2.9% - Should You Buy?",
         "Is NVIDIA Corp. Stock a Buy Now?",
         "Is NVIDIA Corp (NVDA) a Bargain After 3.5% Drop?",
@@ -109,21 +106,18 @@ class TestChurn:
         "Is NVIDIA Corp (NVDA) Stanley Druckenmiller's Best AI Stock Pick?",
         "Nvidia vs. AMD vs. Intel: Which Stock Is the Better Buy?",
         "NVIDIA vs. Sandisk: Which AI Stock Could Deliver Bigger Returns?",
-        # Listicles
         "3 Reasons to Buy Apple Stock Like There's No Tomorrow",
         "5 Magnificent Stocks to Hold Forever",
         "Top 10 Growth Stocks for the Rest of 2026",
         "Best Growth Stocks to Buy for July 31st",
         "ASML and 21 More Stocks to Consider Buying Out of the AI Wreckage",
         "ASML, Lam Research, and a Ton of Other Stocks to Buy Right Now",
-        # Fool-style hype
         "If You'd Invested $10,000 in Apple in 2015, Here's What You'd Have",
         "If You Invested $1,000 in Nvidia a Decade Ago",
         "This Stock Could Set You Up for Life",
         "Apple Stock Is a No-Brainer Buy Today",
         "Prediction: Nvidia Will Be Worth $10 Trillion",
         "Here's Why I Just Bought More Apple Stock",
-        # Zacks / aggregator boilerplate
         "Apple (AAPL) Moves -0.55%: What You Should Know",
         "Nvidia (NVDA) Stock Sinks: What You Need to Know",
         "NVIDIA Corp Stock (NVDA) Closed Up by 3.46% on Jul 31: What Investors Need To Know",
@@ -137,17 +131,13 @@ class TestChurn:
         assert dedup.is_churn(title)
 
     @pytest.mark.parametrize("title", [
-        # Analyst actions move prices and the sentiment lexicon scores them.
         "Morgan Stanley raises Rocket Lab price target to $75 from $60",
         "Apple downgraded to Neutral at Goldman Sachs",
-        # Earnings and press releases.
         "Nvidia beats Q3 estimates as data centre revenue tops forecasts",
         "Apple Inc. announces Q3 results and declares dividend",
-        # Real events, including event-reporting "why" headlines.
         "Apple recalls 200,000 chargers over overheating risk",
         "Why Nvidia fell 5% today after the CES keynote",
         "Rocket Lab wins $266M Space Force launch contract",
-        # Live headlines the broader patterns must not swallow.
         "Naver shares surge as Nvidia invests $1B in AI data centre",
         "Michael Burry Sends Fresh Warning on Nvidia and Micron Stocks",
         "Micron, Sandisk and other chip stocks get major boosts after Microsoft's earnings",
@@ -325,8 +315,6 @@ class TestPrepareAgainstStorage:
         assert result.enrichments == {}
 
 
-# ── The semantic third pass (3.2) ────────────────────────────────────────
-
 class TestSemanticDedup:
     """`token_set_ratio` cannot match "Nvidia beats on Q3 revenue" to
     "Chipmaker tops estimates, shares jump 6%" — same story, near-zero token
@@ -339,13 +327,11 @@ class TestSemanticDedup:
     config swap, not behaviour.
     """
 
-    # Hand-placed unit vectors. Two axes is enough: "same story" is a small
-    # angle, "different story about the same company" is a wide one.
     VECTORS = {
         "earnings-beat": [1.0, 0.0],
-        "earnings-beat-rewrite": [0.985, 0.174],      # 10° — cos 0.985
-        "unrelated": [0.0, 1.0],                      # 90° — cos 0.0
-        "same-topic-different-story": [0.766, 0.643],  # 40° — cos 0.766
+        "earnings-beat-rewrite": [0.985, 0.174],
+        "unrelated": [0.0, 1.0],
+        "same-topic-different-story": [0.766, 0.643],
     }
 
     @staticmethod
@@ -382,7 +368,6 @@ class TestSemanticDedup:
 
         assert len(result.rows) == 1
         assert result.dropped.get("semantic_duplicate") == 1
-        # The better source won, as it does in every other pass.
         assert result.rows[0]["source_domain"] == "reuters.com"
 
     def test_two_different_stories_about_one_stock_are_both_kept(self, monkeypatch):
@@ -493,8 +478,6 @@ class TestSemanticDedup:
 
         monkeypatch.setattr(dedup_module.embeddings, "embed", counting)
 
-        # Three copies of one story plus one churn headline. Only the surviving
-        # winner should ever reach the embedder.
         same = "Nvidia beats on Q3 revenue as data centre sales climb"
         dedup.prepare([
             article(title=same, url="https://reuters.com/a"),
@@ -526,7 +509,7 @@ class TestEmbeddingsModule:
         assert embeddings.embed(["a"]) is None
         first = capsys.readouterr().out
         assert embeddings.embed(["b"]) is None
-        assert capsys.readouterr().out == ""      # latched, said nothing twice
+        assert capsys.readouterr().out == ""
         assert "unavailable" in first
         embeddings.reset()
 
@@ -545,8 +528,6 @@ def _key(text: str, mapping: dict) -> str:
             return known
     return text
 
-
-# ── Cross-stock story linking (3.3) ──────────────────────────────────────
 
 class TestStoryLinking:
     """Dedup is scoped to one stock by design, so a supplier story affecting

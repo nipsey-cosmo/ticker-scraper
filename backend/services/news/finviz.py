@@ -23,7 +23,7 @@ SOURCE_TYPE = "FINVIZ"
 _URL = "https://finviz.com/quote.ashx"
 _BASE = "https://finviz.com"
 
-# Finviz timestamps are US market time, with no zone marker on the page.
+# WORKAROUND: see ADR-0008
 _MARKET_TZ = ZoneInfo("America/New_York")
 
 _DATE_TIME = re.compile(r"^([A-Za-z]{3}-\d{2}-\d{2}|Today|Yesterday)\s+(\d{1,2}:\d{2}(?:AM|PM))$", re.I)
@@ -46,7 +46,7 @@ def parse(html: str) -> list[dict]:
         return []
 
     articles = []
-    current_date = None      # rows after the first of a day carry time only
+    current_date = None
 
     for tr in table.find_all("tr"):
         cells = tr.find_all("td")
@@ -68,8 +68,6 @@ def parse(html: str) -> list[dict]:
 
         publisher = _publisher(tr)
         domain = domain_of(url)
-        # A finviz.com-hosted item is Finviz's own copy; prefer the publisher
-        # name we can read off the row.
         if domain == "finviz.com":
             domain = domain_for(publisher) or domain
 

@@ -19,13 +19,6 @@ import db
 import settings
 from db.connection import executemany
 
-# Same order as the schema; children have no FKs, so order only affects output.
-#
-# `id` is deliberately absent everywhere. The old ids were 32-bit integers and
-# the new ones are UUIDv7, so there is nothing to carry over — every row gets a
-# fresh id from the column default. Nothing outside the database holds a news
-# id (the frontend only keeps them for the lifetime of a page), so renumbering
-# costs nothing.
 TABLES = {
     "stocks": (
         "created_at short_name name currency_code type sector industry "

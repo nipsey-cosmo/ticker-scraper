@@ -72,8 +72,6 @@ def parse(xml: str) -> list[dict]:
         url = unwrap(link)
         publisher = (entry.get("news_source") or "").strip()
         domain = domain_of(url)
-        # An unwrapped link already carries the true domain; fall back to the
-        # publisher name only when unwrapping failed.
         if not domain or domain.endswith("bing.com"):
             domain = domain_for(publisher)
 

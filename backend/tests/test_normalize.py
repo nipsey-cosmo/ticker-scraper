@@ -28,7 +28,7 @@ class TestParseDatetime:
         "Wed, 29 Jul 2026 13:30:00 +0000",
         "Wed, 29 Jul 2026 13:30:00 GMT",
         1785331800,
-        1785331800000,          # milliseconds
+        1785331800000,
     ])
     def test_formats_all_land_on_the_same_instant(self, raw):
         assert to_iso(parse_datetime(raw)) == "2026-07-29T13:30:00Z"
@@ -58,7 +58,7 @@ class TestParseDatetime:
     def test_rfc822_string_would_not_have_sorted(self):
         """Guards the bug this replaced: raw feed dates sort alphabetically."""
         raw = ["Wed, 28 Jan 2026 22:07:57 +0000", "Wed, 25 Feb 2026 22:06:51 +0000"]
-        assert sorted(raw) != raw  # 'Feb' < 'Jan' alphabetically — meaningless
+        assert sorted(raw) != raw
         iso = [to_iso(parse_datetime(r)) for r in raw]
         assert sorted(iso) == iso
 
@@ -164,7 +164,6 @@ class TestMarketHours:
         return datetime.fromisoformat(iso).replace(tzinfo=UTC)
 
     def test_weekends_are_closed(self):
-        # 2026-08-01 is a Saturday, 2026-08-02 a Sunday.
         assert not normalize.markets_open(self._at("2026-08-01T15:00:00"))
         assert not normalize.markets_open(self._at("2026-08-02T15:00:00"))
 

@@ -40,8 +40,6 @@ def _reply(payload, tokens_in: int = 100, tokens_out: int = 50) -> dict:
     return {"text": text, "tokens_in": tokens_in, "tokens_out": tokens_out}
 
 
-# Distinct stories, not variations: near-identical titles would be collapsed by
-# clustering before they ever reached the event layer.
 _HEADLINES = [
     "Apple beats Q3 estimates as iPhone revenue tops forecasts",
     "Apple recalls 200,000 chargers over an overheating risk",
@@ -78,8 +76,6 @@ class _Stub:
         self.calls = 0
         self.prompts: list[str] = []
         self.reply: dict | None = None
-        # Set instead of `reply` to vary the answer per call, e.g. to fail the
-        # first page and succeed on the second.
         self.reply_for_call = None
 
     def __call__(self, system, user, max_tokens, json_mode=False):
@@ -94,7 +90,6 @@ class _Stub:
 def stub(monkeypatch):
     stub = _Stub()
     monkeypatch.setattr(ai_service, "_complete", stub)
-    # key_usable, not available: the summaries toggle must not reach detection.
     monkeypatch.setattr(ai_service, "key_usable", lambda: True)
     return stub
 
@@ -117,7 +112,6 @@ class TestDetect:
         assert len(stored) == 1
         assert stored[0]["headline"] == "Apple recalls 200,000 chargers"
         assert stored[0]["impact"] == "high"
-        # Numbers are 1-based indexes into the batch, in the order passed in.
         assert stored[0]["news_ids"] == [ids[0], ids[2]]
         assert stored[0]["tokens_total"] == 150
 
@@ -189,11 +183,11 @@ class TestDetectCannotBreakARefresh:
         '{"events": "nope"}',
         '{"nothing": []}',
         '["events"]',
-        '{"events": [{"headline": "x"}]}',                      # missing fields
+        '{"events": [{"headline": "x"}]}',
         '{"events": [{"headline": "x", "why_it_matters": "y", '
-        '"impact": "catastrophic", "article_numbers": [1]}]}',  # unknown tier
+        '"impact": "catastrophic", "article_numbers": [1]}]}',
         '{"events": [{"headline": "x", "why_it_matters": "y", '
-        '"impact": "high", "article_numbers": [99]}]}',         # out of range
+        '"impact": "high", "article_numbers": [99]}]}',
         '{"events": [{"headline": "x", "why_it_matters": "y", '
         '"impact": "high", "article_numbers": []}]}',
         '{"events": [{"headline": "x", "why_it_matters": "y", '
@@ -282,7 +276,6 @@ class TestCallBudget:
         events.detect("AAPL", ids)
 
         impacts = [db.news.get_news_by_id(i)["impact"] for i in ids]
-        # Page one timed out and stays unjudged; page two still got its tier.
         assert impacts[:events._BATCH_SIZE] == [None] * events._BATCH_SIZE
         assert impacts[events._BATCH_SIZE:] == ["low"] * 10
 
@@ -324,7 +317,7 @@ class TestEventsApi:
 
     def test_defaults_to_the_watchlist(self, client):
         self._store(client, "AAPL", "Apple recalls chargers")
-        self._store(client, "MSFT", "Microsoft buys a datacentre")   # not watched
+        self._store(client, "MSFT", "Microsoft buys a datacentre")
 
         results = client.get("/events").json()["results"]
         assert [e["short_name"] for e in results] == ["AAPL"]
@@ -337,7 +330,7 @@ class TestEventsApi:
         assert [e["headline"] for e in results] == ["Rocket Lab wins a contract"]
 
     def test_filters_by_days(self, client):
-        self._store(client, "AAPL", "Apple recalls chargers")           # today
+        self._store(client, "AAPL", "Apple recalls chargers")
         old = self._store(client, "AAPL", "Apple opened a Bengaluru site")
         with db.get_connection() as conn:
             conn.execute(
@@ -362,7 +355,6 @@ class TestEventsApi:
         first = [e["id"] for e in client.get("/events").json()["results"]]
         second = [e["id"] for e in client.get("/events").json()["results"]]
         assert first == second
-        # UUIDv7 sorts chronologically, so DESC puts the last-written first.
         assert first == sorted(first, reverse=True)
 
     def test_empty_is_a_real_answer(self, client):
@@ -388,7 +380,6 @@ class TestImpactOnNews:
         ids = _articles(count=3)
         db.news.update_news(ids[0], impact="high")
         db.news.update_news(ids[1], impact="low")
-        # ids[2] left unjudged
 
         everything = client.get("/news", params={"symbols": "AAPL"}).json()["results"]
         assert sorted(a["impact"] or "none" for a in everything) == ["high", "low", "none"]

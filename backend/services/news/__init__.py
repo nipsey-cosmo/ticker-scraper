@@ -49,10 +49,6 @@ from . import (bing_news, extract, finviz, google_news, images, nasdaq_news,
 __all__ = ["collect", "refresh", "backfill", "refresh_watchlist", "images",
            "FAST_SOURCES"]
 
-# The two-minute lane: the two sources that carry the announcement itself
-# rather than somebody's write-up of it. Both are minutes ahead of the rest,
-# and both are cheap — a filing check is one JSON body, and the wires are one
-# shared pull for the whole watchlist.
 FAST_SOURCES = frozenset({sec_edgar.SOURCE_TYPE, wires.SOURCE_TYPE})
 
 
@@ -70,7 +66,6 @@ def collect(short_name: str, company_name: str, yahoo_symbol: str | None,
     tasks: list[tuple[str, object]] = []
     skipped: set[str] = set()
 
-    # Google News: the only source that can reach back more than a few days.
     if days > 3:
         tasks.append((google_news.SOURCE_TYPE,
                       lambda: google_news.fetch_backfill(short_name, company_name, days=days)))
@@ -83,35 +78,24 @@ def collect(short_name: str, company_name: str, yahoo_symbol: str | None,
     tasks.append((bing_news.SOURCE_TYPE,
                   lambda: bing_news.fetch(short_name, company_name, days=days)))
 
-    # Not per-ticker and not US-only: one pull of the firehose serves every
-    # stock, and the wires carry European issuers the US sources never see.
     tasks.append((wires.SOURCE_TYPE,
                   lambda: wires.for_stock(short_name, company_name,
                                           _alias_tuple(yahoo_symbol))))
 
-    # The publisher sitemaps: also one shared pull, also asked for every
-    # stock. Only the ticker-tag half of the match is US-only — a tagged `BA`
-    # is Boeing, so BAE's `BA.L` is matched on its name and nothing else.
+    # WORKAROUND: see ADR-0008
     tasks.append((sitemaps.SOURCE_TYPE,
                   lambda: sitemaps.for_stock(
                       company_name, us_ticker if symbols.is_us_listing(exchange) else None)))
 
-    # Finviz, Nasdaq and EDGAR only carry US listings.
     if symbols.is_us_listing(exchange):
         tasks.append((finviz.SOURCE_TYPE, lambda: finviz.fetch(us_ticker)))
         tasks.append((nasdaq_news.SOURCE_TYPE, lambda: nasdaq_news.fetch(us_ticker)))
-        # EDGAR declines itself when no contact address is configured. Left to
-        # run it would report as a source that answered with nothing, which is
-        # the exact signal a dead scraper gives — so the skip is named here
-        # instead.
+        # WORKAROUND: see ADR-0008
         if settings.sec_enabled():
             tasks.append((sec_edgar.SOURCE_TYPE,
                           lambda: sec_edgar.fetch(us_ticker, company_name,
                                                   short_name=short_name)))
-            # Deliberately not in FAST_SOURCES. A filing naming somebody else's
-            # supplier is not a minutes-matter event, and the full-text index
-            # is a heavier query than a submissions lookup, so it rides the
-            # hourly lane only.
+            # WORKAROUND: see ADR-0008
             tasks.append((sec_edgar.FULLTEXT_TYPE,
                           lambda: sec_edgar.full_text(us_ticker, company_name,
                                                       days=days)))
@@ -119,9 +103,7 @@ def collect(short_name: str, company_name: str, yahoo_symbol: str | None,
             skipped.update({sec_edgar.SOURCE_TYPE, sec_edgar.FULLTEXT_TYPE})
         skipped.add(rns.SOURCE_TYPE)
     else:
-        # RNS is EDGAR's opposite number, so it is gated the same way and on
-        # the same test — inverted. A New York listing files with the SEC, not
-        # the LSE, and asking for its RNS announcements is asking for nothing.
+        # WORKAROUND: see ADR-0008
         tasks.append((rns.SOURCE_TYPE,
                       lambda: rns.for_stock(short_name, company_name,
                                             _alias_tuple(yahoo_symbol))))
@@ -133,9 +115,7 @@ def collect(short_name: str, company_name: str, yahoo_symbol: str | None,
         skipped &= only
 
     articles: list[dict] = []
-    # Counted here rather than after the merge in refresh(): once the lists are
-    # concatenated there is no telling which source produced what, and a source
-    # returning nothing leaves no trace at all in the merged result.
+    # WORKAROUND: see ADR-0008
     found: dict[str, int] = {}
 
     if not tasks:
@@ -160,7 +140,7 @@ def collect(short_name: str, company_name: str, yahoo_symbol: str | None,
 def _record(found: dict[str, int], skipped: set[str]) -> None:
     try:
         db.sources.record(found, skipped)
-    except Exception as exc:                 # telemetry must never fail a scrape
+    except Exception as exc:
         print(f"[news] could not record source yield: {type(exc).__name__}: {exc}")
 
 
@@ -190,8 +170,6 @@ def refresh(short_name: str, days: int = 2, score: bool = True,
         days=days, only=only,
     )
     if not raw:
-        # The fast lane finds nothing on most ticks for most stocks. Saying so
-        # every two minutes per stock buries the hourly lane's output.
         if only is None:
             print(f"[news] no source returned anything for {short_name}")
         return {"short_name": short_name, "found": 0, "inserted": 0, "dropped": {}}
@@ -208,9 +186,7 @@ def refresh(short_name: str, days: int = 2, score: bool = True,
     for news_id, fields in prepared.enrichments.items():
         db.news.update_news(news_id, **fields)
 
-    # Before scoring and before the event pass, so both read the article
-    # instead of its headline. Best-effort, like images: a failed extraction
-    # leaves the row exactly as stored.
+    # WORKAROUND: see ADR-0008
     if inserted_ids:
         try:
             extract.fill_bodies(inserted_ids)
@@ -220,8 +196,6 @@ def refresh(short_name: str, days: int = 2, score: bool = True,
     if score and inserted_ids:
         sentiment_service.score_news_ids(inserted_ids)
 
-    # Same containment as a source failing in collect(): a dead LLM degrades
-    # the refresh to "articles stored, nothing judged", it does not fail it.
     if detect_events and inserted_ids:
         try:
             events.detect(short_name, inserted_ids)
@@ -244,8 +218,7 @@ def refresh(short_name: str, days: int = 2, score: bool = True,
 def backfill(short_name: str, days: int | None = None) -> dict:
     """Deep pull for a newly followed stock: a month of history by default."""
     days = days or settings.BACKFILL_DAYS
-    # A month of history is not "new events" — judging it would spend tokens
-    # announcing last month's news. The next hourly refresh takes over.
+    # WORKAROUND: see ADR-0008
     result = refresh(short_name, days=days, detect_events=False)
     images.backfill_images([short_name])
     return result
@@ -269,17 +242,11 @@ def refresh_watchlist(days: int = 2, only: frozenset[str] | None = None,
         except Exception as exc:
             print(f"[news] {short_name} failed: {type(exc).__name__}: {exc}")
 
-    # After every stock, never per stock: a cross-stock link needs the other
-    # stocks' rows to already be there, so linking inside the loop would only
-    # ever connect the tickers that happened to refresh first. Cheap enough to
-    # run on the fast lane too — a filing naming two of your holdings is
-    # exactly the story worth connecting the minute it lands.
+    # WORKAROUND: see ADR-0008
     linked = db.news.link_stories()
     if linked:
         print(f"[news] linked {linked} row(s) into cross-stock stories")
 
-    # Both cost a fetch per article and a filing carries no image, so the
-    # fast lane stores and moves on. Pruning is a daily concern either way.
     if only is None:
         images.backfill_images(watched)
         prune()

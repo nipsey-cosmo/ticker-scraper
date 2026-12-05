@@ -1,18 +1,6 @@
 import { useEffect, useState } from 'react';
 
-/**
- * Two routes, so: the History API.
- *
- * react-router would ship a matcher, a history abstraction and a context tree
- * to decide between "/" and "/graphs" — more code than the whole graphs page's
- * routing needs. This is the platform feature it wraps.
- *
- * Both the dev server and `scripts/serve-dist.mjs` already fall back to
- * index.html for unknown paths, so a hard reload on /graphs works without any
- * further configuration.
- */
-
-/** popstate only fires for back/forward, so pushes announce themselves. */
+// WORKAROUND: see ADR-0023
 const CHANGED = 'stocky:navigated';
 
 export const navigate = (path: string) => {
@@ -38,13 +26,6 @@ export const usePath = (): string => {
   return path;
 };
 
-/**
- * Click handler for an in-app link.
- *
- * Kept as a real `<a href>` in the markup so the link is middle-clickable,
- * copyable and announced as a link; this only intercepts the plain left click
- * that would otherwise reload the whole bundle.
- */
 export const linkProps = (path: string) => ({
   href: path,
   onClick: (event: React.MouseEvent) => {

@@ -28,10 +28,8 @@ from . import symbols
 from .http_client import scraper
 
 _URL = "https://api.nasdaq.com/api/calendar/earnings"
-# Far enough ahead to be useful, short enough to stay one small daily sweep.
 _DAYS_AHEAD = 14
 
-# Nasdaq's marker, normalised to the two states that change how a date reads.
 _WHEN = {
     "time-pre-market": "pre",
     "time-after-hours": "post",
@@ -83,8 +81,6 @@ def refresh_watchlist() -> int:
         day = (today + timedelta(days=offset)).isoformat()
         for ticker, when in fetch_day(day).items():
             short_name = wanted.get(ticker)
-            # First hit wins: the days are scanned in order, so that is the
-            # next one rather than an arbitrary one.
             if short_name and short_name not in found:
                 found[short_name] = (day, when)
 

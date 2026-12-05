@@ -96,9 +96,7 @@ _BY_NAME: dict[str, str] = {
 
 _TRAILING_NOISE = re.compile(r"\s*[-–—|]\s*(news|online|finance|markets?)$", re.I)
 
-# Bing attributes republished stories as "The Motley Fool on MSN". The original
-# publisher is the useful half — it is what ranks and what dedup should match —
-# so the aggregator suffix comes off before the lookup.
+# WORKAROUND: see ADR-0008
 _REPUBLISHED_ON = re.compile(r"\s+on\s+(msn|yahoo|aol|flipboard)\b.*$", re.I)
 
 
@@ -113,11 +111,7 @@ def domain_for(publisher: str | None) -> str:
     if (original := _REPUBLISHED_ON.sub("", name).strip()) != name and original in _BY_NAME:
         return _BY_NAME[original]
 
-    # Already a domain, e.g. "reuters.com"
     if "." in name and " " not in name:
         return name.removeprefix("www.")
 
-    # ponytail: unknown publishers get no domain rather than a guessed one — a
-    # wrong domain would corrupt source ranking, an empty one just means
-    # "average source", which is the honest default.
     return ""

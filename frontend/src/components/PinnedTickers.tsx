@@ -22,19 +22,6 @@ interface PinnedTickersProps {
   onSelectSymbol: (symbol: string) => void;
 }
 
-/**
- * Ad-hoc quote watching, above the rail's own rankings.
- *
- * Searches the whole catalogue, not just the watchlist, so a ticker can be
- * watched without following it — the point is a temporary look, not a change
- * to what gets scraped. Nothing here is persisted: pins last as long as the
- * page does, which is what "temporary" means and why there is no API for it.
- *
- * Quotes come from /stocks/quotes, which serves whatever is stored. A ticker
- * nobody follows has never been scraped, so it can legitimately come back with
- * no price — that shows as a dash rather than being hidden, or pinning would
- * look broken instead of empty.
- */
 const PinnedTickers = ({ pinned, onPin, onUnpin, onSelectSymbol }: PinnedTickersProps) => {
   const [query, setQuery] = useState('');
   const [debounced, setDebounced] = useState('');
@@ -59,8 +46,7 @@ const PinnedTickers = ({ pinned, onPin, onUnpin, onSelectSymbol }: PinnedTickers
     .slice(0, 8)
     .map((stock) => ({ value: stock.symbol, label: stock.symbol, hint: stock.name }));
 
-  // Render from `pinned` rather than from `quotes`, so a symbol appears the
-  // instant it is pinned instead of after the request lands.
+  // WORKAROUND: see ADR-0025
   const bySymbol = new Map(quotes.map((quote) => [quote.symbol, quote]));
 
   return (

@@ -9,15 +9,8 @@ import type {
 import { apiFetch, type BootKey } from './api';
 
 export interface NewsQuery {
-  /**
-   * Omit to get the whole watchlist's feed in one call. Naming a symbol
-   * filters the entire news table server-side, not just the loaded page —
-   * a ticker you don't follow still returns whatever is stored for it.
-   */
   symbols?: string[];
-  /** Free-text search over headline, summary and ticker — server-side. */
   q?: string;
-  /** Sector or industry name, matched against either column server-side. */
   sector?: string;
   days?: number;
   since?: string;
@@ -28,7 +21,6 @@ export interface NewsQuery {
   offset?: number;
 }
 
-/** Mirrors _SORTS in db/news.py. 'coverage' is "most news articles". */
 export type SortKey = 'recent' | 'sentiment' | 'coverage' | 'symbol';
 
 export const getNews = (
@@ -61,7 +53,6 @@ export interface TrendingNewsQuery {
   limit?: number;
 }
 
-/** Articles ordered by the size of their stock's price move, biggest first. */
 export const getTrendingNews = (
   query: TrendingNewsQuery = {},
   signal?: AbortSignal,
@@ -87,7 +78,6 @@ export const getNewsSources = (days = 14): Promise<SourceCount[]> =>
   apiFetch<{ results: SourceCount[] }>('/news/sources', { params: { days } })
     .then((data) => data.results);
 
-/** POST because generating a summary can spend API tokens. */
 export const getArticleAiSummary = (id: string): Promise<AISummary> =>
   apiFetch<AISummary>(`/news/${id}/ai-summary`, { method: 'POST' });
 

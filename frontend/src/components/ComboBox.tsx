@@ -4,7 +4,6 @@ import { useEffect, useId, useRef, useState } from 'react';
 export interface ComboOption {
   value: string;
   label: string;
-  /** Secondary text — a company name, an exchange code. */
   hint?: string | null;
 }
 
@@ -15,23 +14,10 @@ interface ComboBoxProps {
   onQueryChange: (query: string) => void;
   options: ComboOption[];
   onSelect: (value: string) => void;
-  /** Shown in the popup when a non-empty query matched nothing. */
   emptyHint?: string;
   className?: string;
 }
 
-/**
- * A text input with a filtered list under it, keyboard-navigable.
- *
- * Deliberately dumb: the caller owns the query string and supplies the options,
- * so the same component backs both a client-side filter over the watchlist and
- * a debounced server search over the whole catalogue. Only the popup mechanics
- * — highlight, wrap, Escape, click-away, and the aria wiring that makes a
- * listbox announce itself — live here.
- *
- * Hand-rolled rather than pulled from cmdk + popover: it is one input and one
- * list, and the two libraries together cost more than the component does.
- */
 const ComboBox = ({
   label,
   placeholder,
@@ -49,7 +35,7 @@ const ComboBox = ({
 
   useEffect(() => setActive(0), [query]);
 
-  // Click-away. Blur alone would fire before the option's click handler.
+  // WORKAROUND: see ADR-0026
   useEffect(() => {
     if (!open) return;
     const close = (event: MouseEvent) => {

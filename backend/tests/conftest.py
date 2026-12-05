@@ -43,8 +43,7 @@ def pytest_collection_modifyitems(config, items):
 def _point_at_the_test_database():
     """Session-wide, and before anything can open a pool against the real DSN."""
     settings.DB_DSN = TEST_DSN
-    # The shipped seed file must never reach the test database: `client` starts
-    # the real lifespan, and ten thousand instruments would break every count.
+    # WORKAROUND: see ADR-0027
     settings.SEED_ON_START = False
     yield
 
@@ -64,9 +63,7 @@ def temp_db():
             " stock_sentiment_history, stock_ai_summaries, events, app_config,"
             " source_yield, insider_activity RESTART IDENTITY"
         )
-    # Truncating app_config resets the flags, but the rejected-key latch lives
-    # in a module global — without this a test that trips it silently disables
-    # the LLM for every test that runs after it.
+    # WORKAROUND: see ADR-0027
     from services import ai_service
     ai_service.reset_key_state()
     return TEST_DSN
@@ -121,8 +118,6 @@ def client(stocked_db, yahoo_quotes, monkeypatch):
 
     monkeypatch.setattr(jobs, "catch_up", lambda: {"backfilled": []})
     monkeypatch.setattr(jobs, "backfill_stock", lambda *a, **kw: {"skipped": "test"})
-    # Only the network call is stubbed. prices.get_series still reads the DB,
-    # so route tests exercise the real query.
     monkeypatch.setattr(prices, "refresh_stock", lambda *a, **kw: None)
 
     with TestClient(main.app) as test_client:

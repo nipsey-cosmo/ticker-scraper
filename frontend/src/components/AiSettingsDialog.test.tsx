@@ -43,8 +43,6 @@ describe('AiSettingsDialog', () => {
   it('switching scraping off sends only that flag', () => {
     const { onToggle } = show();
     fireEvent.click(scrapingBox());
-    // Not { llmScraping: false, aiSummaries: true } — sending both would let a
-    // stale render clobber the other flag.
     expect(onToggle).toHaveBeenCalledWith({ llmScraping: false });
   });
 
@@ -77,7 +75,6 @@ describe('AiSettingsDialog', () => {
 
   it('does not nag about the key for a flag that is already off', () => {
     show({ llmScraping: false, keyPresent: false, scrapingGradesImpact: false });
-    // Only the summaries row should carry the warning.
     expect(screen.getAllByText(/no dseek api key is set/i)).toHaveLength(1);
   });
 

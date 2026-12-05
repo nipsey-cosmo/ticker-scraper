@@ -13,8 +13,6 @@ import {
 
 describe('formatPrice', () => {
   it('uses the currency the price is actually quoted in', () => {
-    // The same company can arrive in dollars, pounds or euros depending on
-    // which listing the backend resolved, so the symbol has to follow the data.
     expect(formatPrice(338.19, 'USD')).toBe('$338.19');
     expect(formatPrice(33.24, 'GBP')).toBe('£33.24');
     expect(formatPrice(53.5, 'EUR')).toBe('€53.50');

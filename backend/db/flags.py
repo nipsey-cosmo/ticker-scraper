@@ -22,8 +22,6 @@ from .connection import get_connection
 LLM_SCRAPING = "llm_scraping"
 AI_SUMMARIES = "ai_summaries"
 
-# Both default on: an existing install that has a key keeps behaving the way it
-# did before the flags existed.
 DEFAULTS = {LLM_SCRAPING: True, AI_SUMMARIES: True}
 
 

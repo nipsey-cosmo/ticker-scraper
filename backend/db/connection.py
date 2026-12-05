@@ -30,8 +30,6 @@ import settings
 _pool_lock = threading.Lock()
 _pools: dict[str, ConnectionPool] = {}
 
-# Arbitrary but fixed: the API and the scheduler both run create_tables() on
-# start, and concurrent CREATE TABLE IF NOT EXISTS can collide in the catalogue.
 _SCHEMA_LOCK_ID = 0x570C6D
 
 
@@ -75,8 +73,6 @@ def executemany(conn, sql: str, params_seq) -> int:
     cur.executemany(sql, params_seq)
     return cur.rowcount
 
-
-# ── Schema ───────────────────────────────────────────────────────────────
 
 _NOW = """to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"')"""
 
@@ -291,20 +287,7 @@ END;
 $fn$ LANGUAGE plpgsql;
 """
 
-# There is no migration framework here, and adding one for a single-user local
-# tool would be more machinery than the problem deserves. What the problem does
-# need is a home: `CREATE TABLE IF NOT EXISTS` leaves an existing table alone,
-# so a column added to _SCHEMA never reaches a database that already has the
-# table — the app then runs on the old shape while the tests, which build from
-# scratch, pass happily.
-#
-# So: every column added after a table first shipped gets a line here as well.
-# `ADD COLUMN IF NOT EXISTS` is idempotent, runs under the same advisory lock,
-# and costs a catalogue lookup per start.
-#
-# ponytail: append-only, and never reorder — this is a migration list wearing a
-# smaller hat. Reach for a real framework the day one of these needs a data
-# backfill rather than a default.
+# WORKAROUND: see ADR-0019
 _ALTERS = """
 ALTER TABLE news   ADD COLUMN IF NOT EXISTS impact TEXT;
 
@@ -351,8 +334,6 @@ ALTER TABLE events ADD COLUMN IF NOT EXISTS move_volume_x DOUBLE PRECISION;
 ALTER TABLE news ADD COLUMN IF NOT EXISTS story_id UUID;
 """
 
-# CREATE OR REPLACE TRIGGER needs PG 14+; the schema already requires 18 for
-# uuidv7(), and it saves a DROP/CREATE dance to stay idempotent.
 _TRIGGERS = "".join(f"""
 CREATE OR REPLACE TRIGGER {table}_changed
 AFTER INSERT OR UPDATE OR DELETE ON {table}

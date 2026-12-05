@@ -21,8 +21,7 @@ from .schemas import (
 )
 
 router = APIRouter(prefix="/news", tags=["News"])
-# Its own router, not a /news subpath: an event is a judgement about a set of
-# articles, not one of them, and /news/{news_id} would shadow /news/events.
+# WORKAROUND: see ADR-0020
 events_router = APIRouter(prefix="/events", tags=["Events"])
 
 
@@ -58,13 +57,10 @@ def feed(
     falling back to the full feed — an empty result is the honest answer to
     "show me biotech" when nothing on the watchlist is biotech.
     """
-    # None means "every stock we hold" downstream, which is different from an
-    # empty list ("no stocks"), so the two cases cannot be collapsed.
+    # WORKAROUND: see ADR-0020
     if symbols:
         wanted = parse_symbols(symbols)
     elif q:
-        # A free-text search is explicitly not watchlist-scoped: the user asked
-        # for matching articles, not matching articles about stocks they follow.
         wanted = None
     else:
         wanted = db.watchlist.get_symbols()
@@ -104,8 +100,7 @@ def trending(
     symbols: str | None = Query(None, description="Comma-separated. Defaults to the watchlist."),
     sector: str | None = Query(None, max_length=80, description="Sector or industry name."),
     days: int = Query(2, ge=1, le=30),
-    # Bounded by `limit`, not below it: filtered to one ticker the client asks
-    # for per_stock == limit, and a tighter cap here just 422s the section.
+    # WORKAROUND: see ADR-0020
     per_stock: int = Query(3, ge=1, le=60),
     limit: int = Query(12, ge=1, le=60),
 ):
@@ -158,8 +153,7 @@ def sources(symbols: str | None = Query(None), days: int = Query(14, ge=1, le=90
     return {"results": db.news.source_breakdown(wanted, since=days_ago_iso(days))}
 
 
-# Above /{news_id} for the same reason /trending and /latest are: a literal
-# segment declared after a path parameter never matches.
+# WORKAROUND: see ADR-0020
 @router.get("/story/{story_id}", response_model=NewsList)
 def story(story_id: UUID):
     """Every stock's copy of one story, oldest first.

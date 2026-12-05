@@ -18,24 +18,11 @@ interface ArticleDialogProps {
   onSelectSymbol: (symbol: string) => void;
 }
 
-/**
- * The enlarged read of one article.
- *
- * Most articles have no stored description — barely 9% do, because the majority
- * arrive as a Google News redirect with no summary behind it. So the body is
- * whatever we actually hold, and the AI summary is an explicit button rather
- * than an automatic fetch: it spends tokens, and spending them on every card a
- * reader happens to click is not a decision this dialog should make for them.
- *
- * Lazy-loaded like the watchlist editor, so it costs nothing until a click.
- */
 const ArticleDialog = ({ article, onOpenChange, onSelectSymbol }: ArticleDialogProps) => {
   const summarise = useMutation({
     mutationFn: (id: string) => getArticleAiSummary(id),
   });
 
-  // Prefer whatever the article already carries; the mutation result is only
-  // ever an addition to it, never a replacement.
   const stored = article?.description || article?.ai_summary || null;
   const generated = summarise.data?.ai_summary ?? null;
   const body = stored ?? generated;
@@ -97,9 +84,6 @@ const ArticleDialog = ({ article, onOpenChange, onSelectSymbol }: ArticleDialogP
                   </div>
                 )}
 
-                {/* Radix wants a description for the dialog's accessible
-                    name; when there is no text this stays visually hidden
-                    rather than rendering an empty paragraph. */}
                 <Dialog.Description asChild>
                   {body ? (
                     <p className="mt-4 whitespace-pre-line text-[15px] leading-relaxed text-ink">

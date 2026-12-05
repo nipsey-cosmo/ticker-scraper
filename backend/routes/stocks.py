@@ -22,8 +22,6 @@ from .schemas import (
 
 router = APIRouter(prefix="/stocks", tags=["Stocks"])
 
-# Stored hits and Yahoo hits are concatenated, so cap the total. Matches the
-# default limit db.stocks.search_stocks applies on its own.
 _SEARCH_LIMIT = 25
 
 
@@ -46,14 +44,11 @@ def search(q: str = Query(..., min_length=1, max_length=64)):
     results = db.stocks.search_stocks(query)
 
     if not any(r["short_name"] == clean_symbol(query) for r in results):
-        # Skip anything already stored, by short_name *and* by resolved symbol:
-        # Rocket Lab is stored as `6RJ0` resolved to `RKLB`, and offering both
-        # would let someone follow the same company twice.
+        # WORKAROUND: see ADR-0015
         stored = {r["short_name"] for r in results}
         stored |= {r["yahoo_symbol"] for r in results if r.get("yahoo_symbol")}
         found = [r for r in symbols.lookup(query) if r["short_name"] not in stored]
-        # Yahoo's relevance ordering goes first: it puts the underlying above
-        # the derivatives, which is the whole point of asking it.
+        # WORKAROUND: see ADR-0015
         results = found + results
 
     return StockList(results=[to_stock(s) for s in results[:_SEARCH_LIMIT]])
@@ -174,7 +169,8 @@ def price_history(symbol: str, days: int = Query(30, ge=1, le=365)):
         raise HTTPException(status_code=404, detail="Stock not found")
 
     series = prices.get_series(symbol, days=days)
-    row = db.stocks.get_stock(symbol) or row      # get_series may have refreshed
+    # WORKAROUND: see ADR-0012
+    row = db.stocks.get_stock(symbol) or row
 
     return PriceSeries(
         symbol=symbol,

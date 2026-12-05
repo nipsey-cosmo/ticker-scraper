@@ -13,8 +13,6 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 UTC = timezone.utc
 
 
-# ── Time ─────────────────────────────────────────────────────────────────
-
 def now_utc() -> datetime:
     return datetime.now(UTC)
 
@@ -47,7 +45,6 @@ def parse_datetime(value) -> datetime | None:
     if isinstance(value, datetime):
         return value if value.tzinfo else value.replace(tzinfo=UTC)
 
-    # epoch seconds or milliseconds
     if isinstance(value, (int, float)):
         return _from_epoch(value)
 
@@ -58,19 +55,16 @@ def parse_datetime(value) -> datetime | None:
     if text.isdigit():
         return _from_epoch(int(text))
 
-    # ISO first: cheapest and by far the most common.
     try:
         return _aware(datetime.fromisoformat(text.replace("Z", "+00:00")))
     except ValueError:
         pass
 
-    # RFC 822 / 2822, as used by virtually every RSS feed.
     try:
         return _aware(parsedate_to_datetime(text))
     except (TypeError, ValueError):
         pass
 
-    # Loose fallbacks for scraped pages.
     for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d", "%b-%d-%y %I:%M%p", "%b %d, %Y", "%d %b %Y"):
         try:
             return _aware(datetime.strptime(text, fmt))
@@ -81,7 +75,6 @@ def parse_datetime(value) -> datetime | None:
 
 
 def _from_epoch(value: float) -> datetime | None:
-    # 1e11 seconds is year 5138, so anything larger is milliseconds.
     seconds = value / 1000 if abs(value) > 1e11 else value
     try:
         return datetime.fromtimestamp(seconds, UTC)
@@ -115,14 +108,10 @@ def day_str(dt: datetime | date | None = None) -> str:
     return dt.isoformat()
 
 
-# Trading sessions as (start, end) minutes from UTC midnight: Asia-Pacific,
-# Europe/London, and the US. Listed separately rather than as the one range
-# they currently span, so narrowing the app to a single region later is an
-# edit to this tuple and nothing else.
 _SESSIONS_UTC = (
-    (0, 8 * 60),                   # Tokyo, Hong Kong, Sydney
-    (7 * 60, 16 * 60 + 30),        # London, Frankfurt, Paris
-    (13 * 60 + 30, 21 * 60),       # New York, Toronto
+    (0, 8 * 60),
+    (7 * 60, 16 * 60 + 30),
+    (13 * 60 + 30, 21 * 60),
 )
 
 
@@ -138,15 +127,12 @@ def markets_open(when: datetime | None = None) -> bool:
     set here if that ever shows up as real load.
     """
     when = (when or now_utc()).astimezone(UTC)
-    if when.weekday() >= 5:                    # Saturday, Sunday
+    if when.weekday() >= 5:
         return False
     minute = when.hour * 60 + when.minute
     return any(start <= minute < end for start, end in _SESSIONS_UTC)
 
 
-# ── URLs ─────────────────────────────────────────────────────────────────
-
-# Tracking junk that makes the same article look like several.
 _TRACKING_PARAMS = re.compile(
     r"^(utm_|ic[Ii][Dd]$|icid_|cmp$|cmpid$|ns_|at_|fbclid$|gclid$|mc_|"
     r"ref$|ref_src$|referrer$|source$|sh$|yptr$|guccounter$|_ga$|spm$|"
@@ -202,15 +188,11 @@ def domain_of(url: str) -> str:
     return host[4:] if host.startswith("www.") else host
 
 
-# ── Titles ───────────────────────────────────────────────────────────────
-
-# Google News appends " - Outlet"; plenty of feeds use " | Outlet".
 _OUTLET_SUFFIX = re.compile(r"\s+[-–—|]\s+[^-–—|]{2,40}$")
 _NON_WORD = re.compile(r"[^a-z0-9$%. ]+")
 _MULTISPACE = re.compile(r"\s+")
 
-# Words that carry no story identity. Deliberately excludes negations and
-# finance verbs — "beats" vs "misses" is the whole story.
+# WORKAROUND: see ADR-0010
 _STOPWORDS = frozenset("""
 a an the and or but if then than that this these those of in on at to for from by with
 about into over after before during under above via as is are was were be been being
@@ -226,7 +208,7 @@ def strip_outlet_suffix(title: str) -> str:
     if not title:
         return ""
     cleaned = _OUTLET_SUFFIX.sub("", title.strip())
-    # Never strip the title down to nothing (short headlines are all suffix-shaped).
+    # WORKAROUND: see ADR-0010
     return cleaned.strip() if len(cleaned) >= 12 else title.strip()
 
 
@@ -257,14 +239,8 @@ def title_key(title: str) -> str:
     return " ".join(unique[:12])
 
 
-# ── Source quality ───────────────────────────────────────────────────────
-
-# When several outlets carry the same story, keep the most trustworthy copy.
-# Lower is better.
 _SOURCE_RANK: dict[str, int] = {
-    # The filing outranks everyone reporting on the filing.
     "sec.gov": 0,
-    # ...and the company's own release outranks everyone rewriting it.
     "globenewswire.com": 0, "businesswire.com": 0, "prnewswire.com": 0,
     "reuters.com": 0, "bloomberg.com": 0, "ft.com": 0, "wsj.com": 0,
     "apnews.com": 1, "cnbc.com": 1, "barrons.com": 1, "economist.com": 1,
@@ -275,10 +251,9 @@ _SOURCE_RANK: dict[str, int] = {
     "fool.com": 4, "zacks.com": 4, "benzinga.com": 4, "investing.com": 4,
     "thestreet.com": 4, "simplywall.st": 4, "tipranks.com": 4, "rttnews.com": 4,
     "proactiveinvestors.co.uk": 4, "insidermonkey.com": 5,
-    # Aggregator republishes: the story is real, the attribution is second-hand.
     "msn.com": 5,
-    "news.google.com": 6,   # unresolved Google redirect: works, but no attribution
-    "bing.com": 6,          # ditto, for the rare link that would not unwrap
+    "news.google.com": 6,
+    "bing.com": 6,
 }
 
 _DEFAULT_SOURCE_RANK = 5
@@ -288,17 +263,13 @@ def source_rank(domain_or_url: str) -> int:
     domain = domain_or_url if "/" not in domain_or_url else domain_of(domain_or_url)
     if domain in _SOURCE_RANK:
         return _SOURCE_RANK[domain]
-    # match subdomains, e.g. uk.reuters.com
     for known, rank in _SOURCE_RANK.items():
         if domain.endswith("." + known):
             return rank
     return _DEFAULT_SOURCE_RANK
 
 
-# ── Symbols ──────────────────────────────────────────────────────────────
-
-# Leading `^` is allowed because that is how Yahoo names indices (^GSPC,
-# ^FTSE), and index funds are part of what this tracks.
+# WORKAROUND: see ADR-0015
 _SYMBOL_OK = re.compile(r"^[\^A-Za-z0-9][A-Za-z0-9._-]{0,19}$")
 
 

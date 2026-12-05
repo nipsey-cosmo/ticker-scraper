@@ -11,18 +11,7 @@ interface Props {
   graph: StockGraph;
 }
 
-/**
- * The four single-instrument charts: 01 distribution, 02 reaction, 06 OHLC,
- * 07 trend and risk.
- *
- * All of them read arrays the API already aligned to a bucket grid, so there
- * is no arithmetic here beyond marker sizing. Anything that looked like a
- * calculation in the reference deck — rolling averages, drawdown, returns —
- * happens server-side where it is under test.
- */
-
-/** Bubble area, not diameter, tracks the count: doubling the radius would
-    quadruple the ink for twice the articles and overstate a busy week. */
+// WORKAROUND: see ADR-0024
 const markerSize = (count: number) => (count > 0 ? 6 + Math.sqrt(count) * 1.3 : 4);
 
 const hasAny = (values: (number | null)[]) => values.some((v) => v !== null);
@@ -230,11 +219,7 @@ export const TrendRiskChart = ({ graph }: Props) => {
         name: `${graph.maShortWindow}-${BUCKET_NOUN[graph.bucket]} average`,
         x: graph.labels,
         y: graph.maShort,
-        // Connected across empty buckets, unlike the close above it. A moving
-        // average is a statistic over sessions, and a daily grid is mostly
-        // weekends — leaving the gaps open shatters the line into two-point
-        // fragments and the longer window disappears entirely. The close line
-        // underneath still shows honestly where there was no price.
+        // WORKAROUND: see ADR-0024
         connectgaps: true,
         line: { color: C.blue, width: 1.8 },
         xaxis: 'x',
@@ -259,8 +244,7 @@ export const TrendRiskChart = ({ graph }: Props) => {
         name: 'Drawdown',
         x: graph.labels,
         y: graph.drawdown,
-        // Also connected: drawdown is a running measure against the peak, and
-        // it does not reset over a weekend.
+        // WORKAROUND: see ADR-0024
         connectgaps: true,
         line: { color: C.claret, width: 1.6 },
         fill: 'tozeroy',

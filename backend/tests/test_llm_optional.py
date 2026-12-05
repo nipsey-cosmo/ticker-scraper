@@ -30,8 +30,6 @@ from services import ai_service, events
 from services import news as news_service
 
 
-# ── Fixtures and doubles ─────────────────────────────────────────────────
-
 _HEADLINES = [
     "Apple beats Q3 estimates as iPhone revenue tops forecasts",
     "Apple recalls 200,000 chargers over an overheating risk",
@@ -132,8 +130,6 @@ def article_id(temp_db):
     }])[0]
 
 
-# ── The headline claim ───────────────────────────────────────────────────
-
 class TestScrapingSurvivesWithoutAnLLM:
     """Same articles stored, whatever the LLM is doing."""
 
@@ -200,8 +196,6 @@ class TestScrapingSurvivesWithoutAnLLM:
         assert result["inserted"] == 3
         stored = db.news.get_news(["AAPL"])
         assert len(stored) == 3
-        # Ungraded, not graded 'low'. A later refresh with the LLM back on can
-        # still judge these; a 'low' would mean "we looked and found nothing".
         assert all(a["impact"] is None for a in stored)
 
     def test_grading_on_still_grades(self, stocked_db, scrape, live_key, monkeypatch):
@@ -219,8 +213,6 @@ class TestScrapingSurvivesWithoutAnLLM:
         ]
         assert db.news.get_news(["AAPL"])[0]["impact"] == "high"
 
-
-# ── The expired key ──────────────────────────────────────────────────────
 
 class TestRejectedKeyStopsCostingTime:
     """A 401 is permanent until someone fixes the key. Retrying it every
@@ -283,7 +275,6 @@ class TestRejectedKeyStopsCostingTime:
         news_service.refresh("AAPL", days=2)
 
         assert attempts["n"] == 1
-        # ...and both refreshes still stored their article.
         assert len(db.news.get_news(["AAPL"])) == 2
 
     def test_reset_re_arms_after_the_key_is_fixed(self, temp_db, live_key, monkeypatch):
@@ -294,8 +285,6 @@ class TestRejectedKeyStopsCostingTime:
         ai_service.reset_key_state()
         assert ai_service.key_usable() is True
 
-
-# ── The two flags are independent ────────────────────────────────────────
 
 class TestTogglesDoNotLeakIntoEachOther:
     """`switch off LLM scraping` must switch off *only* scraping."""
@@ -352,8 +341,6 @@ class TestTogglesDoNotLeakIntoEachOther:
         assert db.flags.get_flag(db.flags.LLM_SCRAPING) is True
 
 
-# ── The API the UI drives ────────────────────────────────────────────────
-
 class TestConfigApi:
     def test_defaults(self, client, live_key):
         body = client.get("/config").json()
@@ -395,7 +382,6 @@ class TestConfigApi:
 
         body = client.get("/config").json()
         assert body["keyPresent"] is False
-        # Wanted on, cannot run — the distinction the UI needs to explain itself.
         assert body["llmScraping"] is True
         assert body["scrapingGradesImpact"] is False
         assert body["summariesAvailable"] is False

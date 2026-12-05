@@ -12,7 +12,6 @@ interface TrendingNewsProps {
   onOpenArticle: (article: NewsArticle) => void;
 }
 
-/** The filter as the reader set it: "NVDA · Banks · “tariff”". */
 const describeFilter = (filter: FeedFilter) =>
   [filter.symbol, filter.sector, filter.query.trim() && `“${filter.query.trim()}”`]
     .filter(Boolean)
@@ -24,18 +23,9 @@ const Meta = ({ article }: { article: NewsArticle }) => (
   </p>
 );
 
-/**
- * The lead section, ordered by how far each article's stock moved today.
- *
- * The first headline is the LCP element, so its image is the one request on the
- * page marked high priority and everything below it is lazy.
- */
 const TrendingNews = ({ filter, onSelectSymbol, onOpenArticle }: TrendingNewsProps) => {
   const { data: articles = [], isLoading, isError } = useTrendingNews(filter);
 
-  // The placeholder is sized to the loaded section, not to a token grey box.
-  // Everything here arrives over the network after first paint, so an
-  // undersized skeleton buys a fast paint and pays for it in layout shift.
   if (isLoading) {
     return (
       <section aria-busy="true">
@@ -54,26 +44,16 @@ const TrendingNews = ({ filter, onSelectSymbol, onOpenArticle }: TrendingNewsPro
             ? 'Could not load trending stories.'
             : isSearching(filter)
               ? `Nothing stored for ${describeFilter(filter)} yet.`
-              : // The server falls back to older news, and to unpriced stocks,
-                // before it returns nothing — so an empty section here means
-                // the table is genuinely empty, not that the ranking starved.
-                'No news stored yet — follow a stock and wait for the first scrape.'}
+              : 'No news stored yet — follow a stock and wait for the first scrape.'}
         </p>
       </section>
     );
   }
 
-  // Lead with art when the ranked set has any. Barely 5% of stored articles
-  // carry an image — most sources publish through a Google redirect with no
-  // og:image behind it — so taking `articles[0]` unconditionally leaves the
-  // page's biggest slot empty most of the time. The lead is still one of the
-  // top movers' stories; only which of them gets the hero changes.
+  // WORKAROUND: see ADR-0025
   const leadIndex = Math.max(articles.findIndex((a) => a.image), 0);
   const lead = articles[leadIndex];
   const rest = articles.filter((_, index) => index !== leadIndex);
-  // Only promote a story to a picture card if it has a picture — an imageless
-  // "featured" card is indistinguishable from a list row, which reads as a
-  // broken grid rather than a hierarchy.
   const featured = rest.filter((article) => article.image).slice(0, 2);
   const featuredIds = new Set(featured.map((article) => article.id));
   const remainder = rest.filter((article) => !featuredIds.has(article.id));
@@ -82,9 +62,6 @@ const TrendingNews = ({ filter, onSelectSymbol, onOpenArticle }: TrendingNewsPro
     <section>
       <SectionHeading />
 
-      {/* FT's lead: text and art side by side on a tinted panel, rather than
-          Yahoo's stacked hero — a full-width 16:9 image at this column width
-          pushes everything else below the fold. */}
       <article className="mt-3 bg-paper-tint p-4 md:p-6">
         <div className="grid gap-4 md:grid-cols-2 md:items-center md:gap-6">
           <div className="min-w-0">
@@ -133,11 +110,7 @@ const TrendingNews = ({ filter, onSelectSymbol, onOpenArticle }: TrendingNewsPro
                   tabIndex={-1}
                   aria-hidden="true"
                 >
-                  {/* The lead's image shares its row with the headline, so
-                      it is only half the panel wide — this one renders at a
-                      similar size and can win the LCP outright. Both are
-                      above the fold; leaving this one lazy just means the
-                      LCP image is discovered late. */}
+                  {/* WORKAROUND: see ADR-0025 */}
                   <NewsImage src={article.image} alt="" priority={index === 0} />
                 </button>
               )}

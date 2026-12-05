@@ -36,7 +36,6 @@ def extract_image(html: str, base_url: str) -> str | None:
         if content and not content.strip().endswith(".svg"):
             return urljoin(base_url, content.strip())
 
-    # Fall back to the first sizeable inline image.
     for img in soup.find_all("img", limit=25):
         src = img.get("src") or img.get("data-src")
         if not src or src.strip().endswith(".svg") or src.startswith("data:"):

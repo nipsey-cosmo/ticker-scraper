@@ -49,22 +49,17 @@ SOURCE_TYPE = "RNS"
 _INDEX_URL = "https://www.investegate.co.uk/source/RNS"
 _MAX_ENTRIES = 60
 
-# One index page serves every stock, so the cache is what stops a twenty-stock
-# watchlist pulling the same page twenty times. Matched to the news cadence.
 _TTL = settings.NEWS_REFRESH_MINUTES * 60
 
 _cache: tuple[float, list[dict]] | None = None
 _cache_lock = threading.Lock()
 
-# /announcement/<source>/<company-slug>--<ticker>/<headline-slug>/<id>
-# The ticker is optional: a few issuers are listed without one.
 _ANNOUNCEMENT = re.compile(
     r"/announcement/(?P<source>[a-z0-9-]+)/(?P<company>[^/]+?)(?:--(?P<ticker>[a-z0-9.]+))?"
     r"/(?P<headline>[^/]+)/(?P<id>\d+)",
     re.IGNORECASE,
 )
 
-# "1 hour ago", "23 minutes ago", "2 days ago".
 _RELATIVE = re.compile(
     r"(\d+)\s*(second|minute|hour|day|week)s?\s+ago", re.IGNORECASE)
 
@@ -120,10 +115,7 @@ def parse(html: str) -> list[dict]:
             continue
         seen.add(match.group("id"))
 
-        # The company comes from the URL slug, never the anchor text. Which of
-        # the two the anchor holds depends on the listing — the archive shows
-        # the company, the per-source index shows the headline — but the slug
-        # is the same on both, so the link is the thing to trust.
+        # WORKAROUND: see ADR-0008
         ticker = (match.group("ticker") or "").upper()
         company = _company(match.group("company"), ticker)
         headline = anchor.get_text(" ", strip=True) or _titleise(match.group("headline"))
@@ -133,10 +125,7 @@ def parse(html: str) -> list[dict]:
         url = anchor["href"]
 
         articles.append({
-            # Company first, because that is what the relevance filter and the
-            # dedup key both need to see. The ticker rides along when the URL
-            # named one: an LSE ticker in the title is what lets a watchlist
-            # entry stored as `PINE.L` match.
+            # WORKAROUND: see ADR-0008
             "title": f"{company} ({ticker}): {headline}" if ticker
                      else f"{company}: {headline}",
             "url": url if url.startswith("http") else f"https://www.investegate.co.uk{url}",

@@ -10,14 +10,6 @@ interface AiSettingsDialogProps {
   config: AppConfig | undefined;
   saving: boolean;
   onToggle: (patch: Partial<Pick<AppConfig, 'llmScraping' | 'aiSummaries'>>) => void;
-  /**
-   * Rendered inside this dialog's portal rather than by the page.
-   *
-   * A modal Radix dialog puts `aria-hidden="true"` on every other body child,
-   * which silently neuters an `aria-live` region sitting out there: the toast
-   * still appears, and a screen reader never hears it. Since the toggles that
-   * raise it live in here, the announcement has to live in here too.
-   */
   toast: string | null;
   onDismissToast: () => void;
 }
@@ -31,11 +23,6 @@ interface RowProps {
   onChange: (next: boolean) => void;
 }
 
-/**
- * A plain checkbox, not a custom switch. It is keyboard-operable, announced
- * correctly and styled by the platform for free; a div with role="switch"
- * would be more code to arrive back where `<input type="checkbox">` starts.
- */
 const Row = ({ label, help, checked, inert, disabled, onChange }: RowProps) => (
   <label className="flex cursor-pointer items-start gap-3 border-b border-rule-light py-4 last:border-b-0">
     <input
@@ -48,20 +35,11 @@ const Row = ({ label, help, checked, inert, disabled, onChange }: RowProps) => (
     <span className="min-w-0">
       <span className="block text-sm font-semibold text-ink-strong">{label}</span>
       <span className="ft-meta mt-0.5 block">{help}</span>
-      {/* The flag is on but cannot take effect. Saying so is the difference
-          between "this switch is broken" and "you need a key". */}
       {inert && <span className="mt-1 block text-xs text-claret">{inert}</span>}
     </span>
   </label>
 );
 
-/**
- * The two AI toggles.
- *
- * The point of the first one is that it is not load-bearing: news scraping runs
- * identically with it off, minus the impact tiers. The copy says so, because a
- * toggle called "LLM" next to a news app reads like it turns the news off.
- */
 const AiSettingsDialog = ({
   open,
   onOpenChange,
@@ -124,8 +102,7 @@ const AiSettingsDialog = ({
           </div>
         </Dialog.Content>
 
-        {/* Sibling of the content, still inside the portal — so it escapes the
-            aria-hidden Radix applies to the rest of the page. */}
+        {/* WORKAROUND: see ADR-0026 */}
         <Toast message={toast} onDismiss={onDismissToast} />
       </Dialog.Portal>
     </Dialog.Root>

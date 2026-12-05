@@ -43,13 +43,10 @@ def add(body: AddRequest, background: BackgroundTasks):
     symbol = require_symbol(body.symbol)
 
     if not db.stocks.get_stock(symbol):
-        # Exact ticker only: the search fallback offers Yahoo's fuzzy hits, but
-        # following one must store the instrument that was asked for.
+        # WORKAROUND: see ADR-0015
         found = next((r for r in symbols.lookup(symbol) if r["short_name"] == symbol), None)
         if not found:
             raise HTTPException(status_code=404, detail=f"{symbol} is not a known instrument")
-        # Exchange and currency are left to the backfill's resolution pass,
-        # which ranks listings properly rather than trusting the first hit.
         db.stocks.upsert_stock(symbol, found["name"], found["type"])
 
     if len(db.watchlist.get_symbols()) >= MAX_WATCHLIST:

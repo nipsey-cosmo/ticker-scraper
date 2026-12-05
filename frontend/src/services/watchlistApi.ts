@@ -5,10 +5,6 @@ import { apiFetch } from './api';
 export const getWatchlist = (boot?: 'watchlist'): Promise<Stock[]> =>
   apiFetch<StockListResponse>('/watchlist', { boot }).then((data) => data.results);
 
-/**
- * Follow a stock. The backend starts a month-long price and news backfill in
- * the background, so the feed fills in shortly after this resolves.
- */
 export const addToWatchlist = (symbol: string): Promise<void> =>
   apiFetch('/watchlist', { method: 'POST', body: { symbol } });
 

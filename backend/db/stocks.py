@@ -12,8 +12,6 @@ _ALLOWED_UPDATE_FIELDS = frozenset({
 })
 
 
-# ── Read ─────────────────────────────────────────────────────────────────
-
 def get_stock(short_name: str) -> dict | None:
     with get_connection() as conn:
         return one(conn.execute("SELECT * FROM stocks WHERE short_name = %s", (short_name,)))
@@ -25,7 +23,6 @@ def get_stocks(short_names: list[str]) -> list[dict]:
     marks = ",".join(["%s"] * len(short_names))
     with get_connection() as conn:
         found = rows(conn.execute(f"SELECT * FROM stocks WHERE short_name IN ({marks})", short_names))
-    # preserve caller order
     by_name = {s["short_name"]: s for s in found}
     return [by_name[n] for n in short_names if n in by_name]
 
@@ -43,8 +40,7 @@ def search_stocks(query: str, limit: int = 25) -> list[dict]:
         return []
     prefix, contains = f"{q}%", f"%{q}%"
     with get_connection() as conn:
-        # ILIKE, not LIKE: SQLite matched ASCII case-insensitively, Postgres
-        # does not, and "tesla" has to keep finding TSLA.
+        # WORKAROUND: see ADR-0015
         return rows(conn.execute("""
             SELECT * FROM stocks
             WHERE short_name ILIKE %s OR name ILIKE %s
@@ -142,8 +138,6 @@ def get_unresolved(short_names: list[str]) -> list[dict]:
             short_names,
         ))
 
-
-# ── Write ────────────────────────────────────────────────────────────────
 
 def bulk_upsert_stocks(stocks: list[dict]) -> int:
     """Insert new instruments, refresh names on existing ones. Returns inserts."""
