@@ -16,8 +16,8 @@ Two things it has to do well:
 
 Python 3.12 (torch, if you enable FinBERT, has no 3.13+ wheels here) and
 **Postgres 18 or newer**. Surrogate keys default to the built-in `uuidv7()`,
-which arrived in 18 and has no extension fallback. `docker compose up` brings
-its own; locally:
+which arrived in 18 and has no extension fallback. `docker compose up` from the
+repository root runs everything, Postgres included, in one container; locally:
 
 ```bash
 createdb stocky            # STOCKY_DB_DSN if it isn't postgres@localhost/stocky

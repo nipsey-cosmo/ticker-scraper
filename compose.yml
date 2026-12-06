@@ -1,0 +1,20 @@
+# docker compose up -d
+# One container holds Postgres, the API and the scheduler. Data lives in the
+# stocky-data volume and survives rebuilds.
+services:
+  stocky:
+    build: ./backend
+    image: stocky
+    container_name: stocky
+    # Loopback only: there is no authentication.
+    ports:
+      - "127.0.0.1:5000:5000"
+    env_file:
+      - path: ./backend/.env
+        required: false
+    volumes:
+      - stocky-data:/data
+    restart: unless-stopped
+
+volumes:
+  stocky-data:
