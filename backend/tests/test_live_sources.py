@@ -96,32 +96,38 @@ class TestNewsSources:
         finally:
             rns.reset_cache()
 
-    def test_sitemaps(self):
+    def test_sitemaps(self, record_property):
         """Per feed, not the merged `fetch`: one dead publisher would hide
         behind the other four. A news sitemap promises the last two days, so a
         newest entry older than that means the file has stopped updating —
         which is how CNBC's was found and left out.
 
         All feeds are read before anything is asserted, so one failure still
-        reports on the rest.
+        reports on the rest. Each bad host is recorded as a property for
+        scripts/canary.py, which names it and tells a refusal from a break.
         """
         from datetime import timedelta
+        from urllib.parse import urlsplit
 
         from normalize import now_utc
 
-        problems = []
+        problems = {}
         for name, url, skip in sitemaps._FEEDS:
-            response = sitemaps.scraper.get(url)
-            articles = (sitemaps.parse(response.text, name, skip)
-                        if response and response.ok else [])
+            host = urlsplit(url).hostname
+            articles = sitemaps.read(name, url, skip)
             dated = [a["published_at"] for a in articles if a["published_at"]]
             if not dated or not str(articles[0]["url"]).startswith("http"):
-                problems.append(f"{name}: nothing plausible")
+                status = next((s["last_status"] for s in sitemaps.scraper.stats()
+                               if s["host"] == host), None)
+                problems[host] = (f"HTTP {status}" if status and status >= 300
+                                  else "nothing plausible")
                 continue
             age = now_utc() - max(dated)
             print(f"[live] {name}: {len(articles)} entries, newest {age} old")
             if age > timedelta(hours=48):
-                problems.append(f"{name}: newest entry is {age} old")
+                problems[host] = f"newest entry is {age} old"
+        for host, problem in problems.items():
+            record_property(host, problem)
         assert not problems, problems
 
 

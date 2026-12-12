@@ -78,7 +78,8 @@ where the integer version answered 404. A well-formed id that isn't there is
 still 404.
 
 `/health` reports per-host scraper stats, the quickest way to see whether a
-source is being throttled or has had its circuit opened. It also reports which
+source is being throttled or has had its circuit opened; `last_status` is the
+host's last HTTP status, or null if it did not answer. It also reports which
 sentiment backend is live and whether AI summaries and impact grading are on.
 
 ## How the data is obtained
@@ -115,7 +116,7 @@ far kinder to each than hammering one.
 | Finviz quote page | Real publisher URLs, genuinely curated per ticker | US listings only |
 | Nasdaq per-ticker RSS | Wire copy and editorial, on a host nothing else here touches | US only; returns generic news for unknown symbols, so it isn't trusted for `related` |
 | SEC EDGAR Atom | The filing itself, so the 8-K lands here before anyone reports on it | US only, opt-in |
-| Publisher news sitemaps | MarketWatch, Barron's, Benzinga, Seeking Alpha and The Market Reporter, one fetch each for the whole watchlist, with exact publish times and the publisher's own ticker tags | Ticker tags are US only; a tag-only match is stored as `related` |
+| Publisher news sitemaps | MarketWatch, Barron's, Benzinga, Seeking Alpha and The Market Reporter, one fetch each (plus one per part when a publisher splits its file) for the whole watchlist, with exact publish times and the publisher's own ticker tags | Ticker tags are US only; a tag-only match is stored as `related` |
 
 **Bing needs a different query.** Google's
 `"Company" OR "TICK stock" OR "TICK shares"` returns a full feed there and an

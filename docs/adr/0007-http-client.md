@@ -68,6 +68,12 @@ probe every host up to its ceiling. The check is on the status code directly
 (`200 <= status < 300`), because the property is `is_success` on httpx and
 `ok` on curl_cffi, and this way neither name has to be true.
 
+`get` returns `None` both for a host that refused every try and for one that
+never answered, because callers treat the two the same. `stats()` keeps them
+apart as `last_status`: the host's last HTTP status, or `None` when the last
+try got no answer. `/health` shows it, and the live canary reads it to report
+a block as a block (ADR-0028).
+
 ### HTTP/1.1 only (`_build_client`)
 
 `http2=False`. Under threads h2 multiplexes every request onto one connection

@@ -23,8 +23,9 @@ not about each name on the list. More than five symbols counts as none.
 CNBC (`/sitemap_news.xml`, skipping `/make-it/` and `/select/`) was in the
 first set and is left out: its newest entry was 52 hours old on 2026-11-23, so
 the file has stopped updating. Add it back when the live test says otherwise.
-Sitemap indexes are not followed: the URLs below are the news files themselves,
-read from each site's robots.txt.
+The URLs below are read from each site's robots.txt. A publisher may split its
+file once it grows, and then the same address serves an index of the parts:
+`read` follows that index one level, on the publisher's own host.
 
 Not in the two-minute lane. `events.detect` only sees the ids the inserting
 refresh produced, and the fast lane runs with detection off, so anything it
@@ -73,6 +74,9 @@ _NOT_LISTINGS = frozenset({"COMP"})
 # WORKAROUND: see ADR-0008
 _MAX_AGE = timedelta(days=3)
 
+# WORKAROUND: see ADR-0008
+_MAX_PARTS = 4
+
 _TTL = settings.NEWS_REFRESH_MINUTES * 60
 
 _cache: tuple[float, list[dict]] | None = None
@@ -95,9 +99,7 @@ def fetch() -> list[dict]:
         cutoff = now_utc() - _MAX_AGE
         articles: list[dict] = []
         for name, url, skip in _FEEDS:
-            response = scraper.get(url)
-            fresh = [a for a in (parse(response.text, name, skip)
-                                 if response and response.ok else [])
+            fresh = [a for a in read(name, url, skip)
                      if a["published_at"] and a["published_at"] >= cutoff]
             if not fresh:
                 print(f"[sitemaps] {name} yielded nothing")
@@ -105,6 +107,31 @@ def fetch() -> list[dict]:
 
         _cache = (now, articles)
         return articles
+
+
+def read(name: str, url: str, skip: tuple[str, ...] = ()) -> list[dict]:
+    """One publisher's entries, whether its address serves the file or an index.
+
+    A part that does not answer costs its own entries and nothing more, and is
+    printed: the publisher's other parts would otherwise hide it.
+    """
+    response = scraper.get(url)
+    if not response or not response.ok:
+        return []
+    parts = _index_parts(response.text, url)
+    if not parts:
+        return parse(response.text, name, skip)
+    if len(parts) > _MAX_PARTS:
+        print(f"[sitemaps] {name} has {len(parts)} parts, reading {_MAX_PARTS}")
+
+    articles: list[dict] = []
+    for part in parts[:_MAX_PARTS]:
+        response = scraper.get(part)
+        found = parse(response.text, name, skip) if response and response.ok else []
+        if not found:
+            print(f"[sitemaps] {name} part {part} yielded nothing")
+        articles += found
+    return articles
 
 
 def for_stock(company_name: str, us_ticker: str | None = None) -> list[dict]:
@@ -125,6 +152,8 @@ def for_stock(company_name: str, us_ticker: str | None = None) -> list[dict]:
 
 def parse(xml: str, source: str, skip: tuple[str, ...] = ()) -> list[dict]:
     """Split from fetch so it can be tested against a saved sitemap.
+
+    An index yields nothing here: `read` is what follows one.
 
     Tags are matched on local names because the prefix is the publisher's
     choice (`n:` at CNBC, `news:` elsewhere). And only the direct children of
@@ -165,6 +194,21 @@ def parse(xml: str, source: str, skip: tuple[str, ...] = ()) -> list[dict]:
         })
 
     return articles
+
+
+def _index_parts(xml: str, url: str) -> list[str]:
+    """The files a sitemap index lists on the host of `url`; [] if not an index."""
+    try:
+        root = ET.fromstring(xml.strip())
+    except ET.ParseError:
+        return []
+    if _local(root.tag) != "sitemapindex":
+        return []
+    locs = ((el.text or "").strip() for entry in root for el in entry
+            if _local(el.tag) == "loc")
+    return [loc for loc in dict.fromkeys(locs)
+            if _article_path(loc) is not None
+            and urlsplit(loc).hostname == urlsplit(url).hostname]
 
 
 def _tickers(raw: str | None) -> set[str]:

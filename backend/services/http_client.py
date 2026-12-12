@@ -162,6 +162,7 @@ class _HostState:
     requests: int = 0
     throttled: int = 0
     failures: int = 0
+    last_status: int | None = None
     lock: threading.Lock = field(default_factory=threading.Lock)
 
 
@@ -310,6 +311,7 @@ class Scraper:
                     headers=self._headers(state, headers, conditional),
                 )
             except self._errors as exc:
+                state.last_status = None
                 self._on_failure(state)
                 if attempt == attempts - 1:
                     print(f"[scrape] {host} gave up after {attempts}: {type(exc).__name__}")
@@ -317,6 +319,7 @@ class Scraper:
                 self._sleep(self._backoff(attempt))
                 continue
 
+            state.last_status = response.status_code
             if response.status_code in _RETRY_STATUSES:
                 throttled = response.status_code in _THROTTLE_STATUSES
                 if throttled:
@@ -388,6 +391,7 @@ class Scraper:
                     "requests": s.requests,
                     "throttled": s.throttled,
                     "failures": s.failures,
+                    "last_status": s.last_status,
                     "rate_per_sec": round(s.rate, 2),
                     "max_rate": s.max_rate,
                     "circuit_open": s.blocked_until > now,
