@@ -890,7 +890,7 @@ class TestSitemapParsing:
         assert any("/data-news/" in a["url"] for a in barrons)
 
     def test_an_index_or_a_bot_check_page_yields_nothing(self):
-        """Indexes are not followed. A bot check may be well-formed enough to
+        """`read` follows an index, `parse` does not. A bot check may be well-formed enough to
         parse, so the root has to be checked as well as the parse."""
         index = ('<?xml version="1.0"?><sitemapindex '
                  'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap>'
@@ -997,6 +997,96 @@ class TestSitemapMatching:
             when=now_utc() - timedelta(days=4)))
 
         assert sitemaps.for_stock("NVIDIA Corporation", "NVDA") == []
+
+
+class TestSitemapIndex:
+    """MarketWatch's one address serves either the file itself or an index of
+    its parts. Unfollowed, a split lost the publisher."""
+
+    HOME = "https://www.example-markets.com/news.xml"
+
+    @staticmethod
+    def _index(*locs) -> str:
+        return ('<?xml version="1.0"?><sitemapindex '
+                'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                + "".join(f"<sitemap><loc>{loc}</loc></sitemap>" for loc in locs)
+                + "</sitemapindex>")
+
+    def _serve(self, monkeypatch, pages) -> list[str]:
+        calls = []
+
+        def get(url, **kwargs):
+            calls.append(url)
+            body = pages.get(url)
+            return None if body is None else SimpleNamespace(ok=True, text=body)
+
+        monkeypatch.setattr(sitemaps, "_cache", None)
+        monkeypatch.setattr(sitemaps.scraper, "get", get)
+        return calls
+
+    @staticmethod
+    def _part(n: int) -> str:
+        return f"https://www.example-markets.com/news_{n}.xml"
+
+    def test_every_part_is_read_and_the_feeds_skip_still_applies(self, monkeypatch):
+        self._serve(monkeypatch, {
+            self.HOME: self._index(self._part(1), self._part(2)),
+            self._part(1): sitemap(("/story/a", "Nvidia shares hit a record high", "NVDA")),
+            self._part(2): sitemap(("/data-news/b", "Nvidia stock rises Monday", "NVDA"),
+                                   ("/story/c", "Nvidia names a new finance chief", "NVDA")),
+        })
+
+        articles = sitemaps.read("Example Markets", self.HOME, ("/data-news/",))
+
+        assert [a["title"] for a in articles] == [
+            "Nvidia shares hit a record high", "Nvidia names a new finance chief"]
+        assert {a["source"] for a in articles} == {"Example Markets"}
+
+    def test_a_stock_gets_its_stories_from_a_split_file(self, monkeypatch):
+        home = dict((name, url) for name, url, _ in sitemaps._FEEDS)["MarketWatch"]
+        part = home.replace(".xml", "_1.xml")
+        self._serve(monkeypatch, {
+            home: self._index(part),
+            part: sitemap(("/story/a", "Nvidia shares hit a record high", "NVDA"))})
+
+        (article,) = sitemaps.for_stock("NVIDIA Corporation", "NVDA")
+
+        assert article["source"] == "MarketWatch"
+
+    def test_a_part_that_does_not_answer_costs_only_itself(self, monkeypatch, capsys):
+        self._serve(monkeypatch, {
+            self.HOME: self._index(self._part(1), self._part(2)),
+            self._part(2): sitemap(("/story/c", "Nvidia names a new finance chief", "NVDA"))})
+
+        assert len(sitemaps.read("Example Markets", self.HOME)) == 1
+        assert capsys.readouterr().out == (
+            f"[sitemaps] Example Markets part {self._part(1)} yielded nothing\n")
+
+    def test_only_the_publishers_own_host_is_followed(self, monkeypatch):
+        calls = self._serve(monkeypatch, {self.HOME: self._index(
+            "https://elsewhere.example.org/news.xml", "https://[bad/news.xml",
+            "/news_1.xml", "file:///etc/passwd", self._part(1), self._part(1))})
+
+        sitemaps.read("Example Markets", self.HOME)
+
+        assert calls == [self.HOME, self._part(1)]
+
+    def test_an_index_inside_an_index_is_not_followed(self, monkeypatch):
+        calls = self._serve(monkeypatch, {
+            self.HOME: self._index(self._part(1)),
+            self._part(1): self._index(self._part(2))})
+
+        assert sitemaps.read("Example Markets", self.HOME) == []
+        assert calls == [self.HOME, self._part(1)]
+
+    def test_a_long_index_is_capped_and_says_so(self, monkeypatch, capsys):
+        calls = self._serve(monkeypatch, {
+            self.HOME: self._index(*map(self._part, range(50)))})
+
+        sitemaps.read("Example Markets", self.HOME)
+
+        assert len(calls) == 1 + sitemaps._MAX_PARTS
+        assert "Example Markets has 50 parts" in capsys.readouterr().out
 
 
 class TestSitemapsThroughPrepare:

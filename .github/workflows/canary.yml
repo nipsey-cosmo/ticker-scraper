@@ -34,7 +34,11 @@ jobs:
 
       - name: Ask the live sources, once
         id: canary
-        run: backend/.venv/bin/python scripts/canary.py --report "$RUNNER_TEMP/canary.md"
+        run: >
+          backend/.venv/bin/python scripts/canary.py
+          --report "$RUNNER_TEMP/canary.md"
+          --may-refuse www.themarketreporter.co.uk
+          --may-refuse www.globenewswire.com
 
       - name: Open, update or close the issue
         if: always()
@@ -51,7 +55,7 @@ jobs:
           if [ "$OUTCOME" = success ]; then
             cat "$report" >> "$GITHUB_STEP_SUMMARY"
             if [ -n "$open" ]; then
-              gh issue close "$open" --comment "Every source answers as recorded again: $RUN_URL"
+              gh issue close "$open" --comment "The canary is green again: $RUN_URL"
             fi
             exit 0
           fi

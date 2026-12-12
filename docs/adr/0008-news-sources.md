@@ -2,7 +2,7 @@
 
 - Status: accepted
 - Date: 2026-12-05
-- Code: `backend/services/news/__init__.py` (`FAST_SOURCES`, `collect`, `refresh`, `backfill`, `refresh_watchlist`), `backend/services/news/google_news.py` (`_EDITIONS`, `_parse`), `backend/services/news/bing_news.py` (`parse`), `backend/services/news/publishers.py` (`_REPUBLISHED_ON`, `domain_for`), `backend/services/news/finviz.py` (`_MARKET_TZ`, `parse`), `backend/services/news/rns.py` (`_ANNOUNCEMENT`, `parse`), `backend/services/news/sitemaps.py` (`_FEEDS`, `_US_PREFIXES`, `_NOT_LISTINGS`, `_MAX_AGE`, `parse`, `_tickers`), `backend/services/news/extract.py` (`_MIN_CHARS`, `_MAX_CHARS`), `backend/routes/system.py` (`health`), `backend/tests/test_news_parsers.py` (`RNS_INDEX`, `SITEMAP_N`), `backend/tests/test_news_sources.py` (`BING_RSS`, `TestCollectionAccounting`, `TestFastLane`), `backend/tests/test_live_sources.py` (`TICKER`, `TestNewsSources`)
+- Code: `backend/services/news/__init__.py` (`FAST_SOURCES`, `collect`, `refresh`, `backfill`, `refresh_watchlist`), `backend/services/news/google_news.py` (`_EDITIONS`, `_parse`), `backend/services/news/bing_news.py` (`parse`), `backend/services/news/publishers.py` (`_REPUBLISHED_ON`, `domain_for`), `backend/services/news/finviz.py` (`_MARKET_TZ`, `parse`), `backend/services/news/rns.py` (`_ANNOUNCEMENT`, `parse`), `backend/services/news/sitemaps.py` (`_FEEDS`, `_US_PREFIXES`, `_NOT_LISTINGS`, `_MAX_AGE`, `_MAX_PARTS`, `read`, `parse`, `_tickers`), `backend/services/news/extract.py` (`_MIN_CHARS`, `_MAX_CHARS`), `backend/routes/system.py` (`health`), `backend/tests/test_news_parsers.py` (`RNS_INDEX`, `SITEMAP_N`), `backend/tests/test_news_sources.py` (`BING_RSS`, `TestCollectionAccounting`, `TestFastLane`), `backend/tests/test_live_sources.py` (`TICKER`, `TestNewsSources`)
 
 ## Context
 
@@ -156,6 +156,16 @@ answers 200 every time and contributes nothing.
   - `_MAX_AGE` = 3 days. A news sitemap promises two days. MarketWatch's ran to
     a month, which would feed `prepare` old stories that sort as new to a
     freshly followed stock.
+  - `read` follows a sitemap index one level. MarketWatch's address served one
+    file of 908 entries when the golden cases were recorded on 2026-12-05, and
+    an index of two files, 1000 and 381 entries, on 2026-12-12. While indexes
+    were not followed, a split lost the publisher without an error. Only parts
+    on the publisher's own host are read, so a feed cannot send the scraper to
+    a host nobody approved, and an index inside an index is not followed.
+  - `_MAX_PARTS` = 4. Each part is one more request per hourly pull for the
+    whole watchlist, never per stock; MarketWatch's two make three requests.
+    The cap bounds what a feed that grows can cost, and going over it is
+    printed.
   - `parse` rejects any root that is not a `urlset`: an index, or a bot check
     that happened to parse as XML.
   - `_tickers` strips both halves of a tag: `"NYSE: S"` is the same tag as
@@ -205,6 +215,9 @@ answers 200 every time and contributes nothing.
   story to Compass holders; loosening `_MAX_AGE` to the feed's own window lets
   MarketWatch's month of stories in as new; not stripping tags makes
   `"NYSE: S"` match nothing; matching sitemap tickers for non-US listings
-  sends Boeing stories to BAE.
+  sends Boeing stories to BAE; calling `parse` on a feed address instead of
+  `read` loses MarketWatch whenever its file is split; raising `_MAX_PARTS` or
+  following parts on another host lets a publisher's file decide how many
+  requests we make and to whom.
 - Replacing the synthetic fixtures with captured pages puts third-party
   content in a public repo.

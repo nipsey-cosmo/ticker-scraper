@@ -169,6 +169,85 @@ class TestHostDrift:
         assert canary.host_drift("aapl", was, was) == []
 
 
+    def test_a_refusal_the_client_gave_up_on_is_named_with_its_status(self):
+        """The client returns nothing after a 403, so the cassette holds None
+        and the status has to come from its per-host stats."""
+        was = self._entries(finviz_com=[200], api_nasdaq_com=[200])
+        now = self._entries(finviz_com=[None], api_nasdaq_com=[None])
+        nasdaq, finviz = canary.host_drift("aapl", was, now,
+                                           {"finviz.com": 403, "api.nasdaq.com": None})
+        assert "HTTP 403" in finviz.what and finviz.refused
+        assert "no response" in nasdaq.what and not nasdaq.refused
+
+    def test_an_empty_answer_is_not_explained_by_an_earlier_good_status(self):
+        was = self._entries(finviz_com=[200])
+        now = self._entries(finviz_com=[None])
+        (finding,) = canary.host_drift("aapl", was, now, {"finviz.com": 200})
+        assert "no response" in finding.what and not finding.refused
+
+
+class TestSetAside:
+    HOST = "www.example.com"
+
+    def test_only_a_refusal_from_a_named_host_is_set_aside(self):
+        expected = canary.Finding("hosts/aapl", self.HOST, "HTTP 403", refused=True)
+        judged = [canary.Finding("hosts/aapl", "finviz.com", "HTTP 403", refused=True),
+                  canary.Finding("hosts/shel", self.HOST, "no response"),
+                  canary.Finding("live tests", self.HOST, "nothing plausible")]
+        assert canary.set_aside([expected, *judged], {self.HOST}) == (judged, [expected])
+
+    def test_nothing_is_set_aside_unless_a_host_is_named(self):
+        finding = canary.Finding("hosts/aapl", self.HOST, "HTTP 403", refused=True)
+        assert canary.set_aside([finding], set()) == ([finding], [])
+
+
+class TestMain:
+    """One recorded night in which `HOST` refuses, through the whole script."""
+
+    HOST = "www.themarketreporter.co.uk"
+
+    @pytest.fixture
+    def night(self, monkeypatch, tmp_path):
+        from services.http_client import scraper
+
+        def record_fresh(case, folder):
+            entries = {key: None if self.HOST in key else entry
+                       for key, entry in goldens.load(case)[1].entries.items()}
+            return _expected()[case], entries
+
+        monkeypatch.chdir(tmp_path)
+        for name in canary.NO_KEYS:
+            monkeypatch.setenv(name, "")
+        monkeypatch.setattr(canary, "record_fresh", record_fresh)
+        monkeypatch.setattr(canary, "run_live_tests", lambda folder: (
+            [canary.Finding("live tests", self.HOST, "HTTP 403", refused=True)], []))
+
+        def run(status, *args):
+            report = tmp_path / "report.md"
+            monkeypatch.setattr(scraper, "stats", lambda: [
+                {"host": self.HOST, "last_status": status}])
+            monkeypatch.setattr(sys, "argv", ["canary.py", "--report", str(report), *args])
+            return canary.main(), report.read_text()
+
+        return run
+
+    def test_a_refusal_fails_the_run_by_default(self, night):
+        code, report = night(403)
+        assert code == 1
+        assert f"- **{self.HOST}**: HTTP 403 on all 1 requests" in report
+
+    def test_an_expected_refusal_is_reported_and_passes(self, night):
+        code, report = night(403, "--may-refuse", self.HOST)
+        assert code == 0
+        assert f"- **{self.HOST}**: HTTP 403 (live tests, hosts/aapl, hosts/shel)" in report
+        assert "- live tests: 0 failed, 1 refused as expected" in report
+
+    def test_an_expected_refuser_that_is_down_still_fails(self, night):
+        code, report = night(None, "--may-refuse", self.HOST)
+        assert code == 1
+        assert f"- **{self.HOST}**: no response on all 1 requests" in report
+
+
 class TestLiveTestFindings:
     JUNIT = """<testsuites><testsuite>
       <testcase classname="tests.test_live_sources.TestNewsSources" name="test_finviz">
@@ -192,6 +271,23 @@ class TestLiveTestFindings:
             ("cnbc_history", "KeyError: 'close'"),
         ]
         assert skipped == ["test_sec_edgar"]
+
+    def test_a_test_that_names_its_hosts_gives_one_finding_each(self, tmp_path):
+        report = tmp_path / "live.xml"
+        report.write_text("""<testsuites><testsuite>
+          <testcase name="test_sitemaps">
+            <properties>
+              <property name="www.marketwatch.com" value="nothing plausible"/>
+              <property name="www.themarketreporter.co.uk" value="HTTP 403"/>
+            </properties>
+            <failure message="AssertionError: {...}">trace</failure>
+          </testcase>
+        </testsuite></testsuites>""")
+        findings, _ = canary.live_test_findings(report)
+        assert [(f.source, f.what, f.refused) for f in findings] == [
+            ("www.marketwatch.com", "nothing plausible", False),
+            ("www.themarketreporter.co.uk", "HTTP 403", True),
+        ]
 
 
 class TestRecordFresh:
@@ -225,6 +321,15 @@ class TestRender:
         assert report.splitlines()[0] == "# Live canary: 2 sources changed or broke (2026-12-06)"
         assert "- **FINVIZ**: 0 articles; the recording has 100" in report
         assert "- **finviz.com**: HTTP 403 on all 1 requests" in report
+
+    def test_a_refusal_is_listed_in_a_green_report(self):
+        refused = [canary.Finding("live tests", "www.example.com", "HTTP 403", refused=True),
+                   canary.Finding("hosts/aapl", "www.example.com", "HTTP 403 on all 1 requests",
+                                  refused=True)]
+        report = canary.render([], [], "2026-12-06", refused)
+        assert report.splitlines()[0] == (
+            "# Live canary: every source it could reach answers as recorded (2026-12-06)")
+        assert "- **www.example.com**: HTTP 403 (live tests, hosts/aapl)" in report
 
     def test_a_green_report_says_so(self):
         report = canary.render([], ["aapl prices: yahoo 345.87"], "2026-12-06")

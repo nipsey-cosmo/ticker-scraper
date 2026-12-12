@@ -517,6 +517,36 @@ class TestHeadersAndStats:
         assert stats["example.com"]["requests"] == 1
         assert stats["example.com"]["circuit_open"] is False
 
+    def test_stats_keep_the_status_behind_a_refusal(self):
+        """`get` gives None for a 403 and for a dead host alike; this is where
+        the two can still be told apart."""
+        def handler(request):
+            if request.url.host == "down.example.com":
+                raise httpx.ConnectError("no route")
+            return httpx.Response(403 if request.url.host == "no.example.com" else 200)
+
+        scraper = make_scraper(handler, max_retries=1)
+        for host in ("example.com", "no.example.com", "down.example.com"):
+            scraper.get(f"https://{host}/a")
+
+        assert {s["host"]: s["last_status"] for s in scraper.stats()} == {
+            "example.com": 200, "no.example.com": 403, "down.example.com": None}
+
+    def test_a_dead_host_does_not_keep_an_old_status(self):
+        answers = iter([httpx.Response(403), httpx.ConnectError("no route")])
+
+        def handler(request):
+            answer = next(answers)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+
+        scraper = make_scraper(handler, max_retries=0)
+        scraper.get("https://example.com/a")
+        scraper.get("https://example.com/a")
+
+        assert scraper.stats()[0]["last_status"] is None
+
 
 class FakeCurlResponse:
     """A curl_cffi response: `ok`, not httpx's `is_success`."""

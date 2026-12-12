@@ -2,7 +2,8 @@
 
 - Status: accepted
 - Date: 2026-12-05
-- Code: `scripts/canary.py` (`news_drift`, `price_drift`, `host_drift`, `record_fresh`),
+- Code: `scripts/canary.py` (`news_drift`, `price_drift`, `host_drift`, `set_aside`,
+  `record_fresh`),
   `.github/workflows/canary.yml`, `backend/tests/test_canary.py`
 
 ## Context
@@ -29,10 +30,29 @@ when one has changed. It runs three checks:
 - The cost is a datacentre address, which a source may refuse when it would
   answer a residential one. `host_drift` exists for that: the report names the
   host and its HTTP status, so a block reads differently from a parser break.
+  The status comes from the client's per-host `last_status` (ADR-0007), since
+  the client returns nothing once it gives up on a refusal.
 - The script takes nothing from Actions. If a source turns out to block
   Actions permanently, the same command can run from a local schedule instead.
 - GitHub only runs a schedule from the default branch, and pauses it after 60
   days without repository activity.
+
+### Hosts that refuse Actions are listed, not failed (`--may-refuse`)
+
+`www.themarketreporter.co.uk` answered 403 to all of the first six nightly
+runs, and `www.globenewswire.com` to the first five, while both answered a
+residential address normally on 2026-12-12. A canary that is red every night
+for a reason nobody can fix hides the night a source really breaks.
+
+The workflow names both with `--may-refuse`. An HTTP 403 from a named host goes
+under "Refused this machine, so not checked" in the report and does not fail
+the run. Anything else from that host is judged as usual, and so is a 403 from
+any other host. For The Market Reporter that includes a page that no longer
+parses, because the sitemap live test reads each feed on its own.
+GlobeNewswire has no such check: the wires live test reads the three feeds
+merged, so only its HTTP answer is watched. The
+list is in the workflow, not the script, because it describes the machine and
+not the source: run by hand, the script fails on any refusal.
 
 ### Thresholds are loose on purpose
 
@@ -70,6 +90,11 @@ failures are added as comments, and the first green run closes it.
 
 ## Consequences
 
+- On a night when a `--may-refuse` host refuses, nothing checks that source.
+  If it changes shape meanwhile, the canary does not see it; run
+  `scripts/canary.py` from a residential address to cover it.
+- Adding a host to `--may-refuse` gives up its check in CI. Do it only after
+  seeing the same host answer from somewhere else.
 - The canary never writes `backend/tests/golden/`; `record_fresh` refuses a
   folder inside it. Updating the recordings stays a deliberate
   `golden.py record` by a person who has read the issue.
